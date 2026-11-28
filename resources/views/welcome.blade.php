@@ -13,6 +13,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/clinicos-landing.css') }}">
     <noscript><style>@media(max-width:960px){.co-menu-button{display:none!important}}</style></noscript>
+    @include('partials.ga4')
 </head>
 <body class="co-page">
     <a class="co-skip-link" href="#konten">Lewati navigasi</a>
