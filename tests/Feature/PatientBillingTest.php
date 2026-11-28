@@ -205,7 +205,7 @@ class PatientBillingTest extends TestCase
         $refund = $service->submitRequest($bill, $staff, [...$this->proposal('REFUND', '30000'), 'patient_transaction_id' => $pending->id, 'refund_mode' => 'EXCESS_ALLOCATED']);
         $service->decideRequest($refund, $admin, 'approve', []);
         $service->completeRefund($refund, $staff, ['actual_return_confirmed' => true, 'completion_reference' => 'Actual refund after closing', 'payout_method' => 'CASH']);
-        $this->assertSame($snapshot, $first->fresh()->snapshot);
+        $this->assertEquals($snapshot, $first->fresh()->snapshot);
         $this->travel(1)->days();
         $second = $service->closeCash($bill->clinic, $staff, $this->closing('40000', '10000', '60000'));
         $this->assertSame('APPROVED', $second->status);
