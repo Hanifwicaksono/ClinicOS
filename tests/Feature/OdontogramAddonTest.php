@@ -105,6 +105,11 @@ class OdontogramAddonTest extends TestCase
 
         $this->pay($addonPayment, 'addon-paid');
         $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+        $this->assertTrue(
+            $clinic->addonPeriods()->sole()->starts_at->equalTo(
+                $addonPayment->items()->where('kind', 'addon')->sole()->starts_at,
+            ),
+        );
         $this->assertSame(
             $clinic->subscriptionPeriods()->sole()->ends_at->toDateTimeString(),
             $clinic->addonPeriods()->sole()->ends_at->toDateTimeString(),
@@ -116,6 +121,7 @@ class OdontogramAddonTest extends TestCase
             'Refund paket utama sudah dikonfirmasi.',
         );
         $this->assertFalse(app(AddonService::class)->canEdit($clinic));
+        $this->assertNotNull($clinic->addonPeriods()->sole()->revoked_at);
     }
 
     public function test_full_period_addon_price_matches_one_six_and_twelve_months(): void
@@ -256,6 +262,118 @@ class OdontogramAddonTest extends TestCase
         $subscription->periods()->update(['starts_at' => $leapStart, 'ends_at' => $leapEnd]);
         $leapAt = CarbonImmutable::parse('2028-02-15 12:00:00', 'Asia/Jakarta')->utc();
         $this->assertSame(51_207, app(AddonService::class)->quoteCurrent($clinic, $leapAt)['amount']);
+    }
+
+    public function test_platform_downgrade_revokes_paid_addon_and_history_shows_cancelled(): void
+    {
+        [$owner, $clinic] = $this->owner();
+        $this->paidBasePeriod($clinic, $this->price('team', 1));
+        $this->pay(app(DokuPaymentService::class)->createAddonCheckout($clinic, $owner), 'addon-before-downgrade');
+        $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+
+        app(SubscriptionService::class)->downgradeToFree($clinic, 'Klinik meminta downgrade ke Free.');
+
+        $addon = $clinic->addonPeriods()->sole();
+        $this->assertFalse(app(AddonService::class)->canEdit($clinic));
+        $this->assertNotNull($addon->refresh()->revoked_at);
+        $this->assertSame('revoked', app(AddonService::class)->status($addon));
+        $this->actingAs($owner)->get(route('subscription.addons.index'))
+            ->assertOk()
+            ->assertSeeText('Dibatalkan')
+            ->assertDontSeeText('>Aktif<');
+    }
+
+    public function test_addon_purchased_during_trial_is_scheduled_until_trial_ends(): void
+    {
+        CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-11-01 09:00:00', 'Asia/Jakarta'));
+        try {
+            [$owner, $clinic] = $this->owner();
+            ClinicSetting::factory()->for($clinic)->create(['timezone' => 'Asia/Jakarta']);
+            app(SubscriptionService::class)->startTrial($clinic);
+            $price = $this->price('individual', 1);
+            $payment = app(DokuPaymentService::class)->createCheckout($clinic, $price, $owner, true);
+            $this->pay($payment, 'trial-combined');
+
+            $addon = $clinic->addonPeriods()->sole();
+            $this->assertFalse(app(AddonService::class)->canEdit($clinic));
+            $this->assertSame('scheduled', app(AddonService::class)->status($addon));
+            $this->actingAs($owner)->get(route('subscription.addons.index'))
+                ->assertOk()
+                ->assertSeeText('Terjadwal')
+                ->assertSeeText('Odontogram aktif mulai')
+                ->assertSeeText($addon->starts_at->timezone('Asia/Jakarta')->format('d M Y'));
+
+            $trialEnd = $clinic->subscriptionPeriods()->where('source', 'trial')->sole()->ends_at;
+            CarbonImmutable::setTestNow($trialEnd->addMinute());
+            $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+        } finally {
+            CarbonImmutable::setTestNow();
+        }
+    }
+
+    public function test_plan_grant_keeps_paid_addon_entitlement_without_granting_a_new_addon(): void
+    {
+        [$owner, $clinic] = $this->owner();
+        $this->paidBasePeriod($clinic, $this->price('individual', 1));
+        $this->pay(app(DokuPaymentService::class)->createAddonCheckout($clinic, $owner), 'addon-before-grant');
+        $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+
+        app(SubscriptionService::class)->grant(
+            $clinic,
+            $this->price('individual', 1),
+            User::factory()->platformAdmin()->create(),
+            'Perpanjangan manual paket yang sama.',
+        );
+
+        $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+        $this->assertDatabaseCount('addon_periods', 1);
+    }
+
+    public function test_duplicate_paid_addon_invoice_is_flagged_for_review(): void
+    {
+        [$owner, $clinic] = $this->owner();
+        $this->paidBasePeriod($clinic, $this->price('individual', 1));
+        $this->pay(app(DokuPaymentService::class)->createAddonCheckout($clinic, $owner), 'addon-first');
+
+        $period = $clinic->subscriptionPeriods()->sole();
+        $second = Payment::factory()->create([
+            'clinic_id' => $clinic->id,
+            'amount' => 99_000,
+            'status' => PaymentStatus::Pending,
+        ]);
+        $second->items()->create([
+            'kind' => 'addon', 'code' => 'odontogram', 'name' => 'Odontogram', 'amount' => 99_000,
+            'target_subscription_period_id' => $period->id,
+            'starts_at' => now(), 'ends_at' => $period->ends_at,
+        ]);
+
+        $this->pay($second, 'addon-duplicate');
+
+        $this->assertSame(PaymentStatus::Review, $second->refresh()->status);
+        $this->assertDatabaseCount('addon_periods', 1);
+        $this->assertDatabaseHas('payment_events', [
+            'provider_request_id' => 'addon-duplicate',
+            'result' => 'rejected_addon_activation',
+        ]);
+    }
+
+    public function test_history_marks_addon_with_revoked_parent_period_as_inactive(): void
+    {
+        [$owner, $clinic] = $this->owner();
+        $this->paidBasePeriod($clinic, $this->price('individual', 1));
+        $period = $clinic->subscriptionPeriods()->sole();
+        $addon = AddonPeriod::factory()->create([
+            'clinic_id' => $clinic->id,
+            'subscription_period_id' => $period->id,
+            'starts_at' => $period->starts_at,
+            'ends_at' => $period->ends_at,
+        ]);
+        $period->update(['revoked_at' => now()]);
+
+        $this->assertSame('inactive', app(AddonService::class)->status($addon->refresh()));
+        $this->actingAs($owner)->get(route('subscription.addons.index'))
+            ->assertOk()
+            ->assertSeeText('Tidak berlaku');
     }
 
     /** @return array{User, Clinic} */

@@ -23,27 +23,18 @@ class AddonService
 
     public function currentPaidPeriod(Clinic $clinic, ?CarbonImmutable $at = null): ?SubscriptionPeriod
     {
-        $at ??= CarbonImmutable::now('UTC');
-        if (app(SubscriptionService::class)->statusAt($clinic, $at) !== SubscriptionStatus::Active) {
-            return null;
-        }
+        return $this->periodFor($clinic, $at, false);
+    }
 
-        return $clinic->subscriptionPeriods()
-            ->with('plan')
-            ->where('starts_at', '<=', $at->utc())
-            ->where('ends_at', '>', $at->utc())
-            ->where(fn ($query) => $query->whereNull('revoked_at')->orWhere('revoked_at', '>', $at->utc()))
-            ->where('source', 'payment')
-            ->whereHas('payment', fn ($payment) => $payment->where('status', PaymentStatus::Paid))
-            ->whereHas('plan', fn ($query) => $query->whereIn('code', ['individual', 'team']))
-            ->latest('starts_at')
-            ->first();
+    public function entitledPeriod(Clinic $clinic, ?CarbonImmutable $at = null): ?SubscriptionPeriod
+    {
+        return $this->periodFor($clinic, $at, true);
     }
 
     public function canEdit(Clinic $clinic, ?CarbonImmutable $at = null): bool
     {
         $at ??= CarbonImmutable::now('UTC');
-        $period = $this->currentPaidPeriod($clinic, $at);
+        $period = $this->entitledPeriod($clinic, $at);
 
         return $period !== null && AddonPeriod::query()
             ->where('clinic_id', $clinic->id)
@@ -55,6 +46,51 @@ class AddonService
             ->exists();
     }
 
+    public function status(AddonPeriod $period, ?CarbonImmutable $at = null): string
+    {
+        $at ??= CarbonImmutable::now('UTC');
+
+        if ($period->revoked_at !== null) {
+            return 'revoked';
+        }
+        if ($period->subscriptionPeriod?->revoked_at !== null) {
+            return 'inactive';
+        }
+        if ($period->starts_at->greaterThan($at)) {
+            return 'scheduled';
+        }
+        if ($period->ends_at->lessThanOrEqualTo($at)) {
+            return 'ended';
+        }
+
+        return 'active';
+    }
+
+    private function periodFor(Clinic $clinic, ?CarbonImmutable $at, bool $includeManualGrant): ?SubscriptionPeriod
+    {
+        $at ??= CarbonImmutable::now('UTC');
+        if (app(SubscriptionService::class)->statusAt($clinic, $at) !== SubscriptionStatus::Active) {
+            return null;
+        }
+
+        return $clinic->subscriptionPeriods()
+            ->with('plan')
+            ->where('starts_at', '<=', $at->utc())
+            ->where('ends_at', '>', $at->utc())
+            ->where(fn ($query) => $query->whereNull('revoked_at')->orWhere('revoked_at', '>', $at->utc()))
+            ->where(function ($query) use ($includeManualGrant): void {
+                $query->where(fn ($paid) => $paid->where('source', 'payment')
+                    ->whereHas('payment', fn ($payment) => $payment->where('status', PaymentStatus::Paid)));
+
+                if ($includeManualGrant) {
+                    $query->orWhere('source', 'manual_grant');
+                }
+            })
+            ->whereHas('plan', fn ($query) => $query->whereIn('code', ['individual', 'team']))
+            ->latest('starts_at')
+            ->first();
+    }
+
     /** @return array{price: AddonPrice, period: SubscriptionPeriod, amount: int, starts_at: CarbonImmutable, ends_at: CarbonImmutable, breakdown: array<int, array{month: string, days: int, days_in_month: int, subtotal: float}>} */
     public function quoteCurrent(Clinic $clinic, ?CarbonImmutable $at = null): array
     {
@@ -63,7 +99,7 @@ class AddonService
         if ($period === null) {
             throw new DomainException('Add-on hanya tersedia untuk paket Individual atau Team berbayar yang aktif.');
         }
-        if ($this->canEdit($clinic, $at)) {
+        if ($this->hasAddonForPeriod($period)) {
             throw new DomainException('Odontogram sudah aktif untuk periode ini.');
         }
 
@@ -125,15 +161,13 @@ class AddonService
                 throw new DomainException('Snapshot pembayaran add-on tidak cocok dengan periode paket.');
             }
 
-            $overlap = AddonPeriod::query()
-                ->where('clinic_id', $payment->clinic_id)
-                ->where('subscription_period_id', $period->id)
-                ->where('code', 'odontogram')
-                ->whereNull('revoked_at')
-                ->exists();
+            $overlap = $this->hasAddonForPeriod($period);
             if ($overlap) {
                 throw new DomainException('Odontogram sudah aktif untuk periode paket ini.');
             }
+
+            $startsAt = $item->starts_at ?? $paidAt;
+            $startsAt = $startsAt->greaterThan($period->starts_at) ? $startsAt : $period->starts_at;
 
             return AddonPeriod::query()->create([
                 'clinic_id' => $payment->clinic_id,
@@ -141,7 +175,7 @@ class AddonService
                 'payment_id' => $payment->id,
                 'code' => 'odontogram',
                 'amount' => $item->amount,
-                'starts_at' => $paidAt->greaterThan($period->starts_at) ? $paidAt : $period->starts_at,
+                'starts_at' => $startsAt,
                 'ends_at' => $period->ends_at,
             ]);
         });
@@ -151,5 +185,25 @@ class AddonService
     {
         AddonPeriod::query()->where('payment_id', $payment->id)->whereNull('revoked_at')
             ->update(['revoked_at' => $at->utc()]);
+    }
+
+    public function revokeForRefundedPayment(Payment $payment, CarbonImmutable $at): void
+    {
+        $this->revoke($payment, $at);
+
+        $periodIds = SubscriptionPeriod::query()->where('payment_id', $payment->id)->pluck('id');
+        if ($periodIds->isNotEmpty()) {
+            AddonPeriod::query()->whereIn('subscription_period_id', $periodIds)->whereNull('revoked_at')
+                ->update(['revoked_at' => $at->utc()]);
+        }
+    }
+
+    private function hasAddonForPeriod(SubscriptionPeriod $period): bool
+    {
+        return AddonPeriod::query()
+            ->where('subscription_period_id', $period->id)
+            ->where('code', 'odontogram')
+            ->whereNull('revoked_at')
+            ->exists();
     }
 }

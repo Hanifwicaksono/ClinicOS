@@ -22,6 +22,14 @@ class SubscriptionAddonController extends Controller
         $price = AddonPrice::query()->where('code', 'odontogram')->first();
         $active = $addons->canEdit($clinic);
         $basePeriod = $addons->currentPaidPeriod($clinic);
+        $timezone = $clinic->settings?->timezone ?? config('app.timezone', 'UTC');
+        $statusLabels = [
+            'active' => 'Aktif',
+            'scheduled' => 'Terjadwal',
+            'ended' => 'Berakhir',
+            'revoked' => 'Dibatalkan',
+            'inactive' => 'Tidak berlaku',
+        ];
         $pendingPayment = $basePeriod === null ? null : PaymentItem::query()
             ->where('kind', 'addon')
             ->where('target_subscription_period_id', $basePeriod->id)
@@ -34,8 +42,11 @@ class SubscriptionAddonController extends Controller
             ->first()?->payment;
         $quote = null;
         $reason = null;
+        $periods = $clinic->addonPeriods()->with(['payment', 'subscriptionPeriod'])->latest()->get();
+        $statuses = $periods->mapWithKeys(fn ($period): array => [$period->id => $addons->status($period)]);
+        $scheduled = $periods->first(fn ($period): bool => $statuses[$period->id] === 'scheduled');
 
-        if (! $active && $price?->is_active) {
+        if (! $active && $scheduled === null && $price?->is_active) {
             try {
                 $quote = $addons->quoteCurrent($clinic);
             } catch (DomainException $exception) {
@@ -43,9 +54,10 @@ class SubscriptionAddonController extends Controller
             }
         }
 
-        $periods = $clinic->addonPeriods()->with('payment')->latest()->get();
-
-        return view('subscription.addons.index', compact('price', 'active', 'quote', 'reason', 'periods', 'pendingPayment'));
+        return view('subscription.addons.index', compact(
+            'price', 'active', 'quote', 'reason', 'periods', 'pendingPayment',
+            'timezone', 'statuses', 'statusLabels', 'scheduled',
+        ));
     }
 
     public function store(Request $request, DokuPaymentService $payments): RedirectResponse

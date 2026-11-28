@@ -249,7 +249,7 @@ class DokuPaymentService
                 }
 
                 $payment->update(['status' => PaymentStatus::Refunded]);
-                app(AddonService::class)->revoke($payment, $now);
+                app(AddonService::class)->revokeForRefundedPayment($payment, $now);
                 $this->auditLogger->recordForClinic($payment->clinic, 'payment.refunded', $payment, [
                     'invoice_number' => $payment->invoice_number,
                     'source' => $source,
@@ -284,6 +284,8 @@ class DokuPaymentService
                     if (
                         $target === null
                         || $target->clinic_id !== $payment->clinic_id
+                        || $target->revoked_at !== null
+                        || $target->source !== 'payment'
                         || $target->ends_at->lessThanOrEqualTo($paidAt)
                         || $addonItem->ends_at === null
                         || ! $addonItem->ends_at->equalTo($target->ends_at)
@@ -309,7 +311,13 @@ class DokuPaymentService
                     ? $this->subscriptionService->activatePaid($payment->clinic, $payment->price, $payment, $paidAt)
                     : $addonItem->targetSubscriptionPeriod;
                 if ($addonItem !== null) {
-                    app(AddonService::class)->activate($payment, $addonItem, $period, $paidAt);
+                    try {
+                        app(AddonService::class)->activate($payment, $addonItem, $period, $paidAt);
+                    } catch (DomainException) {
+                        $payment->update(['status' => PaymentStatus::Review]);
+
+                        return $this->reject($event, $payment, 'rejected_addon_activation');
+                    }
                 }
                 $this->auditLogger->recordForClinic($payment->clinic, 'payment.paid', $payment, [
                     'invoice_number' => $payment->invoice_number,
@@ -349,7 +357,7 @@ class DokuPaymentService
             }
 
             $payment->update(['status' => PaymentStatus::Refunded]);
-            app(AddonService::class)->revoke($payment, CarbonImmutable::now('UTC'));
+            app(AddonService::class)->revokeForRefundedPayment($payment, CarbonImmutable::now('UTC'));
             $this->auditLogger->recordForClinic($payment->clinic, 'payment.refunded', $payment, [
                 'invoice_number' => $payment->invoice_number,
                 'source' => 'manual',
