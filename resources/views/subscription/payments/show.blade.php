@@ -35,7 +35,7 @@
     <div class="mt-6"><x-clinic-button href="{{ $platform ? route('platform.payments.index') : route('subscription.payments.index') }}" variant="secondary" wire:navigate>Kembali</x-clinic-button></div>
 
     @if ($payment->status === \App\PaymentStatus::Pending && $payment->payment_url && $payment->expires_at?->isFuture())
-        <script src="{{ config('services.doku.base_url') === 'https://api.doku.com' ? 'https://jokul.doku.com/jokul-checkout-js/v1/jokul-checkout-1.0.0.js' : 'https://sandbox.doku.com/jokul-checkout-js/v1/jokul-checkout-1.0.0.js' }}"></script>
+        <script src="https://jokul.doku.com/jokul-checkout-js/v1/jokul-checkout-1.0.0.js"></script>
         <script>
             document.getElementById('doku-checkout-button')?.addEventListener('click', () => {
                 window.loadJokulCheckout(@js($payment->payment_url));

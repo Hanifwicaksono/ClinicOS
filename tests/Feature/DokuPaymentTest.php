@@ -66,7 +66,7 @@ class DokuPaymentTest extends TestCase
             && $request->hasHeader('Signature'));
         $this->actingAs($owner)->get(route('subscription.payments.show', $payment))
             ->assertOk()
-            ->assertSee('https://sandbox.doku.com/jokul-checkout-js/v1/jokul-checkout-1.0.0.js', false)
+            ->assertSee('https://jokul.doku.com/jokul-checkout-js/v1/jokul-checkout-1.0.0.js', false)
             ->assertSee('loadJokulCheckout', false);
     }
 
