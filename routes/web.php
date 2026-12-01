@@ -65,6 +65,8 @@ Route::domain($baseDomain)->group(function (): void {
     if (app()->environment(['local', 'testing'])) {
         Route::view('previews/visit-summary', 'previews.visit-summary')
             ->name('previews.visit-summary');
+        Route::view('previews/owner-report', 'previews.owner-report')->name('previews.owner-report');
+        Route::view('previews/receipt', 'previews.receipt')->name('previews.receipt');
     }
 
     Route::get('/', function () {

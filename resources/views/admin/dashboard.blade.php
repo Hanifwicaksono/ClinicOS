@@ -58,16 +58,7 @@
             </div>
         </section>
 
-        <section class="clinic-card mb-6 p-5">
-            <form method="GET" class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                <div><p class="text-sm font-bold text-clinic-950">Periode operasional</p><p class="mt-1 text-xs text-slate-500">Menggunakan zona waktu {{ $timezone }}.</p></div>
-                <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-                    <div><label class="clinic-label" for="from">Dari</label><input id="from" class="clinic-input" name="from" type="date" value="{{ old('from', $from) }}"></div>
-                    <div><label class="clinic-label" for="to">Sampai</label><input id="to" class="clinic-input" name="to" type="date" value="{{ old('to', $to) }}"></div>
-                    <x-clinic-button variant="secondary" class="w-full self-end sm:w-auto">Terapkan</x-clinic-button>
-                </div>
-            </form>
-        </section>
+        <x-report.filter-bar class="mb-6" title="Periode operasional" :from="old('from', $from)" :to="old('to', $to)" :timezone="$timezone" />
 
         <section class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan operasional">
             @foreach ([
@@ -76,11 +67,7 @@
                 ['label' => 'Kunjungan selesai', 'value' => $operationalMetrics['completed_visits'], 'description' => 'Pelayanan yang sudah difinalisasi', 'route' => route('admin.audit-logs.index', ['action' => 'visit.completed', 'from' => $from, 'to' => $to])],
                 ['label' => 'Estimasi nilai layanan', 'value' => 'Rp '.number_format($operationalMetrics['service_value'], 0, ',', '.'), 'description' => 'Bukan pembayaran yang diterima', 'route' => route('admin.audit-logs.index', ['action' => 'visit.completed', 'from' => $from, 'to' => $to])],
             ] as $metric)
-                <a href="{{ $metric['route'] }}" class="clinic-card group p-5 transition hover:-translate-y-0.5 hover:border-clinic-200 hover:shadow-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500" wire:navigate>
-                    <div class="flex items-start justify-between gap-3"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ $metric['label'] }}</p><span class="text-clinic-500 transition group-hover:translate-x-0.5" aria-hidden="true">→</span></div>
-                    <p class="mt-4 font-display text-2xl font-extrabold text-clinic-950">{{ $metric['value'] }}</p>
-                    <p class="mt-2 text-xs leading-5 text-slate-500">{{ $metric['description'] }}</p>
-                </a>
+                <x-report.kpi-card :label="$metric['label']" :value="$metric['value']" :description="$metric['description']" :href="$metric['route']" />
             @endforeach
         </section>
 
@@ -114,7 +101,7 @@
                         <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{{ $staff->roles->first()?->name }}</span>
                     </div>
                 @empty
-                    <div class="px-6 py-10 text-center"><p class="font-semibold text-slate-700">Belum ada anggota tim</p><p class="mt-1 text-sm text-slate-500">Tambahkan dokter atau resepsionis pertama Anda.</p><x-clinic-button href="{{ route('admin.staff.create') }}" variant="secondary" class="mt-5" wire:navigate>Tambah staf</x-clinic-button></div>
+                    <x-report.empty-state class="m-6" title="Belum ada anggota tim" description="Tambahkan dokter atau resepsionis pertama Anda."><x-clinic-button href="{{ route('admin.staff.create') }}" variant="secondary" wire:navigate>Tambah staf</x-clinic-button></x-report.empty-state>
                 @endforelse
             </div>
         </section>
