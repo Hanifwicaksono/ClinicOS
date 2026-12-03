@@ -311,6 +311,25 @@ class OdontogramAddonTest extends TestCase
         }
     }
 
+    public function test_combined_checkout_grants_addon_now_while_queued_paid_plan_starts_later(): void
+    {
+        [$owner, $clinic] = $this->owner();
+        app(SubscriptionService::class)->grant(
+            $clinic,
+            $this->price('individual', 1),
+            User::factory()->platformAdmin()->create(),
+            'Paket berjalan sebelum paket berbayar.',
+        );
+        $payment = app(DokuPaymentService::class)->createCheckout($clinic, $this->price('team', 1), $owner, true);
+        $this->pay($payment, 'queued-combined');
+
+        $addon = $clinic->addonPeriods()->sole();
+        $queuedPlan = $clinic->subscriptionPeriods()->where('source', 'payment')->sole();
+        $this->assertTrue($addon->starts_at->lessThan($queuedPlan->starts_at));
+        $this->assertSame('active', app(AddonService::class)->status($addon));
+        $this->assertTrue(app(AddonService::class)->canEdit($clinic));
+    }
+
     public function test_plan_grant_keeps_paid_addon_entitlement_without_granting_a_new_addon(): void
     {
         [$owner, $clinic] = $this->owner();

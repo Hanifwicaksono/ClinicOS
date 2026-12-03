@@ -34,16 +34,8 @@ class AddonService
     public function canEdit(Clinic $clinic, ?CarbonImmutable $at = null): bool
     {
         $at ??= CarbonImmutable::now('UTC');
-        $period = $this->entitledPeriod($clinic, $at);
 
-        return $period !== null && AddonPeriod::query()
-            ->where('clinic_id', $clinic->id)
-            ->where('subscription_period_id', $period->id)
-            ->where('code', 'odontogram')
-            ->whereNull('revoked_at')
-            ->where('starts_at', '<=', $at->utc())
-            ->where('ends_at', '>', $at->utc())
-            ->exists();
+        return $this->entitledPeriod($clinic, $at) !== null && $this->hasLiveAddon($clinic, $at, startedOnly: true);
     }
 
     public function status(AddonPeriod $period, ?CarbonImmutable $at = null): string
@@ -99,7 +91,7 @@ class AddonService
         if ($period === null) {
             throw new DomainException('Add-on hanya tersedia untuk paket Individual atau Team berbayar yang aktif.');
         }
-        if ($this->hasAddonForPeriod($period)) {
+        if ($this->hasLiveAddon($clinic, $at)) {
             throw new DomainException('Odontogram sudah aktif untuk periode ini.');
         }
 
@@ -161,13 +153,14 @@ class AddonService
                 throw new DomainException('Snapshot pembayaran add-on tidak cocok dengan periode paket.');
             }
 
-            $overlap = $this->hasAddonForPeriod($period);
-            if ($overlap) {
+            if ($this->hasLiveAddon($payment->clinic, $paidAt)) {
                 throw new DomainException('Odontogram sudah aktif untuk periode paket ini.');
             }
 
             $startsAt = $item->starts_at ?? $paidAt;
-            $startsAt = $startsAt->greaterThan($period->starts_at) ? $startsAt : $period->starts_at;
+            if (app(SubscriptionService::class)->statusAt($payment->clinic, $paidAt) !== SubscriptionStatus::Active) {
+                $startsAt = $startsAt->greaterThan($period->starts_at) ? $startsAt : $period->starts_at;
+            }
 
             return AddonPeriod::query()->create([
                 'clinic_id' => $payment->clinic_id,
@@ -198,12 +191,15 @@ class AddonService
         }
     }
 
-    private function hasAddonForPeriod(SubscriptionPeriod $period): bool
+    private function hasLiveAddon(Clinic $clinic, CarbonImmutable $at, bool $startedOnly = false): bool
     {
         return AddonPeriod::query()
-            ->where('subscription_period_id', $period->id)
+            ->where('clinic_id', $clinic->id)
             ->where('code', 'odontogram')
             ->whereNull('revoked_at')
+            ->when($startedOnly, fn ($query) => $query->where('starts_at', '<=', $at->utc()))
+            ->where('ends_at', '>', $at->utc())
+            ->whereHas('subscriptionPeriod', fn ($query) => $query->whereNull('revoked_at')->orWhere('revoked_at', '>', $at->utc()))
             ->exists();
     }
 }
