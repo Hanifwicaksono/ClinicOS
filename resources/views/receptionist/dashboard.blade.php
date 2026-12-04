@@ -27,7 +27,7 @@
                 </div>
                 <p class="mt-2 text-sm text-slate-500">Pantau kedatangan dan tangani antrean tanpa berpindah halaman.</p>
                 <p class="mt-1 text-xs font-semibold text-slate-500">Cakupan: {{ $doctorId ? $doctors->firstWhere('id', $doctorId)?->user->name : 'semua dokter' }}.</p>
-                <a href="{{ route('receptionist.patients.index') }}" class="mt-3 inline-flex text-sm font-bold text-clinic-600 hover:text-clinic-700 lg:hidden" wire:navigate>Cari pasien →</a>
+                <a href="{{ route('receptionist.patients.index') }}" class="mt-3 inline-flex text-sm font-bold text-clinic-600 hover:text-clinic-700 lg:hidden" wire:navigate>Cari pasien</a>
             </div>
             <form method="GET" @class(['grid gap-2 sm:items-end', 'sm:grid-cols-[minmax(10rem,1fr)_minmax(12rem,1fr)_auto]' => $doctors->count() > 1, 'sm:grid-cols-[minmax(12rem,1fr)_auto]' => $doctors->count() <= 1])>
                 <div><label class="clinic-label text-xs" for="date">Tanggal</label><input id="date" class="clinic-input" name="date" type="date" value="{{ $date }}"></div>
@@ -178,7 +178,7 @@
             <section class="clinic-card mt-7 overflow-hidden rounded-2xl">
                 <div class="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div><p class="text-xs font-bold uppercase tracking-wider text-clinic-600">{{ $isToday ? 'Tindakan berikutnya' : 'Riwayat operasional' }}</p><h3 class="mt-1 font-extrabold text-clinic-950">{{ $isToday ? 'Antrean yang perlu ditangani' : 'Antrean pada tanggal ini' }}</h3><p class="mt-1 text-sm text-slate-500">Menampilkan {{ $queues->count() }} dari {{ max(0, $remainingQueueCount) }} antrean lainnya.</p></div>
-                    <a href="{{ route('receptionist.queues.index', ['date' => $date, 'doctor_id' => $doctorId]) }}" class="inline-flex min-h-11 items-center justify-center px-2 text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>{{ $isToday ? 'Kelola semua' : 'Lihat semua' }} →</a>
+                    <a href="{{ route('receptionist.queues.index', ['date' => $date, 'doctor_id' => $doctorId]) }}" class="inline-flex min-h-11 items-center justify-center px-2 text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>{{ $isToday ? 'Kelola semua' : 'Lihat semua' }}</a>
                 </div>
                 <div class="divide-y divide-slate-100">
                     @forelse($queues as $queue)

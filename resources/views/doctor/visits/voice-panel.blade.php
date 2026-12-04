@@ -24,7 +24,7 @@
                 <span class="shrink-0 text-xs font-semibold text-slate-500">Pasien</span>
                 <span class="min-w-0 flex-1 truncate text-sm font-semibold text-clinic-950">{{ $visit->patient->name }}</span>
                 <span class="shrink-0 text-xs font-medium text-slate-500">#{{ $visit->id }}</span>
-                <svg class="voice-disclosure-arrow h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="voice-disclosure-arrow h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
             </summary>
             <div class="grid min-w-0 gap-3 border-t border-slate-200 px-3 py-3 sm:grid-cols-2">
                 <div class="min-w-0"><p class="text-xs text-slate-500">Nama pasien</p><p class="mt-1 break-words text-sm font-medium text-clinic-950 [overflow-wrap:anywhere]">{{ $visit->patient->name }}</p></div>
@@ -55,7 +55,7 @@
                 <x-clinic-button type="button" variant="secondary" data-voice-action="resume" hidden>Lanjut Rekam</x-clinic-button>
                 <x-clinic-button type="button" data-voice-action="stop" hidden>Selesai Rekam</x-clinic-button>
                 <x-clinic-button type="button" variant="secondary" data-voice-action="retry" hidden>Coba Lagi</x-clinic-button>
-                <button type="button" class="voice-text-button" data-voice-action="manual">Input manual <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="voice-text-button" data-voice-action="manual">Input manual</button>
                 <details class="voice-options" data-voice-options hidden>
                     <summary class="voice-text-button cursor-pointer">Opsi sesi <span aria-hidden="true">⋯</span></summary>
                     <div class="voice-options-content">
@@ -119,7 +119,7 @@
                     <details class="voice-summary mt-4" data-voice-summary>
                         <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-clinic-800">
                             Ringkasan hasil & kutipan sumber
-                            <svg class="voice-disclosure-arrow h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg class="voice-disclosure-arrow h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
                         </summary>
                         <dl class="space-y-4 border-t border-slate-200 p-4">
                             @foreach(['chief_complaint' => 'Keluhan utama', 'subjective' => 'S · Subjektif', 'objective' => 'O · Objektif', 'assessment' => 'A · Assessment', 'plan' => 'P · Rencana'] as $field => $label)
@@ -154,10 +154,9 @@
                     </label>
                     <x-clinic-button type="button" class="mt-4 w-full" data-voice-action="approve">
                         Isi kolom SOAP
-                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </x-clinic-button>
                     <p class="mt-3 text-[11px] leading-5 text-slate-500">Pengisian hanya menyimpan draft. Lengkapi dan finalisasi melalui form RME.</p>
-                    <button type="button" data-voice-action="manual" class="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-clinic-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinic-500">Lihat form pemeriksaan <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" data-voice-action="manual" class="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-clinic-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinic-500">Lihat form pemeriksaan</button>
                 </aside>
             </div>
         </div>

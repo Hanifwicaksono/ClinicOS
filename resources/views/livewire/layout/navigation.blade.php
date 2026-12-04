@@ -57,7 +57,7 @@ new class extends Component
             @php
                 $links = auth()->user()->isClinicOwner() && ! auth()->user()->subscriptionExists()
                     ? [
-                        ['route' => auth()->user()->clinic_id === null ? 'onboarding.clinic.create' : 'onboarding.plans.index', 'match' => 'onboarding.*', 'label' => 'Selesaikan onboarding', 'icon' => 'M5 12h14M12 5l7 7-7 7'],
+                        ['route' => auth()->user()->clinic_id === null ? 'onboarding.clinic.create' : 'onboarding.plans.index', 'match' => 'onboarding.*', 'label' => 'Selesaikan onboarding', 'icon' => 'M5 5h14v14H5zM8 9h8M8 13h8M8 17h5'],
                         ['route' => 'subscription.payments.index', 'match' => 'subscription.payments.*', 'label' => 'Pembayaran', 'icon' => 'M4 7h16M4 12h16M4 17h10'],
                     ]
                     : (auth()->user()->hasRole('Platform Admin')

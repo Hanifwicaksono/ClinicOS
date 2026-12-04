@@ -4,7 +4,6 @@
     </x-slot>
 
     <div class="mx-auto max-w-4xl space-y-5">
-        <a class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-clinic-700 hover:underline focus-visible:ring-2 focus-visible:ring-clinic-500" href="{{ route('receptionist.appointments.index') }}" wire:navigate><span aria-hidden="true">←</span> Booking & antrean</a>
         <section class="clinic-card overflow-hidden" data-booking-detail>
             <div class="flex flex-wrap items-center justify-between gap-4 bg-clinic-950 p-5 text-white sm:p-7">
                 <div><p class="text-sm text-clinic-200">Nomor antrean</p><p class="clinic-queue-number mt-3 text-3xl sm:text-4xl" data-queue-number>{{ $appointment->queue->display_number }}</p></div>

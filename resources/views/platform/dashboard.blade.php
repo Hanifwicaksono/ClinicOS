@@ -41,7 +41,7 @@
                 ['label' => 'Pembayaran gagal', 'value' => $attention['failedPayments'], 'description' => 'Perlu pemeriksaan pembayaran', 'route' => route('platform.payments.index'), 'tone' => 'bg-red-100 text-red-700'],
             ] as $item)
                 <a href="{{ $item['route'] }}" class="clinic-card group p-5 transition hover:-translate-y-0.5 hover:border-clinic-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500" wire:navigate>
-                    <div class="flex items-center justify-between gap-3"><span class="rounded-xl px-2.5 py-1 text-xs font-bold {{ $item['tone'] }}">{{ $item['value'] }}</span><span class="text-clinic-500 transition group-hover:translate-x-0.5" aria-hidden="true">→</span></div>
+                    <div class="flex items-center justify-between gap-3"><span class="rounded-xl px-2.5 py-1 text-xs font-bold {{ $item['tone'] }}">{{ $item['value'] }}</span></div>
                     <h3 class="mt-4 font-bold text-clinic-950">{{ $item['label'] }}</h3><p class="mt-1 text-xs leading-5 text-slate-500">{{ $item['description'] }}</p>
                 </a>
             @endforeach

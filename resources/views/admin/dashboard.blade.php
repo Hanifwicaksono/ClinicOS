@@ -53,7 +53,7 @@
                     </p>
                 </div>
                 <x-clinic-button href="{{ route($primaryAction['route']) }}" variant="primary" class="w-full shrink-0 sm:w-auto" wire:navigate>
-                    {{ $primaryAction['label'] }} <span aria-hidden="true">→</span>
+                    {{ $primaryAction['label'] }}
                 </x-clinic-button>
             </div>
         </section>
@@ -81,7 +81,7 @@
                     @foreach ($setupItems as $item)
                         <a href="{{ route($item['route']) }}" wire:navigate class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-clinic-200 hover:bg-clinic-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500">
                             <span @class(['flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold', 'bg-clinic-500 text-white' => $item['done'], 'bg-amber-100 text-amber-800' => ! $item['done']])>{{ $item['done'] ? '✓' : '!' }}</span>
-                            <span class="min-w-0 flex-1 text-sm font-semibold text-slate-700">{{ $item['label'] }}</span><span class="text-slate-400" aria-hidden="true">→</span>
+                            <span class="min-w-0 flex-1 text-sm font-semibold text-slate-700">{{ $item['label'] }}</span>
                         </a>
                     @endforeach
                 </div>
