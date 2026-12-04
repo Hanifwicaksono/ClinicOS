@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Doctor;
 use App\Models\Queue;
 use App\QueueStatus;
+use App\Services\Edge\EdgeConnectionState;
+use App\Services\Edge\PendingSyncCounter;
+use App\Services\QueueActionRunner;
 use App\Services\QueueWorkflowService;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
@@ -58,56 +61,78 @@ class QueueController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('queues.index', compact('queues', 'doctors', 'date', 'statusCounts', 'timezone'));
+        $edgeSummary = app(PendingSyncCounter::class)->forClinic($user->clinic_id);
+        $edgeEnabled = (bool) config('edge.enabled');
+        $wanOnline = app(EdgeConnectionState::class)->wanOnline();
+
+        return view('queues.index', compact('queues', 'doctors', 'date', 'statusCounts', 'timezone', 'edgeSummary', 'edgeEnabled', 'wanOnline'));
     }
 
-    public function checkIn(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function checkIn(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('update', $queue);
-        $workflow->checkIn($queue, $request->user());
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} sudah check-in.");
+        return $this->runAction($request, $queue, $runner, 'check-in', "Antrean {$queue->display_number} sudah check-in.",
+            fn (): Queue => $workflow->checkIn($queue, $request->user()));
     }
 
-    public function call(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function call(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('call', $queue);
-        $workflow->call($queue, $request->user());
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} sedang dipanggil.");
+        return $this->runAction($request, $queue, $runner, 'call', "Antrean {$queue->display_number} sedang dipanggil.",
+            fn (): Queue => $workflow->call($queue, $request->user()));
     }
 
-    public function skip(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function skip(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('call', $queue);
-        $workflow->skip($queue, $request->user());
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} dilewati sementara.");
+        return $this->runAction($request, $queue, $runner, 'skip', "Antrean {$queue->display_number} dilewati sementara.",
+            fn (): Queue => $workflow->skip($queue, $request->user()));
     }
 
-    public function returnToWaiting(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function returnToWaiting(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('call', $queue);
-        $workflow->returnToWaiting($queue, $request->user());
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} dikembalikan ke daftar tunggu.");
+        return $this->runAction($request, $queue, $runner, 'return', "Antrean {$queue->display_number} dikembalikan ke daftar tunggu.",
+            fn (): Queue => $workflow->returnToWaiting($queue, $request->user()));
     }
 
-    public function cancel(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function cancel(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('update', $queue);
         $validated = $request->validate(['reason' => ['nullable', 'string', 'max:500']]);
-        $workflow->cancel($queue, $request->user(), $validated['reason'] ?? null);
+        $reason = $validated['reason'] ?? null;
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} dibatalkan.");
+        return $this->runAction($request, $queue, $runner, 'cancel', "Antrean {$queue->display_number} dibatalkan.",
+            fn (): Queue => $workflow->cancel($queue, $request->user(), $reason), ['reason' => $reason]);
     }
 
-    public function markNoShow(Request $request, Queue $queue, QueueWorkflowService $workflow): RedirectResponse|JsonResponse
+    public function markNoShow(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
     {
         $this->authorize('update', $queue);
-        $workflow->markNoShow($queue, $request->user());
 
-        return $this->actionResponse($request, "Antrean {$queue->display_number} ditandai tidak hadir.");
+        return $this->runAction($request, $queue, $runner, 'no-show', "Antrean {$queue->display_number} ditandai tidak hadir.",
+            fn (): Queue => $workflow->markNoShow($queue, $request->user()));
+    }
+
+    /**
+     * Idempotency-Key dikirim Staff Web lewat header (fetch) atau field
+     * tersembunyi _idempotency_key (form biasa). Request ulang dengan key
+     * yang sama mengembalikan hasil pertama tanpa mengubah status lagi.
+     */
+    private function runAction(Request $request, Queue $queue, QueueActionRunner $runner, string $action, string $message, \Closure $apply, array $payload = []): RedirectResponse|JsonResponse
+    {
+        $key = $request->header('Idempotency-Key') ?? $request->input('_idempotency_key');
+        $key = is_string($key) && preg_match('/^[A-Za-z0-9_-]{8,100}$/', $key) ? $key : null;
+
+        $result = $runner->run($queue, $request->user(), $action, $key, $message, $apply, $payload);
+
+        $response = $this->actionResponse($request, $result['message']);
+
+        return $result['replayed'] ? $response->header('Idempotency-Replayed', 'true') : $response;
     }
 
     private function actionResponse(Request $request, string $message): RedirectResponse|JsonResponse

@@ -17,6 +17,8 @@ use App\Http\Controllers\Doctor\VisitController as DoctorVisitController;
 use App\Http\Controllers\Doctor\VoiceSessionController;
 use App\Http\Controllers\DoctorAbsenceController;
 use App\Http\Controllers\DokuNotificationController;
+use App\Http\Controllers\Edge\EdgeSyncController;
+use App\Http\Controllers\Edge\EdgeSyncPushController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Onboarding\ClinicController as OnboardingClinicController;
@@ -39,6 +41,7 @@ use App\Http\Controllers\Receptionist\PatientController as ReceptionistPatientCo
 use App\Http\Controllers\SubscriptionAddonController;
 use App\Http\Controllers\SubscriptionPaymentController;
 use App\Http\Middleware\RedirectToDashboard;
+use App\Http\Middleware\VerifyEdgeSignature;
 use App\Models\AddonPrice;
 use App\Models\SubscriptionPlan;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -290,6 +293,21 @@ Route::domain($baseDomain)->group(function (): void {
         Route::post('{queue}/cancel', [QueueController::class, 'cancel'])->name('cancel');
         Route::post('{queue}/no-show', [QueueController::class, 'markNoShow'])->name('no-show');
     });
+
+    // Resilient Edge Mode: halaman sinkronisasi dan status koneksi Cloud/LAN.
+    Route::get('edge/status', [EdgeSyncController::class, 'status'])
+        ->middleware(['auth', 'verified', 'onboarding.complete', 'role:Clinic Admin|Receptionist|Doctor', 'throttle:120,1'])
+        ->name('edge.status');
+    Route::prefix('edge')->name('edge.')->middleware(['auth', 'verified', 'onboarding.complete', 'role:Clinic Admin|Receptionist'])->group(function () {
+        Route::get('sync', [EdgeSyncController::class, 'index'])->name('sync.index');
+        Route::post('sync/run', [EdgeSyncController::class, 'run'])->middleware('throttle:10,1')->name('sync.run');
+        Route::post('operations/{operation}/resolve', [EdgeSyncController::class, 'resolve'])->name('operations.resolve');
+    });
+
+    // Cloud menerima backlog transaksi dari Edge Node (diamankan HMAC, bukan sesi).
+    Route::post('edge-sync/push', EdgeSyncPushController::class)
+        ->middleware([VerifyEdgeSignature::class, 'throttle:60,1'])
+        ->name('edge.push');
 
     Route::prefix('patient')->name('patient.')->middleware(['auth', 'verified', 'onboarding.complete', 'role:Patient', 'subscription.writable'])->group(function () {
         Route::resource('appointments', PatientAppointmentController::class)->only(['index', 'create', 'show']);

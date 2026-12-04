@@ -243,6 +243,9 @@ async function handleQueueActionSubmit(event) {
 
     setQueueActionPending(form, true);
 
+    // Key dipertahankan bila jaringan putus, jadi klik ulang tidak menjalankan aksi dua kali.
+    form.dataset.idempotencyKey ||= newIdempotencyKey();
+
     try {
         const response = await fetch(form.action, {
             method: form.method,
@@ -250,9 +253,11 @@ async function handleQueueActionSubmit(event) {
             headers: {
                 Accept: 'application/json',
                 'X-Requested-With': 'XMLHttpRequest',
+                'Idempotency-Key': form.dataset.idempotencyKey,
             },
             credentials: 'same-origin',
         });
+        delete form.dataset.idempotencyKey;
         const payload = await response.json().catch(() => ({}));
 
         if (! response.ok) {
@@ -286,11 +291,18 @@ async function handleQueueActionSubmit(event) {
             showQueueActionFeedback('Aksi berhasil, tetapi data terbaru belum dapat dimuat. Muat ulang halaman.');
         }
     } catch (error) {
-        showQueueActionFeedback('Aksi belum dapat dipastikan. Muat ulang data sebelum mencoba lagi.');
+        showQueueActionFeedback('Koneksi ke server terputus. Coba lagi, aksi yang sama tidak akan tercatat dua kali.');
         setQueueActionPending(form, false);
         console.warn('ClinicOS queue action gagal.', error);
     }
 }
+
+function newIdempotencyKey() {
+    return globalThis.crypto?.randomUUID?.() ?? `q-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+// Setelah server LAN terjangkau lagi, muat ulang antrean agar sesuai data server.
+window.addEventListener('clinicos:edge-reconnected', () => scheduleRefresh(true));
 
 function scheduleRefresh(showRefetching = true) {
     window.clearTimeout(refreshTimer);

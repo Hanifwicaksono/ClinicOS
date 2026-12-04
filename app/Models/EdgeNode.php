@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable(['clinic_id', 'name', 'node_key', 'secret', 'is_active', 'last_seen_at'])]
+#[Hidden(['secret'])]
+class EdgeNode extends Model
+{
+    protected function casts(): array
+    {
+        return [
+            'secret' => 'encrypted',
+            'is_active' => 'boolean',
+            'last_seen_at' => 'datetime',
+        ];
+    }
+
+    public function clinic(): BelongsTo
+    {
+        return $this->belongsTo(Clinic::class);
+    }
+}

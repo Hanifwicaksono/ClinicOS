@@ -16,6 +16,10 @@
 <x-app-layout>
     <x-slot name="header"><div class="flex w-full flex-wrap items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Operasional hari ini</p><h1 class="mt-1 text-xl font-extrabold text-clinic-950">Antrean pasien</h1></div>@unless($isDoctor)<x-clinic-button href="{{ route('receptionist.appointments.create') }}" variant="primary" wire:navigate>+ Booking walk-in</x-clinic-button>@endunless</div></x-slot>
 
+    <div class="mb-6 flex flex-wrap items-center gap-3">
+        <x-edge.connection-indicator :mode="$edgeEnabled ? 'edge' : 'cloud'" :wan-online="$wanOnline" :status-url="route('edge.status')" />
+        <x-edge.pending-sync-badge :pending="$edgeSummary['pending']" :conflict="$edgeSummary['conflict']" :stale="$edgeSummary['is_stale']" :href="$isDoctor ? null : route('edge.sync.index')" />
+    </div>
     <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback role="status" aria-live="polite"></div>
     <div data-realtime-queue-channel="clinic.{{ auth()->user()->clinic_id }}.queues" data-realtime-refresh-root>
     @if($errors->any())<div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">{{ $errors->first() }}</div>@endif

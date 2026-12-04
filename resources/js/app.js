@@ -8,6 +8,7 @@
 
 import './echo';
 import './realtime';
+import './edge-status';
 import './rme-autosave';
 import './rme-workspace';
 import './voice-scribe';
