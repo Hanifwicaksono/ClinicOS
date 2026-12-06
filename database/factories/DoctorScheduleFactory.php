@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -20,6 +21,10 @@ class DoctorScheduleFactory extends Factory
     {
         return [
             'doctor_id' => Doctor::factory(),
+            'clinic_branch_id' => fn (array $attributes) => ClinicBranch::query()->firstOrCreate(
+                ['clinic_id' => Doctor::query()->findOrFail($attributes['doctor_id'])->clinic_id, 'name' => 'Cabang Utama'],
+                ['is_active' => true],
+            )->id,
             'day_of_week' => fake()->numberBetween(1, 5),
             'start_time' => '08:00',
             'end_time' => '12:00',

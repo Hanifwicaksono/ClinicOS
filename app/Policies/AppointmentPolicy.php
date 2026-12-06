@@ -49,7 +49,8 @@ class AppointmentPolicy
     {
         return $user->clinic_id !== null
             && $user->clinic_id === $appointment->clinic_id
-            && $user->can('appointment.update');
+            && $user->can('appointment.update')
+            && $user->worksAtBranchOf($appointment);
     }
 
     /**
@@ -65,7 +66,8 @@ class AppointmentPolicy
     {
         return $user->clinic_id !== null
             && $user->clinic_id === $appointment->clinic_id
-            && $user->hasAnyRole(['Clinic Admin', 'Receptionist', 'Doctor']);
+            && $user->hasAnyRole(['Clinic Admin', 'Receptionist', 'Doctor'])
+            && $user->worksAtBranchOf($appointment);
     }
 
     private function ownsAppointment(User $user, Appointment $appointment): bool

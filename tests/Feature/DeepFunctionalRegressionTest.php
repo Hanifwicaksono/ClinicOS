@@ -84,7 +84,7 @@ class DeepFunctionalRegressionTest extends TestCase
         $admin = User::factory()->forClinic($context['clinic'])->create();
         $admin->assignRole('Clinic Admin');
         $schedule = $context['schedule'];
-        $payload = ['doctor_id' => $context['doctor']->id, 'day_of_week' => $schedule->day_of_week,
+        $payload = ['doctor_id' => $context['doctor']->id, 'clinic_branch_id' => $schedule->clinic_branch_id, 'day_of_week' => $schedule->day_of_week,
             'start_time' => '12:00', 'end_time' => '18:00', 'quota' => 20, 'is_active' => true];
         $payload[$field] = $field === 'day_of_week' ? ($schedule->day_of_week + 1) % 7 : $value;
 

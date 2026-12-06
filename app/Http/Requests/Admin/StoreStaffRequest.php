@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\ClinicBranch;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -17,6 +18,27 @@ class StoreStaffRequest extends FormRequest
     public function authorize(): bool
     {
         return $this->user()->can('create', [User::class, $this->input('role')]);
+    }
+
+    /**
+     * A clinic with a single active branch hides the branch choice, so assign that branch.
+     */
+    protected function prepareForValidation(): void
+    {
+        if (! $this->has('branch_ids')) {
+            $activeBranchIds = ClinicBranch::query()->where('clinic_id', $this->user()->clinic_id)->where('is_active', true)->pluck('id');
+            if ($activeBranchIds->count() === 1) {
+                $this->merge(['branch_ids' => $activeBranchIds->all()]);
+            }
+        }
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return ['branch_ids.required' => 'Pilih minimal satu cabang tugas.'];
     }
 
     /**
@@ -39,6 +61,11 @@ class StoreStaffRequest extends FormRequest
             'service_ids.*' => [
                 'integer',
                 Rule::exists(Service::class, 'id')->where('clinic_id', $this->user()->clinic_id),
+            ],
+            'branch_ids' => ['required', 'array', 'min:1'],
+            'branch_ids.*' => [
+                'integer', 'distinct',
+                Rule::exists(ClinicBranch::class, 'id')->where('clinic_id', $this->user()->clinic_id)->where('is_active', true),
             ],
         ];
     }

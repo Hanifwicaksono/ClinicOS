@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
@@ -51,6 +52,24 @@ class ManagementDashboardTest extends TestCase
         $this->assertSame(87500.0, $metrics['service_value']);
         $visit->service->update(['price' => 250000]);
         $this->assertSame('87500.00', $visit->refresh()->total_amount);
+    }
+
+    public function test_admin_dashboard_can_be_filtered_by_branch(): void
+    {
+        $clinic = Clinic::factory()->create();
+        $admin = User::factory()->forClinic($clinic)->create();
+        $admin->assignRole('Clinic Admin');
+        $this->completedVisit($this->appointmentContext($clinic), 87500);
+        $east = $this->appointmentContext($clinic);
+        $branchB = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Timur']);
+        $east['schedule']->update(['clinic_branch_id' => $branchB->id]);
+        $this->completedVisit($east, 12500);
+        $metricsFor = fn (array $query) => $this->actingAs($admin)->get(route('admin.dashboard', $query))->assertOk()->viewData('operationalMetrics');
+
+        $this->assertSame([2, 2, 100000.0], array_values(array_intersect_key($metricsFor([]), array_flip(['bookings', 'completed_visits', 'service_value']))));
+        $this->assertSame([1, 1, 12500.0], array_values(array_intersect_key($metricsFor(['branch' => $branchB->id]), array_flip(['bookings', 'completed_visits', 'service_value']))));
+        $this->get(route('admin.dashboard'))->assertSee('Semua cabang')->assertSee('Seluruh klinik');
+        $this->get(route('admin.dashboard', ['branch' => ClinicBranch::factory()->create()->id]))->assertSessionHasErrors('branch');
     }
 
     public function test_doctor_and_receptionist_dashboards_are_date_and_role_scoped(): void

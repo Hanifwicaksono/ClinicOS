@@ -29,6 +29,11 @@ class ClinicRegistrationService
             $clinic->settings()->create(Arr::only($validated, [
                 'opening_time', 'closing_time', 'timezone', 'queue_prefix',
             ]));
+            $clinic->branches()->create([
+                'name' => 'Cabang Utama',
+                'address' => $clinic->address,
+                'phone' => $clinic->phone,
+            ]);
 
             $owner->update(['clinic_id' => $clinic->id]);
             $this->auditLogger->recordForClinic($clinic, 'clinic.created', $clinic, actor: $owner);

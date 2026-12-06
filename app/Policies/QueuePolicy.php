@@ -33,7 +33,8 @@ class QueuePolicy
             return $queue->doctor->user_id === $user->id;
         }
 
-        return $user->clinic_id !== null && $user->clinic_id === $queue->clinic_id;
+        return $user->clinic_id !== null && $user->clinic_id === $queue->clinic_id
+            && $user->worksAtBranchOf($queue);
     }
 
     /**
@@ -51,7 +52,8 @@ class QueuePolicy
     {
         return $user->clinic_id !== null
             && $user->clinic_id === $queue->clinic_id
-            && $user->can('queue.manage');
+            && $user->can('queue.manage')
+            && $user->worksAtBranchOf($queue);
     }
 
     public function call(User $user, Queue $queue): bool
@@ -64,7 +66,8 @@ class QueuePolicy
             return $queue->doctor->user_id === $user->id;
         }
 
-        return $user->hasAnyRole(['Clinic Admin', 'Receptionist']);
+        return $user->hasAnyRole(['Clinic Admin', 'Receptionist'])
+            && $user->worksAtBranchOf($queue);
     }
 
     public function startVisit(User $user, Queue $queue): bool

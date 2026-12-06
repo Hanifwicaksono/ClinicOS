@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -35,6 +36,12 @@ class StoreDoctorScheduleRequest extends FormRequest
                 'required',
                 Rule::exists(Doctor::class, 'id')->where('clinic_id', $this->user()->clinic_id),
             ],
+            'clinic_branch_id' => [
+                'required',
+                Rule::exists(ClinicBranch::class, 'id')
+                    ->where('clinic_id', $this->user()->clinic_id)
+                    ->where('is_active', true),
+            ],
             'day_of_week' => ['required', 'integer', 'between:0,6'],
             'start_time' => ['required', 'date_format:H:i', 'before:end_time'],
             'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
@@ -50,12 +57,21 @@ class StoreDoctorScheduleRequest extends FormRequest
                 return;
             }
 
-            $settings = $this->user()->clinic?->settings;
+            $branch = ClinicBranch::query()->findOrFail($this->integer('clinic_branch_id'));
+            $current = $this->route('doctor_schedule');
+            $isNewPlacement = ! $current instanceof DoctorSchedule
+                || $current->clinic_branch_id !== $branch->id
+                || $current->doctor_id !== $this->integer('doctor_id');
+            $doctorUserId = Doctor::query()->whereKey($this->integer('doctor_id'))->value('user_id');
 
-            if ($settings !== null
-                && ($this->string('start_time')->toString() < substr($settings->opening_time, 0, 5)
-                    || $this->string('end_time')->toString() > substr($settings->closing_time, 0, 5))) {
-                $validator->errors()->add('start_time', 'Jadwal harus berada di dalam jam operasional klinik.');
+            // Only a new doctor/branch pairing is checked, so editing the quota of an existing session never gets stuck.
+            if ($isNewPlacement && ! $branch->users()->whereKey($doctorUserId)->exists()) {
+                $validator->errors()->add('clinic_branch_id', 'Dokter belum ditugaskan di cabang ini. Tambahkan cabang ini di data staf dokter terlebih dahulu.');
+            }
+
+            if (! $branch->allowsSession($this->user()->clinic?->settings, $this->string('start_time')->toString(), $this->string('end_time')->toString())) {
+                [$opening, $closing] = $branch->hours($this->user()->clinic?->settings);
+                $validator->errors()->add('start_time', "Jadwal harus berada di dalam jam operasional cabang ({$opening}–{$closing}).");
             }
 
             $schedule = $this->route('doctor_schedule');

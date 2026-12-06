@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\AppointmentStatus;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
@@ -15,6 +16,7 @@ use App\Services\BookingService;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class QueueManagementTest extends TestCase
@@ -322,6 +324,47 @@ class QueueManagementTest extends TestCase
      *     queues: array<int, Queue>
      * }
      */
+    public function test_receptionist_only_operates_queues_and_bookings_of_assigned_branches(): void
+    {
+        $context = $this->queueContext();
+        $branchA = $context['schedule']->branch;
+        $branchA->update(['name' => 'Cabang Barat']);
+        $branchB = ClinicBranch::factory()->for($context['clinic'])->create(['name' => 'Cabang Timur']);
+        $context['receptionist']->branches()->attach($branchA);
+        $scheduleB = DoctorSchedule::factory()->for($context['doctor'])->create([
+            'clinic_branch_id' => $branchB->id, 'day_of_week' => now('Asia/Jakarta')->dayOfWeek, 'start_time' => '00:01', 'end_time' => '23:59',
+        ]);
+        $booking = fn (?User $actor) => app(BookingService::class)->book($context['clinic'], [
+            'patient_id' => Patient::factory()->for($context['clinic'])->create(['name' => 'Pasien Timur'])->id,
+            'doctor_id' => $context['doctor']->id, 'service_id' => $context['doctor']->services()->value('services.id'),
+            'doctor_schedule_id' => $scheduleB->id, 'appointment_date' => $context['date'], 'idempotency_key' => Str::uuid()->toString(),
+        ], $actor, 'RECEPTIONIST');
+        $queueB = $booking(null)['appointment']->queue;
+        $receptionist = $context['receptionist']->fresh();
+
+        $this->actingAs($receptionist)->get(route('receptionist.queues.index', ['date' => $context['date']]))
+            ->assertOk()->assertSee('Pasien 1')->assertDontSee('Pasien Timur')->assertDontSee('Semua cabang');
+        $this->get(route('receptionist.queues.index', ['branch_id' => $branchB->id]))->assertSessionHasErrors('branch_id');
+        $this->get(route('receptionist.appointments.index'))->assertOk()->assertSee('Pasien 1')->assertDontSee('Pasien Timur');
+        $this->get(route('receptionist.appointments.show', $queueB->appointment))->assertForbidden();
+        $this->postJson(route('queues.check-in', $queueB))->assertForbidden();
+        $this->postJson(route('queues.check-in', $context['queues'][0]))->assertOk();
+        try {
+            $booking($receptionist);
+            $this->fail('Booking outside the assigned branch must be rejected.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(['Sesi ini berada di luar cabang tugas Anda.'], $exception->errors()['doctor_schedule_id']);
+        }
+
+        $admin = User::factory()->forClinic($context['clinic'])->create();
+        $admin->assignRole('Clinic Admin');
+        $this->actingAs($admin)->get(route('receptionist.queues.index', ['date' => $context['date'], 'branch_id' => $branchB->id]))
+            ->assertOk()->assertSee('Semua cabang')->assertSee('Pasien Timur')->assertDontSee('Pasien 1');
+        // A doctor working at both branches keeps seeing their own queue from each one, without a branch filter.
+        $this->actingAs($context['doctor_user'])->get(route('doctor.queues.index', ['date' => $context['date']]))
+            ->assertOk()->assertSee('Pasien 1')->assertSee('Pasien Timur')->assertDontSee('Semua cabang');
+    }
+
     private function queueContext(int $queueCount = 1): array
     {
         $clinic = Clinic::factory()->create();

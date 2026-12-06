@@ -26,19 +26,12 @@
         </section>
     @else
         @php
-            $setupItems = [
-                ['done' => true, 'label' => 'Profil dan jam operasional', 'route' => 'admin.clinic.index'],
-                ['done' => $metrics['services'] > 0, 'label' => 'Daftar layanan', 'route' => 'admin.services.index'],
-                ['done' => $metrics['doctors'] > 0, 'label' => 'Akun dokter', 'route' => 'admin.staff.index'],
-                ['done' => $metrics['schedules'] > 0, 'label' => 'Jadwal praktik', 'route' => 'admin.doctor-schedules.index'],
-            ];
-            $setupComplete = collect($setupItems)->every(fn (array $item): bool => $item['done']);
-            $primaryAction = match (true) {
-                $metrics['doctors'] === 0 => ['label' => 'Tambah dokter', 'route' => 'admin.staff.create'],
-                $metrics['services'] === 0 => ['label' => 'Tambah layanan', 'route' => 'admin.services.create'],
-                $metrics['schedules'] === 0 => ['label' => 'Buat jadwal', 'route' => 'admin.doctor-schedules.create'],
-                default => ['label' => 'Lihat antrean', 'route' => 'receptionist.queues.index'],
-            };
+            $nextSetupStep = collect($setupSteps)->firstWhere('done', false);
+            $setupItems = [['done' => true, 'label' => 'Profil dan jam operasional', 'route' => 'admin.clinic.index'], ...$setupSteps];
+            $setupComplete = $nextSetupStep === null;
+            $primaryAction = $nextSetupStep
+                ? ['label' => $nextSetupStep['create_label'], 'route' => $nextSetupStep['create_route']]
+                : ['label' => 'Lihat antrean', 'route' => 'receptionist.queues.index'];
         @endphp
 
         <section class="mb-6 overflow-hidden rounded-3xl bg-clinic-950 px-6 py-8 text-white sm:px-8">
@@ -58,7 +51,7 @@
             </div>
         </section>
 
-        <x-report.filter-bar class="mb-6" title="Periode operasional" :from="old('from', $from)" :to="old('to', $to)" :timezone="$timezone" />
+        <x-report.filter-bar class="mb-6" title="Periode operasional" :from="old('from', $from)" :to="old('to', $to)" :timezone="$timezone" :branches="$branches" :branch="$branchId" />
 
         <section class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan operasional">
             @foreach ([
@@ -74,7 +67,7 @@
         <section class="grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
             <div class="clinic-card p-6">
                 <div class="flex items-start justify-between gap-4">
-                    <div><p class="text-xs font-bold uppercase tracking-wider text-clinic-600">Kesiapan klinik</p><h3 class="mt-2 text-lg font-extrabold text-clinic-950">{{ $setupComplete ? 'Operasional siap dijalankan' : 'Masih ada yang perlu disiapkan' }}</h3><p class="mt-1 text-sm text-slate-500">Kelola fondasi klinik dari pintasan berikut.</p></div>
+                    <div><p class="text-xs font-bold uppercase tracking-wider text-clinic-600">Kesiapan klinik</p><h3 class="mt-2 text-lg font-extrabold text-clinic-950">{{ $setupComplete ? 'Operasional siap dijalankan' : 'Masih ada yang perlu disiapkan' }}</h3><p class="mt-1 text-sm text-slate-500">Kelola fondasi klinik dari pintasan berikut.@if (! $setupComplete && auth()->user()->isClinicOwner()) <a href="{{ route('onboarding.setup') }}" class="font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Buka panduan setup</a>@endif</p></div>
                     <span @class(['rounded-full px-3 py-1 text-xs font-bold', 'bg-clinic-100 text-clinic-700' => $setupComplete, 'bg-amber-100 text-amber-800' => ! $setupComplete])>{{ collect($setupItems)->where('done', true)->count() }}/{{ count($setupItems) }} selesai</span>
                 </div>
                 <div class="mt-6 grid gap-3 sm:grid-cols-2">
@@ -85,7 +78,8 @@
                         </a>
                     @endforeach
                 </div>
-                <dl class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
+                @if ($branches)<p class="mt-6 border-t border-slate-100 pt-6 text-xs font-bold uppercase tracking-wider text-slate-500">Seluruh klinik</p>@endif
+                <dl @class(['grid grid-cols-2 gap-3 sm:grid-cols-4', 'mt-3' => $branches, 'mt-6 border-t border-slate-100 pt-6' => ! $branches])>
                     @foreach ([['Dokter', $metrics['doctors']], ['Resepsionis', $metrics['receptionists']], ['Layanan', $metrics['services']], ['Sesi jadwal', $metrics['schedules']]] as [$label, $value])
                         <div><dt class="text-xs font-semibold text-slate-500">{{ $label }}</dt><dd class="mt-1 text-xl font-extrabold text-clinic-950">{{ $value }}</dd></div>
                     @endforeach

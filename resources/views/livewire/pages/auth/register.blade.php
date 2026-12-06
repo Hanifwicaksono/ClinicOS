@@ -54,7 +54,8 @@ new #[Layout('layouts.guest')] class extends Component
             return $user;
         });
 
-        event(new Registered($user));
+        // Akun sudah tersimpan; gagal kirim email tidak boleh menggagalkan registrasi. Tautan bisa dikirim ulang dari halaman verifikasi.
+        rescue(fn () => event(new Registered($user)));
 
         Auth::login($user);
 

@@ -50,6 +50,17 @@ class PatientSeeder extends Seeder
             ['nik' => '3273102404020010', 'name' => 'Lina Marlina', 'birth_date' => '2002-04-24', 'gender' => 'FEMALE', 'phone' => '083812340010', 'email' => 'lina.marlina@example.test', 'address' => 'Ujungberung, Kota Bandung', 'is_active' => true],
             ['nik' => '3273110519450011', 'name' => 'Soedarto', 'birth_date' => '1945-10-05', 'gender' => 'MALE', 'phone' => '081377770011', 'email' => null, 'address' => 'Cibeunying Kaler, Kota Bandung', 'is_active' => true],
             ['nik' => '3273121203930012', 'name' => 'Fitri Handayani', 'birth_date' => '1993-03-12', 'gender' => 'FEMALE', 'phone' => '089612340012', 'email' => 'fitri.handayani@example.test', 'address' => 'Regol, Kota Bandung', 'is_active' => false],
+            // Children and older patients for Cabang Dago's pediatric sessions and chronic-care bookings.
+            ['nik' => '3273131406190013', 'name' => 'Kirana Ayu', 'birth_date' => '2019-06-14', 'gender' => 'FEMALE', 'phone' => '081277880013', 'email' => null, 'address' => 'Dago, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273142201210014', 'name' => 'Raffa Aditya', 'birth_date' => '2021-01-22', 'gender' => 'MALE', 'phone' => '081277880014', 'email' => null, 'address' => 'Coblong, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273150907170015', 'name' => 'Alya Zahra', 'birth_date' => '2017-07-09', 'gender' => 'FEMALE', 'phone' => '085722110015', 'email' => 'orangtua.alya@example.test', 'address' => 'Cidadap, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273163011200016', 'name' => 'Bima Saputra', 'birth_date' => '2020-11-30', 'gender' => 'MALE', 'phone' => '081399120016', 'email' => null, 'address' => 'Sukasari, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273170205160017', 'name' => 'Keisha Amanda', 'birth_date' => '2016-05-02', 'gender' => 'FEMALE', 'phone' => '087744330017', 'email' => 'orangtua.keisha@example.test', 'address' => 'Dago, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273181803220018', 'name' => 'Daffa Ramadhan', 'birth_date' => '2022-03-18', 'gender' => 'MALE', 'phone' => '081255660018', 'email' => null, 'address' => 'Cibeunying Kidul, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273192510180019', 'name' => 'Naura Salsabila', 'birth_date' => '2018-10-25', 'gender' => 'FEMALE', 'phone' => '089677880019', 'email' => null, 'address' => 'Bandung Wetan, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273201209140020', 'name' => 'Gilang Permana', 'birth_date' => '2014-09-12', 'gender' => 'MALE', 'phone' => '082144550020', 'email' => null, 'address' => 'Sumur Bandung, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273210704670021', 'name' => 'Ratna Sari', 'birth_date' => '1967-04-07', 'gender' => 'FEMALE', 'phone' => '081322990021', 'email' => 'ratna.sari@example.test', 'address' => 'Cicadas, Kota Bandung', 'is_active' => true],
+            ['nik' => '3273222108550022', 'name' => 'Agus Salim', 'birth_date' => '1955-08-21', 'gender' => 'MALE', 'phone' => '081311220022', 'email' => null, 'address' => 'Babakan Ciparay, Kota Bandung', 'is_active' => true],
         ];
 
         foreach ($patients as $patientData) {

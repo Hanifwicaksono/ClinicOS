@@ -154,6 +154,51 @@
             </div>
         </section>
 
+        @if ($clinic->branches->count() > 1)
+            <section class="co-clinic-section co-clinic-services" id="cabang" aria-labelledby="branches-heading">
+                <div class="co-clinic-container">
+                    <div class="co-clinic-section-heading">
+                        <div>
+                            <span class="co-clinic-section-kicker">CABANG KLINIK</span>
+                            <h2 id="branches-heading">Pilih lokasi<br><span>yang paling dekat.</span></h2>
+                        </div>
+                        <p></p>
+                    </div>
+
+                    <div class="co-clinic-service-grid">
+                        @foreach ($clinic->branches as $branch)
+                            @php([$opening, $closing] = $branch->hours($clinic->settings))
+                            <article class="co-clinic-service-card">
+                                <div class="co-clinic-service-top">
+                                    <span class="co-clinic-service-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                                    </span>
+                                    @if ($opening)<span class="co-clinic-service-index">BUKA {{ $opening }} – {{ $closing }}</span>@endif
+                                </div>
+                                <h3 title="{{ $branch->name }}">{{ $branch->name }}</h3>
+                                <p>{{ $branch->address ?: 'Alamat cabang belum diisi.' }}@if ($branch->phone)<br>Telp. {{ $branch->phone }}@endif</p>
+                                <div class="co-clinic-schedule-list">
+                                    @forelse ($schedulesByBranch->get($branch->id, collect()) as $row)
+                                        <div class="co-clinic-schedule">
+                                            <span>{{ $row['schedule']->day_name }} · {{ $row['doctor']->user?->name ?? 'Dokter' }}</span>
+                                            <strong>{{ substr($row['schedule']->start_time, 0, 5) }} – {{ substr($row['schedule']->end_time, 0, 5) }}</strong>
+                                        </div>
+                                    @empty
+                                        <p class="co-clinic-schedule-empty">Jadwal praktik di cabang ini belum tersedia.</p>
+                                    @endforelse
+                                </div>
+                                @if ($isPatientAccount || auth()->guest())
+                                    <a class="co-clinic-service-link" href="{{ route('public.booking.create', ['clinic' => $clinic, 'cabang' => $branch->slug]) }}" aria-label="{{ $isPatientAccount ? 'Booking di' : 'Masuk untuk booking di' }} {{ $branch->name }}">
+                                        {{ $isPatientAccount ? 'Booking di cabang ini' : 'Masuk untuk booking' }} <span aria-hidden="true">↗</span>
+                                    </a>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
         <section class="co-clinic-section co-clinic-doctors" id="dokter" aria-labelledby="doctors-heading">
             <div class="co-clinic-container">
                 <div class="co-clinic-section-heading">
@@ -180,7 +225,7 @@
                                 <div class="co-clinic-schedule-list">
                                     @forelse ($doctor->schedules as $schedule)
                                         <div class="co-clinic-schedule">
-                                            <span>{{ $schedule->day_name }}</span>
+                                            <span>{{ $schedule->day_name }}@if ($clinic->branches->count() > 1) · {{ $clinic->branches->firstWhere('id', $schedule->clinic_branch_id)?->name }}@endif</span>
                                             <strong>{{ substr($schedule->start_time, 0, 5) }} – {{ substr($schedule->end_time, 0, 5) }}</strong>
                                         </div>
                                     @empty
