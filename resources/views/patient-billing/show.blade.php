@@ -1,6 +1,30 @@
 <x-app-layout>@php($financialLabels = ['BILL_FINALIZED'=>'Tagihan difinalisasi','CASH_RECEIVED'=>'Dana diterima','DEPOSIT_ALLOCATED'=>'Uang muka dialokasikan','DISCOUNT'=>'Potongan biaya','DISCOUNT_REVERSAL'=>'Pembalikan potongan','WRITE_OFF'=>'Penghapusan piutang','WRITE_OFF_REVERSAL'=>'Pembalikan penghapusan piutang','REFUND'=>'Pengembalian dana','REFUND_COMPLETED'=>'Dana telah dikembalikan','PAYMENT_REVERSAL'=>'Koreksi penerimaan','CHARGE_CORRECTION'=>'Koreksi dasar layanan','ALLOCATE_FUNDS'=>'Alokasi dana tersedia'])
 <x-slot name="header"><div><a class="text-sm underline" href="{{ route('patient-billing.index') }}">Tagihan layanan</a><h1 class="mt-2 text-xl font-extrabold">{{ $bill->bill_number }} | {{ $bill->patient->name }}</h1></div></x-slot>
-<div class="space-y-6"><section class="clinic-card p-5"><p class="font-bold">{{ $bill->service_name }}</p>
+<div class="space-y-6"><section class="clinic-card p-5" data-invoice-detail>
+<h2 class="text-lg font-extrabold text-clinic-950">Identitas dan kunjungan</h2>
+<dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<div><dt class="text-sm text-slate-500">Nama pasien</dt><dd class="mt-1 font-bold text-clinic-950">{{ $invoiceDetails['patient_name'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Nomor rekam medis</dt><dd class="mt-1 font-bold">{{ $invoiceDetails['medical_record_number'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Invoice</dt><dd class="mt-1 font-bold">{{ $bill->bill_number ?: '-' }}</dd></div>
+<div><dt class="text-sm text-slate-500">Visit</dt><dd class="mt-1 font-semibold">{{ $invoiceDetails['visit_number'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Tanggal Visit</dt><dd class="mt-1 font-semibold">{{ $invoiceDetails['visit_date'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Poli</dt><dd class="mt-1 font-semibold">{{ $invoiceDetails['poly'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Dokter</dt><dd class="mt-1 font-semibold">{{ $invoiceDetails['doctor_name'] }}</dd></div>
+<div><dt class="text-sm text-slate-500">Spesialisasi dokter</dt><dd class="mt-1 font-semibold">{{ $invoiceDetails['doctor_specialization'] }}</dd></div>
+</dl>
+</section>
+<section class="clinic-card p-5" data-invoice-line-items>
+<h2 class="text-lg font-extrabold text-clinic-950">Rincian layanan</h2>
+<div class="mt-4 overflow-x-auto clinic-table-scroll" tabindex="0" role="region" aria-label="Rincian layanan invoice">
+<table class="clinic-table w-full text-left text-sm">
+<thead><tr><th>Layanan</th><th class="text-right">Qty</th><th class="text-right">Tarif</th><th class="text-right">Subtotal</th></tr></thead>
+<tbody><tr><td class="font-semibold">{{ $invoiceDetails['service_name'] }}</td><td class="text-right tabular-nums">{{ $invoiceDetails['quantity'] }}</td><td class="text-right tabular-nums"><x-billing.money :minor="$invoiceDetails['tariff_minor']" /></td><td class="text-right tabular-nums"><x-billing.money :minor="$invoiceDetails['subtotal_minor']" /></td></tr></tbody>
+<tfoot><tr><th colspan="3" class="text-right">Total tagihan</th><th class="text-right tabular-nums"><x-billing.money :minor="$invoiceDetails['total_minor']" /></th></tr></tfoot>
+</table>
+</div>
+<p class="mt-3 text-xs leading-5 text-slate-500">Satu layanan utama: Qty 1 menunjukkan satu baris layanan. Total mengikuti total tagihan existing.</p>
+</section>
+<section class="clinic-card p-5"><p class="font-bold">{{ $bill->service_name }}</p>
 @if($operate || $patient)<div class="mt-3 flex flex-wrap items-center gap-3" data-bill-balance><x-status-badge :status="$balance['status']" /><span class="text-xs font-semibold text-slate-500">Pengembalian dana:</span>@if($balance['refund_status']==='PENDING')<span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900" data-status="PENDING">Menunggu pengembalian</span>@else<x-status-badge :status="$balance['refund_status']" />@endif</div><dl class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">@foreach(['billed_minor'=>'Tagihan bersih','paid_minor'=>'Pembayaran teralokasi','writeoff_minor'=>'Write-off (bukan kas)','due_minor'=>'Sisa kewajiban','excess_minor'=>'Kelebihan alokasi','unallocated_minor'=>'Dana belum dialokasikan'] as $key=>$label)<div><dt class="text-sm text-slate-500">{{ $label }}</dt><dd class="mt-1 text-xl font-bold"><x-billing.money :minor="$balance[$key]" /></dd></div>@endforeach</dl><p class="mt-4 text-sm text-slate-500">Pembayaran yang menunggu verifikasi belum dihitung sebagai pelunasan. Penghapusan piutang berbeda dari pembayaran. Pelayanan pasien tetap mengikuti status pemeriksaannya.</p>@else<p class="mt-3">Nilai tagihan layanan relevan: <x-billing.money :minor="$balance['billed_minor']" /></p><p class="mt-2 text-sm">Rincian penerimaan dan persetujuan dikelola administrasi klinik.</p>@endif
 @if($bill->review_required)<p class="mt-4 rounded-xl bg-amber-50 p-3">Dasar layanan berubah atau belum disahkan. Tinjau validasi dokter sebelum koreksi tagihan.</p>@endif
 @if($operate && $bill->tasks->where('status','OPEN')->isNotEmpty())<p class="mt-3 rounded-xl bg-amber-50 p-3">Tugas administratif terbuka: tinjau kewajiban belum lunas, dana berlebih, atau dasar layanan. Tugas ini tidak memblokir booking pasien.</p>@endif
