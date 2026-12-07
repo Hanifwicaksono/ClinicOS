@@ -111,7 +111,7 @@ class CareContinuityController extends Controller
         $operations = $actor->clinic_id === $continuation->clinic_id && $actor->hasAnyRole(['Clinic Admin', 'Receptionist']) && $actor->can('appointment.create');
         abort_unless($clinical || $operations, 403);
         $continuation->load(['source.patient', 'receivingDoctor.user', 'targetAppointment', 'continuationVisit']);
-        $schedules = DoctorSchedule::query()->where('doctor_id', $continuation->receiving_doctor_id)->where('is_active', true)->orderBy('day_of_week')->orderBy('start_time')->get();
+        $schedules = DoctorSchedule::query()->where('doctor_id', $continuation->receiving_doctor_id)->where('is_active', true)->when($actor->branchIds() !== null, fn ($query) => $query->whereIn('clinic_branch_id', $actor->branchIds()))->orderBy('day_of_week')->orderBy('start_time')->get();
 
         return view('care-continuity.handoff', compact('continuation', 'clinical', 'operations', 'schedules'));
     }

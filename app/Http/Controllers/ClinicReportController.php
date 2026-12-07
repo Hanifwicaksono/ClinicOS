@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ClinicBranch;
 use App\Models\ClinicReportExport;
 use App\Services\AuditLogger;
 use App\Services\ClinicReportService;
@@ -9,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -22,7 +24,12 @@ class ClinicReportController extends Controller
         abort_if($kinds->isEmpty(), 403);
         $reports = ClinicReportExport::query()->where('clinic_id', $actor->clinic_id)->where('requested_by_user_id', $actor->id)->whereIn('kind', $kinds)->latest('id')->paginate(20);
 
-        return view('clinic-reports.index', compact('reports', 'kinds'));
+        $branches = ClinicBranch::query()->where('clinic_id', $actor->clinic_id)
+            ->when($actor->branchIds() !== null, fn ($query) => $query->whereKey($actor->branchIds()))
+            ->orderByDesc('is_active')->orderBy('id')->pluck('name', 'id');
+        $clinicWideAllowed = $actor->branchIds() === null;
+
+        return view('clinic-reports.index', compact('reports', 'kinds', 'branches', 'clinicWideAllowed'));
     }
 
     public function store(Request $request, ClinicReportService $service): RedirectResponse|JsonResponse
@@ -31,7 +38,11 @@ class ClinicReportController extends Controller
         abort_unless($actor->clinic_id !== null, 403);
         $data = $request->validate(['request_id' => ['required', 'uuid'], 'kind' => ['required', 'in:activity,queue,service,finance'],
             'range_from' => ['required', 'date_format:Y-m-d', 'after_or_equal:1000-01-02', 'before_or_equal:9999-12-30'],
-            'range_until' => ['required', 'date_format:Y-m-d', 'after_or_equal:range_from', 'before_or_equal:9999-12-30'], 'expires_at' => ['required', 'date_format:Y-m-d\TH:i']]);
+            'range_until' => ['required', 'date_format:Y-m-d', 'after_or_equal:range_from', 'before_or_equal:9999-12-30'], 'expires_at' => ['required', 'date_format:Y-m-d\TH:i'],
+            // Finance stays clinic-wide: one bill can span continuation visits in several sessions.
+            'clinic_branch_id' => ['nullable', 'integer', 'prohibited_if:kind,finance', Rule::exists(ClinicBranch::class, 'id')->where('clinic_id', $actor->clinic_id),
+                ...($actor->branchIds() === null ? [] : ['required', Rule::in($actor->branchIds())])]],
+            ['clinic_branch_id.prohibited_if' => 'Laporan keuangan selalu untuk seluruh klinik.', 'clinic_branch_id.required' => 'Pilih cabang laporan.']);
         $report = $service->request($actor->clinic, $actor, $data);
         $url = route('clinic-reports.show', $report);
 

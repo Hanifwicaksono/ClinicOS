@@ -23,6 +23,8 @@ class DemoUserSeeder extends Seeder
             'admin' => ['Clinic Administrator', 'Clinic Admin', UserAccountType::ClinicOwner],
             'doctor' => ['dr. Budi Santoso', 'Doctor', null],
             'receptionist' => ['Siti Rahma', 'Receptionist', null],
+            'pediatrician' => ['dr. Anita Wijaya, Sp.A', 'Doctor', null],
+            'receptionist.dago' => ['Rina Kartika', 'Receptionist', null],
             'patient' => ['Ahmad Fauzi', 'Patient', UserAccountType::Patient],
         ] as $prefix => [$name, $role, $accountType]) {
             $user = User::updateOrCreate(

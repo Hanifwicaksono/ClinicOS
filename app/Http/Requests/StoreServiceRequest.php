@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ClinicBranch;
 use App\Models\Service;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -34,6 +35,8 @@ class StoreServiceRequest extends FormRequest
             'duration_minutes' => ['required', 'integer', 'min:5', 'max:480'],
             'is_active' => ['required', 'boolean'],
             'allows_patient_deposit' => ['sometimes', 'boolean'],
+            'branch_ids' => ['sometimes', 'array'],
+            'branch_ids.*' => ['integer', 'distinct', Rule::exists(ClinicBranch::class, 'id')->where('clinic_id', $this->user()->clinic_id)],
         ];
     }
 }

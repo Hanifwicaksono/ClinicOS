@@ -29,9 +29,12 @@ class DashboardController extends Controller
         ]);
         $date = CarbonImmutable::parse($validated['date'] ?? now($timezone)->toDateString(), $timezone);
         $doctorId = $validated['doctor_id'] ?? null;
+        $branchIds = $request->user()->branchIds();
+        $inAssignedBranches = fn ($query) => $query->when($branchIds !== null, fn ($scoped) => $scoped->whereHas('schedule', fn ($schedule) => $schedule->whereIn('clinic_branch_id', $branchIds)));
         $queueQuery = Queue::query()
             ->where('clinic_id', $clinicId)
             ->whereDate('queue_date', $date)
+            ->tap($inAssignedBranches)
             ->when($doctorId !== null, fn ($query) => $query->where('doctor_id', $doctorId));
         $statusCounts = (clone $queueQuery)
             ->selectRaw('status, count(*) as total')
@@ -40,6 +43,7 @@ class DashboardController extends Controller
         $appointmentCounts = Appointment::query()
             ->where('clinic_id', $clinicId)
             ->whereDate('appointment_date', $date)
+            ->tap($inAssignedBranches)
             ->when($doctorId !== null, fn ($query) => $query->where('doctor_id', $doctorId))
             ->selectRaw('status, count(*) as total')
             ->groupBy('status')

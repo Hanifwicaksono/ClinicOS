@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Clinic;
 use App\Models\User;
+use App\Services\Realtime\AccessMutations;
 use DomainException;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Arr;
@@ -53,8 +54,11 @@ class StaffAccountService
                 $doctor->services()->sync($data['service_ids'] ?? []);
             }
 
+            $user->branches()->sync($data['branch_ids']);
+
             $this->auditLogger->record($actor, 'staff.created', $user, [
                 'role' => $data['role'],
+                'branch_ids' => array_map('intval', $data['branch_ids']),
             ]);
 
             return $user;
@@ -123,6 +127,10 @@ class StaffAccountService
                 }
             }
 
+            if (! $deactivationOnly) {
+                $this->syncBranches($actor, $staff, array_map('intval', $data['branch_ids']));
+            }
+
             $this->auditLogger->record($actor, 'staff.updated', $staff, [
                 'role' => $staff->roles()->value('name'),
                 'is_active' => $staff->is_active,
@@ -134,5 +142,24 @@ class StaffAccountService
 
             return $staff->load('doctor.services', 'roles');
         });
+    }
+
+    /**
+     * Branch access is part of what the staff member may see, so a change also invalidates their realtime grants.
+     *
+     * @param  list<int>  $branchIds
+     */
+    private function syncBranches(User $actor, User $staff, array $branchIds): void
+    {
+        $before = $staff->branches()->orderBy('clinic_branches.id')->pluck('clinic_branches.id')->all();
+        sort($branchIds);
+
+        if ($before === $branchIds) {
+            return;
+        }
+
+        $staff->branches()->sync($branchIds);
+        app(AccessMutations::class)->bump($staff->id);
+        $this->auditLogger->record($actor, 'staff.branches_updated', $staff, ['from' => $before, 'to' => $branchIds]);
     }
 }

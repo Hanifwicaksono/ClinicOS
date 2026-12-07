@@ -6,6 +6,7 @@ use App\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\AppointmentReplacement;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\DoctorSchedule;
 use App\Models\FollowUp;
 use App\Models\Patient;
@@ -116,6 +117,14 @@ class BookingService
                 throw ValidationException::withMessages([
                     'service_id' => 'Layanan tidak tersedia untuk dokter yang dipilih.',
                 ]);
+            }
+            if ($actor !== null && ! $actor->worksAtBranch($schedule->clinic_branch_id)) {
+                throw ValidationException::withMessages(['doctor_schedule_id' => 'Sesi ini berada di luar cabang tugas Anda.']);
+            }
+            // A protected continuation (or its replacement) keeps the service locked from its source visit.
+            $serviceIsLocked = $continuation?->protected_service || ($replacementFor !== null && $this->protectedContinuation($replacementFor));
+            if (! $serviceIsLocked && ! $service->isOfferedAt($schedule->clinic_branch_id)) {
+                throw ValidationException::withMessages(['service_id' => 'Layanan tidak tersedia di cabang ini.']);
             }
 
             $price = $continuation !== null ? $continuation->service_price : ($replacementFor !== null && $replacementFor->service_id === $service->id ? $replacementFor->service_price : $service->price);
@@ -297,6 +306,12 @@ class BookingService
             ->whereHas('doctors', fn ($query) => $query->whereKey($schedule->doctor_id))->first();
         if ($service === null) {
             throw ValidationException::withMessages(['service_id' => 'Layanan tujuan tidak tersedia.']);
+        }
+        if (! $actor->worksAtBranch($schedule->clinic_branch_id)) {
+            throw ValidationException::withMessages(['doctor_schedule_id' => 'Sesi ini berada di luar cabang tugas Anda.']);
+        }
+        if (! $this->protectedContinuation($original) && ! $service->isOfferedAt($schedule->clinic_branch_id)) {
+            throw ValidationException::withMessages(['service_id' => 'Layanan tidak tersedia di cabang ini.']);
         }
 
         return ['schedule' => $schedule, 'service' => $service, 'price' => (string) ($original->service_id === $service->id ? $original->service_price : $service->price), 'date' => $date->toDateString()];
@@ -588,11 +603,10 @@ class BookingService
             ]);
         }
 
-        $settings = $clinic->settings;
-        if ($settings !== null && (substr($schedule->start_time, 0, 5) < substr($settings->opening_time, 0, 5)
-            || substr($schedule->end_time, 0, 5) > substr($settings->closing_time, 0, 5))) {
+        // Legacy schedules without a branch fall back to the clinic's hours through an empty branch.
+        if (! ($schedule->branch ?? new ClinicBranch)->allowsSession($clinic->settings, $schedule->start_time, $schedule->end_time)) {
             throw ValidationException::withMessages([
-                'doctor_schedule_id' => 'Sesi berada di luar jam operasional klinik saat ini. Pilih sesi lain atau hubungi klinik.',
+                'doctor_schedule_id' => 'Sesi berada di luar jam operasional cabang saat ini. Pilih sesi lain atau hubungi klinik.',
             ]);
         }
 

@@ -23,20 +23,28 @@ class PublicBookingController extends Controller
         abort_unless($request->user()?->account_type === UserAccountType::Patient, 403);
         abort_unless($clinic->is_active && $subscriptionService->canCreateBooking($clinic), 404);
 
+        $branchSlug = $request->validate(['cabang' => ['nullable', 'string', 'max:80']])['cabang'] ?? null;
+        $branch = $branchSlug === null ? null
+            : $clinic->branches()->where('is_active', true)->where('slug', $branchSlug)->firstOrFail();
+        $inBranch = fn ($scheduleQuery) => $scheduleQuery->where('is_active', true)
+            ->when($branch, fn ($query) => $query->where('clinic_branch_id', $branch->id));
+
         $clinic->load([
             'services' => fn ($query) => $query->where('is_active', true)->orderBy('name'),
             'doctors' => fn ($query) => $query
                 ->where('is_active', true)
                 ->whereHas('user', fn ($userQuery) => $userQuery->where('is_active', true))
+                ->when($branch, fn ($doctorQuery) => $doctorQuery->whereHas('schedules', $inBranch))
                 ->with([
                     'user:id,name',
                     'services' => fn ($serviceQuery) => $serviceQuery->where('is_active', true),
-                    'schedules' => fn ($scheduleQuery) => $scheduleQuery->where('is_active', true)->orderBy('day_of_week')->orderBy('start_time'),
+                    'schedules' => fn ($scheduleQuery) => $inBranch($scheduleQuery)->orderBy('day_of_week')->orderBy('start_time'),
                 ]),
         ]);
 
         return view('public.booking', [
             'clinic' => $clinic,
+            'branch' => $branch,
             'idempotencyKey' => Str::uuid()->toString(),
             'patientProfile' => $request->user()->patientProfiles()->where('clinic_id', $clinic->id)->first(),
         ]);
