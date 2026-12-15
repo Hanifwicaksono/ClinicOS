@@ -11,13 +11,13 @@
         <p class="mt-2 text-sm text-slate-500">Hanya menampilkan rekam medis pasien yang di tangani.</p>
     </div>
 
-    <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <section class="mb-6 grid grid-cols-3 gap-2 sm:gap-4">
         @foreach ([
             ['Semua', $summary['total'], 'text-clinic-700'],
-            ['Draft', $summary['draft'], 'text-[#D89B68]'],
-            ['Final', $summary['final'], 'text-[#287F78]'],
+            ['Draft', $summary['draft'], 'text-[#8A5427]'],
+            ['Final', $summary['final'], 'text-clinic-600'],
         ] as [$label, $value, $color])
-            <article class="clinic-card p-5">
+            <article class="clinic-card p-4 sm:p-5">
                 <p class="text-sm font-semibold text-slate-500">{{ $label }}</p>
                 <p class="mt-3 font-display text-3xl font-extrabold {{ $color }}">{{ $value }}</p>
             </article>
@@ -54,58 +54,58 @@
     </form>
 
     <div class="clinic-card overflow-hidden">
-        <div class="overflow-x-auto clinic-table-scroll" tabindex="0" role="region" aria-label="Tabel data, geser untuk melihat kolom lainnya">
-            <table class="clinic-table w-full min-w-[64rem]"><colgroup><col style="width:9rem"><col><col style="width:14rem"><col style="width:14rem"><col style="width:8rem"><col style="width:7rem"></colgroup>
-                <thead>
-                    <tr>
-                        <th>Tanggal</th>
-                        <th>Pasien</th>
-                        <th>Layanan</th>
-                        <th>Diagnosis</th>
-                        <th>Status</th>
-                        <th class="text-right">Aksi</th>
+        <div class="overflow-x-auto clinic-table-scroll clinic-table-stack" tabindex="0" role="region" aria-label="Daftar rekam medis">
+            <table role="table" class="clinic-table w-full min-w-[64rem]"><colgroup><col style="width:9rem"><col><col style="width:14rem"><col style="width:14rem"><col style="width:8rem"><col style="width:7rem"></colgroup>
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader">Tanggal</th>
+                        <th role="columnheader">Pasien</th>
+                        <th role="columnheader">Layanan</th>
+                        <th role="columnheader">Diagnosis</th>
+                        <th role="columnheader">Status</th>
+                        <th role="columnheader" class="text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                     @forelse ($medicalRecords as $medicalRecord)
                         @php($primaryDiagnosis = $medicalRecord->diagnoses->firstWhere('is_primary', true) ?? $medicalRecord->diagnoses->first())
-                        <tr>
-                            <td>
-                                <p class="font-bold text-slate-900">{{ $medicalRecord->visit->started_at->timezone(auth()->user()->clinic->settings?->timezone ?? 'Asia/Jakarta')->format('d M Y') }}</p>
+                        <tr role="row">
+                            <td role="cell" data-label="Tanggal">
+                                <p class="font-bold text-slate-900">{{ $medicalRecord->visit->started_at->timezone(auth()->user()->clinic->settings?->timezone ?? 'Asia/Jakarta')->translatedFormat('d M Y') }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $medicalRecord->visit->started_at->timezone(auth()->user()->clinic->settings?->timezone ?? 'Asia/Jakarta')->format('H:i') }}</p>
                             </td>
-                            <td>
+                            <td role="cell" data-label="Pasien">
                                 <p class="font-bold text-slate-900">{{ $medicalRecord->patient->name }}</p>
                                 <p class="mt-1 text-xs font-semibold text-clinic-600">{{ $medicalRecord->patient->medical_record_number }}</p>
                             </td>
-                            <td>
+                            <td role="cell" data-label="Layanan">
                                 <p class="font-semibold text-slate-800">{{ $medicalRecord->visit->service_name }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $medicalRecord->subjective ?: $medicalRecord->chief_complaint ?: 'Anamnesa belum dicatat' }}</p>
                             </td>
-                            <td>
+                            <td role="cell" data-label="Diagnosis">
                                 @if ($medicalRecord->assessment)
                                     <p class="font-semibold text-slate-800">{{ $medicalRecord->assessment }}</p>
                                 @elseif ($primaryDiagnosis)
                                     <p class="font-semibold text-slate-800">{{ $primaryDiagnosis->name }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $primaryDiagnosis->code ?: 'Tanpa kode' }}{{ $medicalRecord->diagnoses->count() > 1 ? ' · +'.($medicalRecord->diagnoses->count() - 1).' lainnya' : '' }}</p>
                                 @else
-                                    <span class="text-sm text-slate-400">Belum ada diagnosis</span>
+                                    <span class="text-sm text-slate-500">Belum ada diagnosis</span>
                                 @endif
                             </td>
-                            <td>
-                                <span class="{{ $medicalRecord->status === \App\MedicalRecordStatus::Final ? 'clinic-status-active' : 'rounded-full bg-[#F7F1EA] px-3 py-1.5 text-xs font-bold text-[#D89B68]' }}">
+                            <td role="cell" data-label="Status">
+                                <span class="{{ $medicalRecord->status === \App\MedicalRecordStatus::Final ? 'clinic-status-active' : 'rounded-full bg-[#F7F1EA] px-3 py-1.5 text-xs font-bold text-[#8A5427]' }}">
                                     {{ $medicalRecord->status === \App\MedicalRecordStatus::Final ? 'Final' : 'Draft' }}
                                 </span>
                             </td>
-                            <td class="text-right">
+                            <td role="cell" data-label="Aksi" class="text-right">
                                 <a href="{{ route('doctor.visits.show', $medicalRecord->visit) }}" class="font-bold text-clinic-600" wire:navigate>
                                     {{ $medicalRecord->status === \App\MedicalRecordStatus::Final ? 'Lihat' : 'Lanjutkan' }}
                                 </a>
                             </td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="6" class="py-14 text-center">
+                        <tr role="row">
+                            <td role="cell" colspan="6" class="py-14 text-center">
                                 <p class="font-bold text-slate-700">Rekam medis tidak ditemukan</p>
                                 <p class="mt-2 text-sm text-slate-500">Ubah filter atau mulai pemeriksaan dari halaman antrean.</p>
                             </td>

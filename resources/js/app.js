@@ -13,3 +13,4 @@ import './rme-workspace';
 import './voice-scribe';
 import './booking-form';
 import './patient-duplicates';
+import './form-feedback';

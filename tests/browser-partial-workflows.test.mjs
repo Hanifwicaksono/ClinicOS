@@ -7,10 +7,12 @@ import { join, resolve } from 'node:path';
 import { auditWorkspacePresentation } from './workspace-presentation.mjs';
 import { auditVoiceScribe } from './voice-scribe-browser.mjs';
 import { auditRmeWorkspace } from './rme-workspace-browser.mjs';
+import { auditFormFeedback } from './form-feedback-browser.mjs';
+import { auditKeyboardFlows } from './keyboard-flows-browser.mjs';
 
 const enabled = process.env.CLINICOS_BROWSER_TEST === '1';
 
-test('clinical and booking workflows in Chrome with an isolated demo database', { skip: !enabled, timeout: process.env.CLINICOS_PRESENTATION_SWEEP === '1' ? 900000 : 300000 }, async () => {
+test('clinical and booking workflows in Chrome with an isolated demo database', { skip: !enabled, timeout: process.env.CLINICOS_PRESENTATION_SWEEP === '1' ? 1500000 : 300000 }, async () => {
     const { DatabaseSync } = await import('node:sqlite');
     const directory = mkdtempSync(join(tmpdir(), 'clinicos-browser-'));
     const database = join(directory, 'testing.sqlite');
@@ -151,6 +153,18 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
             await auditVoiceScribe({ sql, call, evaluate, go, waitFor, directory, root, env, php, phpBinary, visit });
             assert.equal(errors.length, 0, 'Voice workflow has no JavaScript exceptions');
             console.log(`Voice browser screenshots: ${directory}`);
+            return;
+        }
+        if (process.env.CLINICOS_KEYBOARD_BROWSER_TEST === '1') {
+            await auditKeyboardFlows({ sql, call, evaluate, go, waitFor, directory, visit, secret });
+            assert.equal(errors.length, 0, 'Keyboard flows have no JavaScript exceptions');
+            console.log(`Keyboard browser evidence: ${directory}`);
+            return;
+        }
+        if (process.env.CLINICOS_FORM_BROWSER_TEST === '1') {
+            await auditFormFeedback({ sql, call, evaluate, go, login, waitFor, directory, visit });
+            assert.equal(errors.length, 0, 'Form feedback has no JavaScript exceptions');
+            console.log(`Form browser evidence: ${directory}`);
             return;
         }
         const activePatient=sql.prepare('SELECT p.id,p.name FROM patients p JOIN visits v ON v.patient_id=p.id WHERE v.id=?').get(visit.id);

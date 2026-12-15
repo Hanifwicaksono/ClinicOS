@@ -27,7 +27,7 @@
     <section class="bg-clinic-950 text-white">
         <div class="mx-auto max-w-screen-2xl px-5 py-9 sm:px-8 sm:py-12 2xl:px-12">
             @if ($backUrl)
-                <a href="{{ $backUrl }}" class="inline-flex max-w-full items-center gap-2 break-words text-sm font-bold text-clinic-300 hover:text-white">
+                <a href="{{ $backUrl }}" class="clinic-text-link inline-flex max-w-full items-center gap-2 break-words text-sm font-bold text-clinic-300 hover:text-white">
                     <span aria-hidden="true">←</span>
                     <span class="clinic-queue-label min-w-0" title="{{ $clinicName }}">{{ $clinicName }}</span>
                 </a>

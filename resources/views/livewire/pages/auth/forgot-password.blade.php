@@ -2,10 +2,11 @@
 
 use Illuminate\Support\Facades\Password;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Lupa kata sandi')] class extends Component
 {
     public string $email = '';
 
@@ -48,7 +49,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <div class="mb-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Pemulihan akun</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-clinic-950">Lupa kata sandi?</h2>
+        <h1 class="mt-2 text-2xl font-extrabold text-clinic-950">Lupa kata sandi?</h1>
         <p class="mt-2 text-sm leading-6 text-slate-500">Masukkan email akun Anda. Kami akan mengirimkan tautan untuk membuat kata sandi baru.</p>
     </div>
 
@@ -58,7 +59,7 @@ new #[Layout('layouts.guest')] class extends Component
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input wire:model="email" id="email" class="mt-2 block w-full" type="email" name="email" required autofocus placeholder="nama@email.com" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-error id="email-error" :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <div>
@@ -67,6 +68,6 @@ new #[Layout('layouts.guest')] class extends Component
             </x-primary-button>
         </div>
 
-        <p class="text-center text-sm text-slate-500"><a href="{{ route($adminLogin ? 'admin.login' : 'login') }}" wire:navigate class="font-bold text-clinic-600 hover:text-clinic-700">Kembali ke halaman masuk</a></p>
+        <p class="text-center text-sm text-slate-500"><a href="{{ route($adminLogin ? 'admin.login' : 'login') }}" wire:navigate class="clinic-text-link font-bold text-clinic-600 hover:text-clinic-700">Kembali ke halaman masuk</a></p>
     </form>
 </div>

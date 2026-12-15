@@ -2,7 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\AppointmentStatus;
+use App\PaymentStatus;
+use App\QueueStatus;
+use App\StatusLabel;
+use App\SubscriptionStatus;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PublicQueueComponentsTest extends TestCase
@@ -153,5 +159,35 @@ class PublicQueueComponentsTest extends TestCase
         BLADE);
 
         $this->assertStringContainsString('Menunggu', $htmlWaiting);
+    }
+
+    public function test_queue_number_display_tells_called_and_next_patients_what_to_do(): void
+    {
+        $render = fn (string $status): string => Blade::render(
+            '<x-queue-number-display display-number="A-012" poli-label="Poli Umum" :status="$status" :eta-min-minutes="0" :eta-max-minutes="0" confidence="low" />',
+            ['status' => $status],
+        );
+
+        $this->assertStringContainsString('Silakan menuju ruang pemeriksaan.', $render('CALLED'));
+        $this->assertStringNotContainsString('Perkiraan waktu tunggu', $render('CALLED'));
+        $this->assertStringContainsString('Giliran berikutnya', $render('WAITING'));
+        $this->assertStringNotContainsString('Keyakinan', $render('WAITING'));
+        $this->assertStringNotContainsString('Perkiraan waktu tunggu', $render('COMPLETED'));
+    }
+
+    public function test_every_service_status_has_an_indonesian_label(): void
+    {
+        $statuses = [...AppointmentStatus::cases(), ...QueueStatus::cases(), ...SubscriptionStatus::cases(), ...PaymentStatus::cases()];
+
+        foreach ($statuses as $status) {
+            $this->assertNotSame(Str::headline($status->value), StatusLabel::for($status), $status->value);
+        }
+    }
+
+    public function test_status_label_uses_the_task_wording_only_for_tasks(): void
+    {
+        $this->assertSame('Sedang ditangani', StatusLabel::for('IN_PROGRESS', 'task'));
+        $this->assertSame('Diperiksa', StatusLabel::for('IN_PROGRESS'));
+        $this->assertSame('Menunggu dokter', StatusLabel::for('WAITING_DOCTOR', 'task'));
     }
 }

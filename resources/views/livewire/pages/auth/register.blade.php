@@ -9,10 +9,11 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 use Spatie\Permission\Models\Role;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Buat akun pasien')] class extends Component
 {
     public string $name = '';
     public string $email = '';
@@ -65,7 +66,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <div class="mb-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Akun pasien</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-clinic-950">Buat akun pasien</h2>
+        <h1 class="mt-2 text-2xl font-extrabold text-clinic-950">Buat akun pasien</h1>
         <p class="mt-2 text-sm leading-6 text-slate-500">Simpan akses Anda untuk memantau pendaftaran dan kunjungan.</p>
     </div>
 
@@ -73,13 +74,13 @@ new #[Layout('layouts.guest')] class extends Component
         <div>
             <x-input-label for="name" value="Nama lengkap" />
             <x-text-input wire:model="name" id="name" class="mt-2 block w-full" type="text" name="name" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <x-input-error id="name-error" :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input wire:model="email" id="email" class="mt-2 block w-full" type="email" name="email" required autocomplete="username" placeholder="nama@email.com" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-error id="email-error" :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <div>
@@ -90,7 +91,7 @@ new #[Layout('layouts.guest')] class extends Component
                             name="password"
                             required autocomplete="new-password" />
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-input-error id="password-error" :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <div>
@@ -100,15 +101,15 @@ new #[Layout('layouts.guest')] class extends Component
                             type="password"
                             name="password_confirmation" required autocomplete="new-password" />
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            <x-input-error id="password_confirmation-error" :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
         <div>
             <label for="accept_terms" class="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                <input wire:model="accept_terms" id="accept_terms" type="checkbox" class="mt-1 rounded border-slate-300 text-clinic-500 focus:ring-clinic-500" required>
+                <input wire:model="accept_terms" id="accept_terms" type="checkbox" @error('accept_terms') aria-invalid="true" aria-describedby="accept_terms-error" @enderror class="mt-1 rounded border-clinic-control text-clinic-500 focus:ring-clinic-500" required>
                 <span>Saya menyetujui syarat dan ketentuan serta kebijakan privasi ClinicOS.</span>
             </label>
-            <x-input-error :messages="$errors->get('accept_terms')" class="mt-2" />
+            <x-input-error id="accept_terms-error" :messages="$errors->get('accept_terms')" class="mt-2" />
         </div>
 
         <div>
@@ -119,7 +120,7 @@ new #[Layout('layouts.guest')] class extends Component
 
         <div class="flex items-center gap-3" aria-hidden="true">
             <span class="h-px flex-1 bg-slate-200"></span>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">atau</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">atau</span>
             <span class="h-px flex-1 bg-slate-200"></span>
         </div>
 

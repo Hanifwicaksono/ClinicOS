@@ -27,7 +27,7 @@
                 @if ($plan->prices->isEmpty())
                     <p class="p-6 text-sm text-slate-500">Paket gratis tidak memerlukan harga checkout.</p>
                 @else
-                    <div class="overflow-x-auto clinic-table-scroll" tabindex="0" role="region" aria-label="Tabel data, geser untuk melihat kolom lainnya"><table class="clinic-table w-full"><thead><tr><th>Durasi</th><th>Harga dan status</th><th class="text-right">Aksi</th></tr></thead><tbody>
+                    <div class="overflow-x-auto clinic-table-scroll" tabindex="0" role="region" aria-label="Harga {{ $plan->name }}, geser untuk melihat kolom lainnya"><table class="clinic-table w-full"><thead><tr><th>Durasi</th><th>Harga dan status</th><th class="text-right">Aksi</th></tr></thead><tbody>
                         @foreach ($plan->prices as $price)
                             <tr>
                                 <td>{{ $price->duration_months }} bulan</td>
@@ -38,7 +38,7 @@
                                         <label class="text-xs font-bold text-slate-600">Status<select form="price-{{ $price->id }}" class="clinic-input mt-1" name="is_active"><option value="1" @selected((old('price_id') == $price->id ? old('is_active') : $price->is_active) == 1)>Aktif</option><option value="0" @selected((old('price_id') == $price->id ? old('is_active') : $price->is_active) == 0)>Nonaktif</option></select></label>
                                     </div>
                                 </td>
-                                <td class="text-right"><button form="price-{{ $price->id }}" class="font-bold text-clinic-600 hover:text-clinic-700">Simpan harga</button></td>
+                                <td class="text-right"><button form="price-{{ $price->id }}" class="clinic-text-link font-bold text-clinic-600 hover:text-clinic-700">Simpan harga</button></td>
                             </tr>
                         @endforeach
                     </tbody></table></div>

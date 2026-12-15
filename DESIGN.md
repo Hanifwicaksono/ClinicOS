@@ -8,10 +8,13 @@ colors:
   primary-soft: "#D4E5E4"
   secondary: "#3D5F5C"
   accent: "#D89B68"
+  accent-text: "#8A5427"
   background: "#F7F8F5"
   surface: "#FFFFFF"
   text: "#253331"
   border: "#DDE5E1"
+  control-border: "#7D8F8B"
+  text-muted: "#5B6E6B"
   overlay-strong: "color-mix(in srgb, #253331 88%, transparent)"
   overlay-soft: "color-mix(in srgb, #253331 58%, transparent)"
 typography:
@@ -139,11 +142,15 @@ Palet incumbent ClinicOS memadukan teal yang stabil, netral hangat kehijauan, pe
 - **Background:** kanvas aplikasi agar kartu putih mudah terbaca tanpa kontras keras.
 - **Surface:** kartu, field, dropdown, dialog, dan area kerja utama.
 - **Text:** teks utama dan heading gelap.
-- **Border:** pemisah, outline field, dan struktur kartu dalam sistem flat-terkendali.
+- **Border:** pemisah dan struktur kartu dalam sistem flat-terkendali; terlalu pucat untuk batas field.
+- **Control Border** (`clinic-control`): batas field, checkbox, dan radio; kontras 3,4:1 terhadap putih.
+- **Text Muted** (`slate-500`): warna teks paling pucat yang boleh dipakai di permukaan terang. `slate-400` hanya untuk teks di atas dark teal.
 
 Overlay foto hero memakai `overlay-strong` (88%) di sisi teks dan `overlay-soft` (58%) di sisi dashboard. Keduanya berasal dari warna `text` yang sama, tanpa hue tambahan.
 
 ### Named Rules
+
+**The Readable Text Rule.** Teks minimal 4,5:1 terhadap latarnya. Teks teal memakai `clinic-600` atau lebih gelap di atas tonal teal, dan teks oranye memakai `accent-text`; `accent` hanya untuk dekorasi.
 
 **The Existing Palette Rule.** Gunakan hanya palet ClinicOS yang sudah ada untuk elemen merek; jangan memperkenalkan hue merek baru tanpa keputusan eksplisit.
 
@@ -181,6 +188,8 @@ Landing page memakai container cair dengan batas maksimum 1600px, komposisi hero
 
 **The Task Density Rule.** Kepadatan mengikuti pekerjaan: antrean, tabel, dan dashboard boleh rapat tetapi tidak mengurangi target sentuh minimum 44px; form dan RME memakai ruang antarkelompok yang lebih besar.
 
+**The Phone List Rule.** Di bawah 640px, daftar harian (booking, pasien, rekam medis, staf, layanan, jadwal) menjadi kartu lewat `clinic-table-stack` dan `data-label` pada setiap `<td>`. Tabel keuangan, audit, dan laporan tetap digeser karena angkanya perlu dibandingkan antarbaris. Link teks yang berdiri sendiri memakai `clinic-text-link` agar target sentuhnya 44px di ponsel dan tablet.
+
 ## Elevation & Depth
 
 Sistem memakai pendekatan flat-terkendali. Border dan tonal surface membentuk sebagian besar hierarki; bayangan ambient muncul hanya ketika sebuah elemen benar-benar berada di atas lapisan lain atau ketika ilustrasi produk membutuhkan fokus.
@@ -215,6 +224,7 @@ Tindakan harus langsung terbaca dan nyaman disentuh.
 ### Chips
 
 - **Style:** pill kecil dengan tonal background, teks bold, dan padding rapat.
+- **Label:** ambil dari `App\StatusLabel`; jangan menampilkan nilai enum mentah.
 - **State:** setiap chip menulis nama status; dot atau perubahan warna hanya memperkuat, tidak menggantikan label.
 
 ### Cards / Containers
@@ -227,9 +237,9 @@ Tindakan harus langsung terbaca dan nyaman disentuh.
 
 ### Inputs / Fields
 
-- **Style:** surface putih, border tipis, radius 12px, minimum tinggi 44px, dan placeholder netral.
+- **Style:** surface putih, border `control-border`, radius 12px, minimum tinggi 44px, dan placeholder netral.
 - **Focus:** border dan ring berpindah ke primary tanpa mengubah ukuran field.
-- **Error / Disabled:** error memakai border serta ring merah dengan pesan teks; disabled menurunkan kontras dan menampilkan cursor yang sesuai.
+- **Error / Disabled:** error memakai border serta ring merah dengan pesan teks di dekat field, terhubung lewat `aria-describedby`; fokus pindah ke ringkasan error (`x-validation-errors`). Disabled menurunkan kontras dan menampilkan cursor yang sesuai.
 
 ### Navigation
 
@@ -237,7 +247,7 @@ Sidebar desktop memakai dark teal untuk jangkar ruang kerja, sedangkan header ko
 
 ### Queue Display
 
-Nomor antrean adalah signature component: angka Plus Jakarta Sans berukuran besar, status pill berlabel, dan informasi waktu atau confidence ditempatkan sebagai metadata sekunder. Tampilan publik memakai dark teal dan tidak menampilkan identitas atau data medis pasien.
+Nomor antrean adalah signature component: angka Plus Jakarta Sans berukuran besar, status pill berlabel, dan informasi waktu atau confidence ditempatkan sebagai metadata sekunder. Estimasi hanya tampil saat pasien masih menunggu; pasien yang dipanggil melihat instruksi menuju ruang pemeriksaan. Tampilan publik memakai dark teal dan tidak menampilkan identitas atau data medis pasien.
 
 ## Do's and Don'ts
 
@@ -247,6 +257,7 @@ Nomor antrean adalah signature component: angka Plus Jakarta Sans berukuran besa
 - **Do** prioritaskan satu tindakan utama per kelompok dan berikan target sentuh minimum 44px.
 - **Do** gunakan border serta tonal surface sebagai struktur default sebelum menambahkan shadow.
 - **Do** pertahankan teks status, focus-visible, dan reduced-motion pada setiap komponen interaktif.
+- **Do** jaga fokus keyboard: setelah aksi memuat ulang daftar, fokus tetap di kartu yang sama, dan tidak tertutup bilah sticky.
 - **Do** bedakan mode Persuade pada landing page dari mode Operate pada aplikasi tanpa memecah identitas merek.
 
 ### Don't:

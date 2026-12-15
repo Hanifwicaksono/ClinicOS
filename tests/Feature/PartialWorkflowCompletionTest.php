@@ -218,7 +218,7 @@ class PartialWorkflowCompletionTest extends TestCase
         $queue->update(['status' => QueueStatus::Waiting]);
         $this->actingAs($owner)->get(route('patient.appointments.show', $visit->appointment))->assertOk()
             ->assertViewHas('eta', fn (?array $eta): bool => $eta !== null && $eta['confidence'] === 'low')
-            ->assertSee('data-realtime-refresh-root', false)->assertSeeText('Perkiraan 0–0 menit');
+            ->assertSee('data-realtime-refresh-root', false)->assertSeeText('Giliran berikutnya');
         $queue->update(['status' => QueueStatus::Completed]);
         $this->get(route('patient.appointments.show', $visit->appointment))->assertOk()->assertViewHas('eta', null);
         $queue->update(['status' => QueueStatus::Waiting, 'queue_date' => now()->addDay()]);

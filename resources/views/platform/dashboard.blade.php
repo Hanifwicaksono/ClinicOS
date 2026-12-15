@@ -64,7 +64,7 @@
         </div>
 
         <div class="clinic-card overflow-hidden">
-            <div class="flex items-center justify-between border-b border-slate-100 px-6 py-5"><div><h2 class="font-extrabold text-clinic-950">Tenant terbaru</h2><p class="mt-1 text-sm text-slate-500">Aktivitas onboarding tenant paling baru.</p></div><a href="{{ route('platform.tenants.index') }}" class="text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Lihat semua</a></div>
+            <div class="flex items-center justify-between border-b border-slate-100 px-6 py-5"><div><h2 class="font-extrabold text-clinic-950">Tenant terbaru</h2><p class="mt-1 text-sm text-slate-500">Aktivitas onboarding tenant paling baru.</p></div><a href="{{ route('platform.tenants.index') }}" class="clinic-text-link text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Lihat semua</a></div>
             <div class="divide-y divide-slate-100">
                 @forelse($recentTenants as $tenant)
                     <a href="{{ route('platform.tenants.show', $tenant) }}" class="flex items-center gap-4 px-6 py-4 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-clinic-500" wire:navigate>

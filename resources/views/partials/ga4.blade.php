@@ -1,4 +1,4 @@
-﻿@if (config('app.env') === 'production')
+@if (config('app.env') === 'production')
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5403N4RJ33"></script>
     <script>

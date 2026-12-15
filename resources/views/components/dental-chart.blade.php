@@ -27,7 +27,7 @@
 @endphp
 
 <section
-    {{ $attributes->class(['clinic-card min-w-0 overflow-hidden p-6 sm:p-8']) }}
+    {{ $attributes->class(['clinic-card min-w-0 overflow-hidden p-3 sm:p-8']) }}
     aria-labelledby="dental-chart-heading"
     data-dental-chart
     data-persists="{{ $readOnly ? 'false' : 'true' }}"
@@ -98,9 +98,9 @@
 
     <div class="mt-5 grid min-w-0 gap-4 md:grid-cols-2">
         @foreach ($quadrantLabels as $quadrant => $quadrantLabel)
-            <fieldset class="min-w-0 rounded-2xl border border-slate-200 p-4">
+            <fieldset class="min-w-0 rounded-2xl border border-slate-200 p-2 sm:p-4">
                 <legend class="px-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">{{ $quadrantLabel }}</legend>
-                <div class="grid min-w-0 grid-cols-4 gap-2">
+                <div class="grid min-w-0 grid-cols-4 gap-1 sm:gap-2">
                     @foreach ($teethByQuadrant->get($quadrant, collect()) as $tooth)
                         @php
                             $initialConditionLabel = collect($conditions)->firstWhere('value', $tooth['condition'])['label'] ?? $tooth['condition'];
@@ -122,7 +122,7 @@
                                 <path d="M9 3.5c2.2 0 3.7 1.2 7 1.2s4.8-1.2 7-1.2c3.2 0 5 2.6 4.5 6.2-.7 5.2-3.2 6.2-4.1 11.4-.7 4-1.7 7.4-4.2 7.4-2.1 0-1.8-7-3.2-7s-1.1 7-3.2 7c-2.5 0-3.5-3.4-4.2-7.4-.9-5.2-3.4-6.2-4.1-11.4C4 6.1 5.8 3.5 9 3.5Z" />
                             </svg>
                             <span class="mt-1 block text-xs font-extrabold">{{ $tooth['id'] }}</span>
-                            <span class="mt-0.5 block truncate text-[10px] font-semibold" x-text="conditionLabel(tooth(@js($tooth['id'])).condition)">{{ $initialConditionLabel }}</span>
+                            <span class="mt-0.5 block text-[10px] font-semibold leading-tight" x-text="conditionLabel(tooth(@js($tooth['id'])).condition)">{{ $initialConditionLabel }}</span>
                         </button>
                     @endforeach
                 </div>
@@ -145,7 +145,7 @@
             @foreach ($conditions as $condition)
                 <button
                     type="button"
-                    class="rounded-full border px-3 py-2 text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="min-h-11 rounded-full border px-4 py-2 text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     x-bind:class="conditionClasses(@js($condition['value']))"
                     x-bind:aria-pressed="tooth(selectedTooth)?.condition === @js($condition['value'])"
                     x-bind:disabled="readOnly || ! selectedTooth"

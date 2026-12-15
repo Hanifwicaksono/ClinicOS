@@ -5,7 +5,7 @@
             <div class="flex items-center gap-2">
                 <x-clinic-button href="{{ route('receptionist.patients.index') }}" variant="secondary" class="hidden lg:inline-flex" wire:navigate>Cari pasien</x-clinic-button>
                 @if($canWrite)
-                    <x-clinic-button href="{{ route('receptionist.appointments.create') }}" variant="primary" class="px-3 sm:px-5" wire:navigate><span class="sm:hidden">+ Booking</span><span class="hidden sm:inline">+ Booking walk-in</span></x-clinic-button>
+                    <x-clinic-button href="{{ route('receptionist.appointments.create') }}" variant="primary" class="px-3 sm:px-5" wire:navigate><span class="whitespace-nowrap sm:hidden">+ Booking</span><span class="hidden sm:inline">+ Booking walk-in</span></x-clinic-button>
                 @endif
             </div>
         </div>
@@ -27,7 +27,7 @@
                 </div>
                 <p class="mt-2 text-sm text-slate-500">Pantau kedatangan dan tangani antrean tanpa berpindah halaman.</p>
                 <p class="mt-1 text-xs font-semibold text-slate-500">Cakupan: {{ $doctorId ? $doctors->firstWhere('id', $doctorId)?->user->name : 'semua dokter' }}.</p>
-                <a href="{{ route('receptionist.patients.index') }}" class="mt-3 inline-flex text-sm font-bold text-clinic-600 hover:text-clinic-700 lg:hidden" wire:navigate>Cari pasien →</a>
+                <a href="{{ route('receptionist.patients.index') }}" class="clinic-text-link mt-1 inline-flex text-sm font-bold text-clinic-600 hover:text-clinic-700 lg:hidden" wire:navigate>Cari pasien →</a>
             </div>
             <form method="GET" @class(['grid gap-2 sm:items-end', 'sm:grid-cols-[minmax(10rem,1fr)_minmax(12rem,1fr)_auto]' => $doctors->count() > 1, 'sm:grid-cols-[minmax(12rem,1fr)_auto]' => $doctors->count() <= 1])>
                 <div><label class="clinic-label text-xs" for="date">Tanggal</label><input id="date" class="clinic-input" name="date" type="date" value="{{ $date }}"></div>
@@ -39,10 +39,7 @@
         </div>
 
         <div data-realtime-refresh-root>
-            <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback role="status" aria-live="polite"></div>
-            @if($errors->any())
-                <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700" role="alert">{{ $errors->first() }}</div>
-            @endif
+            <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback tabindex="-1" role="status" aria-live="polite"></div>
 
             @if(! $isToday)
                 <div class="mb-6 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-700" role="status">Mode riwayat · Check-in dan pemanggilan dinonaktifkan untuk tanggal selain hari ini.</div>

@@ -47,7 +47,7 @@ class CareContinuityTest extends TestCase
         $this->actingAs($actor)->postJson(route('care-continuity.workflow', [$visit, 'pause']), $this->data($visit, ['pause_mode' => 'RELEASE', 'estimated_return_at' => '2026-11-18T11:00']))->assertOk();
         $this->actingAs($actor)->get(route('care-continuity.show', $visit))->assertOk()->assertSee('Dijeda');
         $this->actingAs($actor)->postJson(route('care-continuity.workflow', [$visit, 'resume']), $this->data($visit, ['doctor_schedule_id' => $visit->appointment->doctor_schedule_id, 'patient_ready' => true]))->assertOk();
-        $this->actingAs($actor)->get(route('care-continuity.show', $visit))->assertOk()->assertSee('Dalam pemeriksaan');
+        $this->actingAs($actor)->get(route('care-continuity.show', $visit))->assertOk()->assertSee('Dalam pemeriksaan')->assertSee('Pemeriksaan dilanjutkan |');
         $this->actingAs($actor)->postJson(route('care-continuity.workflow', [$visit, 'note']), $this->data($visit, ['reason' => 'My independent coordination note.']))->assertOk();
         $this->assertDatabaseHas('visit_workflow_events', ['visit_id' => $visit->id, 'action' => 'note', 'actor_user_id' => $actor->id, 'reason' => 'My independent coordination note.']);
         $this->assertSame(0, $visit->medicalRecord->fresh()->lock_version);

@@ -201,7 +201,7 @@ class PatientReminderService
                 return null;
             }
             $title = $delivery->category === 'near_turn' ? 'Antrean Anda mendekat' : 'Pengingat jadwal besok';
-            $message = $delivery->category === 'near_turn' ? 'Bersiap untuk antrean '.$queue->display_number.' di '.$clinic->name.'. Perkiraan, bisa berubah. Ini bukan panggilan pemeriksaan.' : 'Periksa jadwal terbaru Anda di '.$clinic->name.' untuk '.$appointment->appointment_date->format('d M Y').'.';
+            $message = $delivery->category === 'near_turn' ? 'Bersiap untuk antrean '.$queue->display_number.' di '.$clinic->name.'. Perkiraan, bisa berubah. Ini bukan panggilan pemeriksaan.' : 'Periksa jadwal terbaru Anda di '.$clinic->name.' untuk '.$appointment->appointment_date->translatedFormat('d M Y').'.';
             $url = route('patient.appointments.show', $appointment, absolute: false);
         }
 

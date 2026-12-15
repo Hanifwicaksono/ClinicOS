@@ -8,10 +8,11 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Buat kata sandi baru')] class extends Component
 {
     #[Locked]
     public string $token = '';
@@ -75,7 +76,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <div class="mb-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Pemulihan akun</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-clinic-950">Buat kata sandi baru</h2>
+        <h1 class="mt-2 text-2xl font-extrabold text-clinic-950">Buat kata sandi baru</h1>
         <p class="mt-2 text-sm leading-6 text-slate-500">Gunakan kata sandi yang kuat dan berbeda dari akun lain.</p>
     </div>
 
@@ -83,13 +84,13 @@ new #[Layout('layouts.guest')] class extends Component
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input wire:model="email" id="email" class="mt-2 block w-full" type="email" name="email" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-input-error id="email-error" :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="password" value="Kata sandi baru" />
             <x-text-input wire:model="password" id="password" class="mt-2 block w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-input-error id="password-error" :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <div>
@@ -99,7 +100,7 @@ new #[Layout('layouts.guest')] class extends Component
                           type="password"
                           name="password_confirmation" required autocomplete="new-password" />
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            <x-input-error id="password_confirmation-error" :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
         <div>

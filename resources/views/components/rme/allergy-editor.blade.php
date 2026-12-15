@@ -1,6 +1,6 @@
 @props(['visit'])
 <section class="clinic-card p-5" aria-labelledby="patient-allergies-heading">
-    <h2 id="patient-allergies-heading" class="scroll-mt-40 font-extrabold text-clinic-950">Alergi pasien</h2>
+    <h2 id="patient-allergies-heading" class="font-extrabold text-clinic-950">Alergi pasien</h2>
     <x-rme.allergy-status :allergies="$visit->patient->allergies" class="mt-3" />
     <p class="mt-2 text-xs leading-5 text-slate-500">Tinjau zat pemicu, reaksi, dan keparahan sebelum memberi obat. Riwayat revisi tetap disimpan.</p>
     <div class="mt-4 space-y-4">

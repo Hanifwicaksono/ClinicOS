@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>{{ config('app.name', 'ClinicOS') }}</title>
+        <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name', 'ClinicOS') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&family=plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet" />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -29,7 +29,7 @@
             ])>
                 <a href="{{ route('welcome') }}" class="relative flex items-center gap-3 focus-visible:rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clinic-500">
                     <x-application-logo class="h-10 w-10 lg:h-11 lg:w-11" aria-hidden="true" />
-                    <span class="font-display text-xl font-extrabold lg:text-2xl">Clinic<span class="text-clinic-500">OS</span></span>
+                    <span class="font-display text-xl font-extrabold lg:text-2xl">Clinic<span @class(['text-clinic-500' => $patientLoginPage, 'text-clinic-300' => ! $patientLoginPage])>OS</span></span>
                 </a>
                 <div class="relative max-w-xl">
                     @if ($adminLoginPage)
@@ -39,7 +39,7 @@
                         <h1 class="max-w-lg font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl xl:text-5xl">Kunjungan klinik, lebih mudah diikuti.</h1>
                         <p class="mt-4 max-w-md text-sm leading-6 text-clinic-700 sm:text-base sm:leading-7">Masuk untuk membuat booking dan melihat jadwal serta antrean kunjungan Anda.</p>
                     @else
-                        <h1 class="mt-6 font-display text-4xl font-extrabold leading-tight xl:text-5xl">Operasional klinik lebih mudah dalam satu platform</h1>
+                        <p class="mt-6 font-display text-4xl font-extrabold leading-tight xl:text-5xl">Operasional klinik lebih mudah dalam satu platform</p>
                         <p class="mt-5 max-w-lg text-base leading-7 text-slate-300">Melalui ClinicOS kelola berbagai kebutuhan klinik mulai dari pendaftaran pasien, jadwal dokter, antrean, hingga pengelolaan rekam medis dan administrasi. Terintegrasi dalam satu platform untuk operasional klinik lebih efisien.</p>
                     @endif
                 </div>
@@ -51,7 +51,7 @@
                         </p>
                     </div>
                 @else
-                    <p class="relative text-xs text-slate-500">© {{ date('Y') }} ClinicOS · Sistem operasional klinik</p>
+                    <p class="relative text-xs text-slate-400">© {{ date('Y') }} ClinicOS · Sistem operasional klinik</p>
                 @endif
             </section>
 
@@ -62,7 +62,7 @@
             ])>
                 <div class="w-full max-w-md">
                     @unless ($adminLoginPage || $patientLoginPage)
-                        <a href="{{ route('welcome') }}" class="mb-10 flex items-center gap-3 lg:hidden"><x-application-logo class="h-10 w-10" /><span class="font-display text-xl font-extrabold text-clinic-950">Clinic<span class="text-clinic-500">OS</span></span></a>
+                        <a href="{{ route('welcome') }}" class="mb-10 flex min-h-11 items-center gap-3 lg:hidden"><x-application-logo class="h-10 w-10" /><span class="font-display text-xl font-extrabold text-clinic-950">Clinic<span class="text-clinic-500">OS</span></span></a>
                     @endunless
                     <div @class([
                         'p-6 sm:p-9',

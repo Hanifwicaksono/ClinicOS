@@ -14,15 +14,15 @@
             @if ($active)
                 <p class="mt-6 rounded-xl border border-clinic-200 bg-clinic-50 p-4 text-sm font-semibold text-clinic-800" role="status">Odontogram dapat digunakan dokter yang ditugaskan sampai akhir periode paket utama.</p>
             @elseif ($scheduled)
-                <p class="mt-6 rounded-xl border border-clinic-200 bg-clinic-50 p-4 text-sm font-semibold text-clinic-800" role="status">Odontogram aktif mulai {{ $scheduled->starts_at->timezone($timezone)->format('d M Y') }} dan berakhir bersama paket utama.</p>
+                <p class="mt-6 rounded-xl border border-clinic-200 bg-clinic-50 p-4 text-sm font-semibold text-clinic-800" role="status">Odontogram aktif mulai {{ $scheduled->starts_at->timezone($timezone)->translatedFormat('d M Y') }} dan berakhir bersama paket utama.</p>
             @elseif ($pendingPayment)
-                <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950" role="status"><p class="font-semibold">{{ $pendingPayment->status === \App\PaymentStatus::Review ? 'Pembayaran perlu ditinjau sebelum add-on aktif.' : 'Invoice add-on masih menunggu pembayaran.' }}</p><a class="mt-3 inline-block font-bold underline" href="{{ route('subscription.payments.show', $pendingPayment) }}">Lihat invoice {{ $pendingPayment->invoice_number }}</a></div>
+                <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950" role="status"><p class="font-semibold">{{ $pendingPayment->status === \App\PaymentStatus::Review ? 'Pembayaran perlu ditinjau sebelum add-on aktif.' : 'Invoice add-on masih menunggu pembayaran.' }}</p><a class="clinic-text-link mt-3 inline-block font-bold underline" href="{{ route('subscription.payments.show', $pendingPayment) }}">Lihat invoice {{ $pendingPayment->invoice_number }}</a></div>
             @elseif ($quote)
                 <div class="mt-6 rounded-xl border border-slate-200 p-5">
                     <h3 class="font-bold text-clinic-950">Ringkasan checkout</h3>
                     <dl class="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-                        <div><dt class="text-slate-500">Mulai setelah pembayaran sah</dt><dd class="font-semibold text-slate-900">{{ $quote['starts_at']->timezone($quote['period']->clinic->settings?->timezone ?? config('app.timezone'))->format('d M Y') }}</dd></div>
-                        <div><dt class="text-slate-500">Berakhir bersama paket utama</dt><dd class="font-semibold text-slate-900">{{ $quote['ends_at']->subSecond()->timezone($quote['period']->clinic->settings?->timezone ?? config('app.timezone'))->format('d M Y') }}</dd></div>
+                        <div><dt class="text-slate-500">Mulai setelah pembayaran sah</dt><dd class="font-semibold text-slate-900">{{ $quote['starts_at']->timezone($quote['period']->clinic->settings?->timezone ?? config('app.timezone'))->translatedFormat('d M Y') }}</dd></div>
+                        <div><dt class="text-slate-500">Berakhir bersama paket utama</dt><dd class="font-semibold text-slate-900">{{ $quote['ends_at']->subSecond()->timezone($quote['period']->clinic->settings?->timezone ?? config('app.timezone'))->translatedFormat('d M Y') }}</dd></div>
                     </dl>
                     <ul class="mt-4 space-y-1 text-sm text-slate-600">
                         @foreach ($quote['breakdown'] as $month)
@@ -42,7 +42,7 @@
             <div class="border-b border-slate-100 p-6"><h2 class="font-bold text-clinic-950">Riwayat add-on</h2></div>
             <div class="overflow-x-auto clinic-table-scroll" tabindex="0" role="region" aria-label="Tabel data, geser untuk melihat kolom lainnya"><table class="clinic-table w-full"><thead><tr><th>Periode</th><th>Nominal</th><th>Status</th><th>Invoice</th></tr></thead><tbody>
                 @forelse ($periods as $period)
-                    <tr><td>{{ $period->starts_at->timezone($timezone)->format('d M Y') }} – {{ $period->ends_at->subSecond()->timezone($timezone)->format('d M Y') }}</td><td>Rp {{ number_format($period->amount, 0, ',', '.') }}</td><td>{{ $statusLabels[$statuses[$period->id]] }}</td><td><a class="font-bold text-clinic-600" href="{{ route('subscription.payments.show', $period->payment) }}">Lihat invoice</a></td></tr>
+                    <tr><td>{{ $period->starts_at->timezone($timezone)->translatedFormat('d M Y') }} – {{ $period->ends_at->subSecond()->timezone($timezone)->translatedFormat('d M Y') }}</td><td>Rp {{ number_format($period->amount, 0, ',', '.') }}</td><td>{{ $statusLabels[$statuses[$period->id]] }}</td><td><a class="clinic-text-link font-bold text-clinic-600" href="{{ route('subscription.payments.show', $period->payment) }}">Lihat invoice</a></td></tr>
                 @empty
                     <tr><td colspan="4" class="py-8 text-center text-slate-500">Belum ada add-on yang aktif atau pernah dibeli.</td></tr>
                 @endforelse

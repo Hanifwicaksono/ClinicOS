@@ -85,7 +85,7 @@ class PlatformSubscriptionManagementTest extends TestCase
         $this->get(route('platform.tenants.show', $clinic))
             ->assertOk()
             ->assertSee('Team')
-            ->assertSee('Active');
+            ->assertSee('Aktif');
     }
 
     public function test_grant_requires_a_reason_and_an_active_catalog_entry(): void

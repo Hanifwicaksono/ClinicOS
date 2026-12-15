@@ -1,0 +1,4325 @@
+{
+  "cases": [
+    {
+      "label": "guest-/",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik lebih teratur.\nPelayanan lebih fokus.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik lebih teratur.\nPelayanan lebih fokus.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik lebih teratur.\nPelayanan lebih fokus.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/login",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Kunjungan klinik, lebih mudah diikuti.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/login",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Kunjungan klinik, lebih mudah diikuti.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/login",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Kunjungan klinik, lebih mudah diikuti.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/admin",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Satu ruang kerja untuk tim klinik.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/admin",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Satu ruang kerja untuk tim klinik.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/admin",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Satu ruang kerja untuk tim klinik.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Buat akun pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Buat akun pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Buat akun pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register/clinic",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Daftarkan klinik Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register/clinic",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Daftarkan klinik Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/register/clinic",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Daftarkan klinik Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/forgot-password",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Lupa kata sandi?",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/forgot-password",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Lupa kata sandi?",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/forgot-password",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Lupa kata sandi?",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/reset-password/layout-fixture?email=layout@example.test",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Buat kata sandi baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/reset-password/layout-fixture?email=layout@example.test",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Buat kata sandi baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/reset-password/layout-fixture?email=layout@example.test",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Buat kata sandi baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/layout-page-not-found",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Ups, halamannya\nizin pulang dulu.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/layout-page-not-found",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Ups, halamannya\nizin pulang dulu.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "guest-/layout-page-not-found",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Ups, halamannya\nizin pulang dulu.",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-booking-status",
+      "scenario": "normal",
+      "width": 320,
+      "title": "KLI-FNZHR8F9",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-booking-status",
+      "scenario": "normal",
+      "width": 640,
+      "title": "KLI-FNZHR8F9",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-booking-status",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "KLI-FNZHR8F9",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/queue",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/queue",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/queue",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/display/klinik-sehat-sentosa",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/display/klinik-sehat-sentosa",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/display/klinik-sehat-sentosa",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Status antrean klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/previews/visit-summary",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Ringkasan kunjungan staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/previews/visit-summary",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Ringkasan kunjungan staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "public-/previews/visit-summary",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Ringkasan kunjungan staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/dashboard",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/dashboard",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/dashboard",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/queues",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/queues",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/queues",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/medical-records",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          192,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/medical-records",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          192,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/medical-records",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          223,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/visits/12",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/visits/12",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/visits/12",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor-absences",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor-absences",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor-absences",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/follow-ups",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/follow-ups",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/follow-ups",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/clinical-documents",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/clinical-documents",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/clinical-documents",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/notifications",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/notifications",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/notifications",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/profile",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/profile",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/profile",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/confirm-password",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Konfirmasi kata sandi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/confirm-password",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Konfirmasi kata sandi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/confirm-password",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Konfirmasi kata sandi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/doctor/visits/17",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/doctor/visits/17",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/doctor/visits/17",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Resep untuk Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Resep untuk Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Resep untuk Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17/preview",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          129,
+          129
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17/preview",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          289,
+          289
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "dentist-/clinical-documents/visits/17/preview",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          380,
+          380
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "dentist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/visits/17/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Instruksi kontrol - Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/visits/17/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Instruksi kontrol - Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/visits/17/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Instruksi kontrol - Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/patient-billing/visits/17/clinical-review",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Validasi layanan yang diberikan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/patient-billing/visits/17/clinical-review",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Validasi layanan yang diberikan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "dentist-/patient-billing/visits/17/clinical-review",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Validasi layanan yang diberikan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "issued-prescription-print",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          129,
+          129
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "issued-prescription-print",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          289,
+          289
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "issued-prescription-print",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [
+        [
+          380,
+          380
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "follow-up-print",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "follow-up-print",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "follow-up-print",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/dashboard",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dashboard Resepsionis",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/dashboard",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dashboard Resepsionis",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/dashboard",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dashboard Resepsionis",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/queues",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/queues",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/queues",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          263,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?page=2",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?page=2",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?page=2",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          263,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/25",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Detail booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/25",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Detail booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/appointments/25",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Detail booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/appointments/25/replace",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Pindahkan booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/appointments/25/replace",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Pindahkan booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/appointments/25/replace",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Pindahkan booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          240,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/patients",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          240,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/patients",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          399,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/patients/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7/edit",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Edit pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7/edit",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Edit pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients/7/edit",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Edit pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tugas pelayanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/visits/12",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama - Pelayanan terinterupsi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/care-continuity/handoffs/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Permintaan kelanjutan: Selesai",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Kontrol pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/follow-ups/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Resep pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          166,
+          166,
+          166,
+          166,
+          166
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          166,
+          166,
+          166,
+          166,
+          166
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          203,
+          203,
+          203,
+          203,
+          203
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          254,
+          254,
+          254,
+          254
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/clinic-reports",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinic-reports",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/clinic-reports",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/notifications",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/notifications",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/notifications",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-open",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-open",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-open",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-empty",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-empty",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-choice-empty",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/dashboard",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dashboard",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/dashboard",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dashboard",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/dashboard",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dashboard",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/clinic/1/edit",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Profil klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/clinic/1/edit",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Profil klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/clinic/1/edit",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Profil klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dokter & resepsionis",
+      "problems": [],
+      "columns": [
+        [
+          320,
+          160,
+          192,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/staff",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dokter & resepsionis",
+      "problems": [],
+      "columns": [
+        [
+          320,
+          160,
+          192,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/staff",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dokter & resepsionis",
+      "problems": [],
+      "columns": [
+        [
+          479,
+          160,
+          192,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/staff/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tambah staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tambah staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tambah staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff/6/edit",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Edit staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff/6/edit",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Edit staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/staff/6/edit",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Edit staf",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Layanan",
+      "problems": [],
+      "columns": [
+        [
+          240,
+          192,
+          128,
+          112,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/services",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Layanan",
+      "problems": [],
+      "columns": [
+        [
+          240,
+          192,
+          128,
+          112,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/services",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Layanan",
+      "problems": [],
+      "columns": [
+        [
+          399,
+          192,
+          128,
+          112,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/services/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services/1/edit",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Edit layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services/1/edit",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Edit layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/services/1/edit",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Edit layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Jadwal dokter",
+      "problems": [],
+      "columns": [
+        [
+          240,
+          112,
+          192,
+          128,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/doctor-schedules",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Jadwal dokter",
+      "problems": [],
+      "columns": [
+        [
+          240,
+          112,
+          192,
+          128,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/doctor-schedules",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Jadwal dokter",
+      "problems": [],
+      "columns": [
+        [
+          399,
+          112,
+          192,
+          128,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tambah jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tambah jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tambah jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/8/edit",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Edit jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/8/edit",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Edit jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/doctor-schedules/8/edit",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Edit jadwal",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/audit-logs",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          216,
+          208,
+          192,
+          216
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/audit-logs",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          216,
+          208,
+          192,
+          216
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/audit-logs",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          232,
+          208,
+          192,
+          232
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/doctor-absences",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/doctor-absences",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/doctor-absences",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/doctor-absences/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Penanganan dokter berhalangan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tagihan pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          166,
+          166,
+          166,
+          166,
+          166
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          166,
+          166,
+          166,
+          166,
+          166
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [
+        [
+          203,
+          203,
+          203,
+          203,
+          203
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing/closings",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tutup kas harian",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/patient-billing/closings/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Closing #1 | Disetujui",
+      "problems": [],
+      "columns": [
+        [
+          254,
+          254,
+          254,
+          254
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/clinic-reports",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/clinic-reports",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/clinic-reports",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Laporan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/clinic-reports/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Laporan #1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/clinic-reports/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Laporan #1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/clinic-reports/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Laporan #1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/addons",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Add-on Odontogram",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/addons",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Add-on Odontogram",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/addons",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Add-on Odontogram",
+      "problems": [],
+      "columns": [
+        [
+          224,
+          224,
+          224,
+          224
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/payments",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          171,
+          171,
+          171,
+          171,
+          171,
+          171
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/payments",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          171,
+          171,
+          171,
+          171,
+          171,
+          171
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/payments",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/subscription/payments/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/2",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/2",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/2",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/3",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/3",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/3",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/4",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/4",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/4",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/5",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/5",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/5",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/6",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/6",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/subscription/payments/6",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/onboarding/plans",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Pilih paket klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/onboarding/plans",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Pilih paket klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/onboarding/plans",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Pilih paket klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/notifications",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/notifications",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/notifications",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/profile",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/profile",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/profile",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/dashboard",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dashboard platform",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/dashboard",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dashboard platform",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/dashboard",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dashboard platform",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/tenants",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/tenants/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/tenants/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Klinik Sehat Sentosa",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/platform/subscription-plans",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Paket & harga",
+      "problems": [],
+      "columns": [
+        [
+          277,
+          277,
+          277
+        ],
+        [
+          277,
+          277,
+          277
+        ]
+      ],
+      "tableCount": 2
+    },
+    {
+      "label": "platform-/platform/subscription-plans",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Paket & harga",
+      "problems": [],
+      "columns": [
+        [
+          277,
+          277,
+          277
+        ],
+        [
+          277,
+          277,
+          277
+        ]
+      ],
+      "tableCount": 2
+    },
+    {
+      "label": "platform-/platform/subscription-plans",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Paket & harga",
+      "problems": [],
+      "columns": [
+        [
+          352,
+          352,
+          352
+        ],
+        [
+          352,
+          352,
+          352
+        ]
+      ],
+      "tableCount": 2
+    },
+    {
+      "label": "platform-/platform/payments",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          146,
+          146,
+          146,
+          146,
+          146,
+          146,
+          146
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          146,
+          146,
+          146,
+          146,
+          146,
+          146,
+          146
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          151,
+          151,
+          151,
+          151,
+          151,
+          151,
+          151
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-PENDING",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/2",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/2",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/2",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-PAID",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/3",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/3",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/3",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-REVIEW",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/4",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/4",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/4",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-EXPIRED",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/5",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/5",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/5",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-FAILED",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/6",
+      "scenario": "normal",
+      "width": 320,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/6",
+      "scenario": "normal",
+      "width": 640,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [
+        [
+          208,
+          208,
+          208,
+          208
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments/6",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "DEMO-INV-REFUNDED",
+      "problems": [],
+      "columns": [
+        [
+          264,
+          264,
+          264,
+          264
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/notifications",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/notifications",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/notifications",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/profile",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/profile",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "platform-/profile",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/dashboard",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Dashboard Pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/dashboard",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Dashboard Pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/dashboard",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Dashboard Pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/create",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/create",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/create",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Booking baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/26",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Status booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/26",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Status booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient/appointments/26",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Status booking",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinic/klinik-sehat-sentosa/booking",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Buat booking kunjungan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinic/klinik-sehat-sentosa/booking",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Buat booking kunjungan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinic/klinik-sehat-sentosa/booking",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Buat booking kunjungan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Kontrol saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Kontrol saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Kontrol saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/follow-ups/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Rizky Pratama - Perlu ditindaklanjuti",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Resep saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Resep saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Resep saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/clinical-documents/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "RX-1-00000001 - versi 1",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Tagihan saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Tagihan saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Tagihan saya",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 320,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 640,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/patient-billing/bills/1",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "BILL-1-00000001 | Rizky Pratama",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/notifications",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/notifications",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/notifications",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Notifikasi",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/profile",
+      "scenario": "normal",
+      "width": 320,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/profile",
+      "scenario": "normal",
+      "width": 640,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/profile",
+      "scenario": "normal",
+      "width": 1440,
+      "title": "Profil",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/patients?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          240,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/patients?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          240,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/patients?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Pasien",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          399,
+          240,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          232,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/appointments?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Booking & antrean",
+      "problems": [],
+      "columns": [
+        [
+          120,
+          176,
+          263,
+          240,
+          160,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "receptionist-/receptionist/queues?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/queues?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-/receptionist/queues?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Antrean pasien",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/medical-records?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          192,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/medical-records?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          192,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/medical-records?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Rekam medis",
+      "problems": [],
+      "columns": [
+        [
+          144,
+          223,
+          224,
+          224,
+          128,
+          112
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "doctor-/doctor/dashboard?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/dashboard?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "doctor-/doctor/dashboard?date=1901-01-01",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Dashboard dokter",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-/admin/audit-logs?actor=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          216,
+          208,
+          192,
+          216
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/audit-logs?actor=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          216,
+          208,
+          192,
+          216
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-/admin/audit-logs?actor=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Audit aktivitas",
+      "problems": [],
+      "columns": [
+        [
+          192,
+          232,
+          208,
+          192,
+          232
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/tenants?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Tenant klinik",
+      "problems": [],
+      "columns": [
+        [
+          256,
+          256,
+          128,
+          160,
+          96,
+          128,
+          96
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 320,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          146,
+          146,
+          146,
+          146,
+          146,
+          146,
+          146
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 640,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          146,
+          146,
+          146,
+          146,
+          146,
+          146,
+          146
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "platform-/platform/payments?search=layout-empty-98473",
+      "scenario": "empty-filter",
+      "width": 1440,
+      "title": "Riwayat pembayaran",
+      "problems": [],
+      "columns": [
+        [
+          151,
+          151,
+          151,
+          151,
+          151,
+          151,
+          151
+        ]
+      ],
+      "tableCount": 1
+    },
+    {
+      "label": "admin-validation",
+      "scenario": "validation-errors",
+      "width": 320,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-validation",
+      "scenario": "validation-errors",
+      "width": 640,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "admin-validation",
+      "scenario": "validation-errors",
+      "width": 1440,
+      "title": "Tambah layanan",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-validation",
+      "scenario": "validation-errors",
+      "width": 320,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-validation",
+      "scenario": "validation-errors",
+      "width": 640,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "receptionist-validation",
+      "scenario": "validation-errors",
+      "width": 1440,
+      "title": "Pasien baru",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "owner-/onboarding/clinic",
+      "scenario": "new-owner",
+      "width": 320,
+      "title": "Daftarkan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "owner-/onboarding/clinic",
+      "scenario": "new-owner",
+      "width": 640,
+      "title": "Daftarkan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "owner-/onboarding/clinic",
+      "scenario": "new-owner",
+      "width": 1440,
+      "title": "Daftarkan klinik",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/verify-email",
+      "scenario": "unverified",
+      "width": 320,
+      "title": "Verifikasi email Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/verify-email",
+      "scenario": "unverified",
+      "width": 640,
+      "title": "Verifikasi email Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    },
+    {
+      "label": "patient-/verify-email",
+      "scenario": "unverified",
+      "width": 1440,
+      "title": "Verifikasi email Anda",
+      "problems": [],
+      "columns": [],
+      "tableCount": 0
+    }
+  ],
+  "failures": []
+}

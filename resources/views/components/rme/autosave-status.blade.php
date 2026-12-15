@@ -101,7 +101,7 @@
             <span>
                 <span class="block font-extrabold">{{ $configuration['label'] }}</span>
                 <span
-                    class="mt-0.5 block leading-5"
+                    @class(['mt-0.5 block leading-5', 'max-sm:sr-only' => in_array($stateName, ['ready', 'saving', 'saved', 'finalized'])])
                     @if (in_array($stateName, ['error', 'conflict', 'expired'])) x-text="message || @js($configuration['message'])" @endif
                 >{{ $configuration['message'] }}</span>
                 @if ($stateName === 'error')

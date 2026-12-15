@@ -24,7 +24,7 @@
                 <span class="shrink-0 text-xs font-semibold text-slate-500">Pasien</span>
                 <span class="min-w-0 flex-1 truncate text-sm font-semibold text-clinic-950">{{ $visit->patient->name }}</span>
                 <span class="shrink-0 text-xs font-medium text-slate-500">#{{ $visit->id }}</span>
-                <svg class="voice-disclosure-arrow h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="voice-disclosure-arrow h-4 w-4 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </summary>
             <div class="grid min-w-0 gap-3 border-t border-slate-200 px-3 py-3 sm:grid-cols-2">
                 <div class="min-w-0"><p class="text-xs text-slate-500">Nama pasien</p><p class="mt-1 break-words text-sm font-medium text-clinic-950 [overflow-wrap:anywhere]">{{ $visit->patient->name }}</p></div>
