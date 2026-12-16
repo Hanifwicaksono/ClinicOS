@@ -17,6 +17,7 @@ use App\VisitStatus;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PatientBillingController extends Controller
@@ -24,15 +25,27 @@ class PatientBillingController extends Controller
     public function index(Request $request, PatientBillingService $service): View
     {
         $actor = $request->user();
+        $clinicalOnly = $actor->hasRole('Doctor') && ! $actor->hasAnyRole(['Clinic Admin', 'Receptionist', 'Patient']);
+        $status = $clinicalOnly ? '' : $request->string('status')->trim()->lower()->value();
+        $search = $request->string('search')->trim()->value();
+        $dueMinor = '(SELECT COALESCE(SUM(billed_delta_minor - paid_delta_minor - writeoff_delta_minor), 0) FROM patient_bill_entries WHERE patient_bill_entries.patient_bill_id = patient_bills.id)';
         $bills = PatientBill::query()->when($actor->hasRole('Patient'), fn ($query) => $query->whereHas('patient', fn ($patient) => $patient->where('user_id', $actor->id)),
             fn ($query) => $query->where('clinic_id', $actor->clinic_id)->when($actor->hasRole('Doctor') && ! $actor->hasAnyRole(['Clinic Admin', 'Receptionist']), fn ($query) => $query->whereHas('appointments.visit.doctor', fn ($doctor) => $doctor->where('user_id', $actor->id)->where('is_active', true))))
-            ->with(['patient', 'tasks'])->latest('id')->paginate(20);
+            ->when($search !== '', function ($query) use ($search): void {
+                $like = '%'.addcslashes($search, '\\%_').'%';
+                $query->where(fn ($query) => $query->where('bill_number', 'like', $like)
+                    ->orWhereHas('patient', fn ($patient) => $patient->where('name', 'like', $like)));
+            })
+            ->when($status === 'draft', fn ($query) => $query->whereNull('finalized_at'))
+            ->when($status === 'belum-dibayar', fn ($query) => $query->whereNotNull('finalized_at')->whereRaw($dueMinor.' > 0'))
+            ->when($status === 'lunas', fn ($query) => $query->whereNotNull('finalized_at')->whereRaw($dueMinor.' <= 0'))
+            ->with(['patient', 'tasks'])->latest('id')->paginate(20)->withQueryString();
         // shortcut: balances() runs a few queries per bill (20 per page), switch to one aggregate over patient_bill_entries if this page gets slow.
         $balances = $bills->getCollection()
             ->filter(fn (PatientBill $bill): bool => $actor->can('operate', $bill) || $actor->can('patient', $bill))
             ->mapWithKeys(fn (PatientBill $bill): array => [$bill->id => $service->balances($bill)]);
 
-        return view('patient-billing.index', compact('bills', 'balances'));
+        return view('patient-billing.index', compact('bills', 'balances', 'status', 'search', 'clinicalOnly'));
     }
 
     public function open(Request $request, Appointment $appointment, PatientBillingService $service): RedirectResponse|JsonResponse
@@ -48,14 +61,17 @@ class PatientBillingController extends Controller
         return $this->done($request, $bill);
     }
 
-    public function show(Request $request, PatientBill $bill, PatientBillingService $service): View
+    public function show(Request $request, PatientBill $bill, PatientBillingService $service): View|Response
     {
-        $this->authorize('view', $bill);
+        if (! $request->user()->can('view', $bill)) {
+            return response()->view('patient-billing.forbidden', [], 403);
+        }
+
         $actor = $request->user();
         $operate = $actor->can('operate', $bill);
         $approve = $actor->can('approve', $bill);
         $patient = $actor->can('patient', $bill);
-        $bill->load(['clinic.settings', 'patient', 'rootAppointment', 'appointments.visit.doctor.user', 'tasks']);
+        $bill->load(['clinic.settings', 'patient', 'rootAppointment.visit.doctor.user', 'rootAppointment.doctor.user', 'appointments.visit.doctor.user', 'tasks']);
         if ($operate || $patient) {
             $bill->load(['transactions', 'documents', 'entries']);
         }
@@ -75,7 +91,22 @@ class PatientBillingController extends Controller
         $pendingVerificationMinor = $operate || $patient ? (int) $bill->transactions->where('status', 'PENDING_VERIFICATION')->sum('amount_minor') : 0;
         $invoiceReview = $patient && ! $operate ? $bill->clinicalReviews()->latest('id')->first(['id', 'lines', 'authorized_minor']) : null;
 
-        return view('patient-billing.show', compact('bill', 'balance', 'operate', 'approve', 'patient', 'proposals', 'previews', 'clinicalReviews', 'pendingVerificationMinor', 'invoiceReview'));
+        $appointment = $bill->rootAppointment;
+        $visit = $appointment?->visit;
+        $doctor = $visit?->doctor ?? $appointment?->doctor;
+        $visitDate = $visit?->started_at?->setTimezone($bill->clinic->settings?->timezone ?? 'Asia/Jakarta') ?? $appointment?->appointment_date;
+        $servicePrice = $visit?->service_price ?? $appointment?->service_price;
+        $totalMinor = $balance['billed_minor'] > 0 ? $balance['billed_minor'] : (int) $bill->original_basis_minor;
+        $invoiceDetails = [
+            'visit_number' => $visit ? 'Visit #'.$visit->id : '-',
+            'visit_date' => $visitDate?->translatedFormat('d M Y') ?? '-',
+            'doctor_name' => $doctor?->user?->name ?? '-',
+            'doctor_specialization' => $doctor?->specialization ?: '-',
+            'tariff_minor' => $servicePrice !== null ? PatientBillingService::money((string) $servicePrice) : (int) $bill->original_basis_minor,
+            'total_minor' => $totalMinor,
+        ];
+
+        return view('patient-billing.show', compact('bill', 'balance', 'operate', 'approve', 'patient', 'proposals', 'previews', 'clinicalReviews', 'pendingVerificationMinor', 'invoiceReview', 'invoiceDetails'));
     }
 
     public function receive(Request $request, PatientBill $bill, PatientBillingService $service): RedirectResponse|JsonResponse
