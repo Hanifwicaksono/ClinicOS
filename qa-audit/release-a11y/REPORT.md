@@ -75,6 +75,8 @@ Diperiksa pada 320, 360, 768 px dan landscape 812×375, lalu sapuan penuh sampai
 
 **Hasil akhir:** sapuan ponsel dan tablet 552 pemeriksaan tanpa kegagalan, 5 alur keyboard dan uji form lulus. Sapuan penuh 2.376 pemeriksaan pada 138 kombinasi role/halaman tanpa kegagalan. Uji RME lulus. Test PHP: 590 test, 564 lulus, 26 dilewati, 0 gagal. Test JavaScript: 43 lulus, 2 dilewati. axe menemukan satu masalah di odontogram, yaitu nama tombol gigi berbeda dari teks yang terlihat (WCAG 2.5.3). Setelah diperbaiki, axe 0 pelanggaran; uji RME dan test komponen odontogram diulang dan lulus.
 
+**Setelah digabung dengan cabang klinik, kasir, dan invoice (16 Des 2026):** sapuan penuh 2.376, sapuan ponsel dan tablet 552, dan axe 414 pemeriksaan tanpa kegagalan. Form, RME, dan 5 alur keyboard lulus. Test PHP: 635 test, 609 lulus, 26 dilewati, 0 gagal (perlu `memory_limit` di atas 128 MB).
+
 Belum diuji: ponsel sungguhan, Safari, Firefox, dan keyboard layar.
 
 ## Menjalankan ulang

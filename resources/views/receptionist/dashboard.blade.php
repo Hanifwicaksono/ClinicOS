@@ -57,7 +57,7 @@
                         </div>
                         <a href="{{ route('receptionist.queues.index', ['date' => $date, 'doctor_id' => $doctorId]) }}" class="inline-flex min-h-11 items-center text-sm font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white" wire:navigate>Lihat semua antrean</a>
                     </div>
-                    <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                         @foreach($calledQueues as $calledQueue)
                             <article data-queue-id="{{ $calledQueue->id }}" class="rounded-2xl border border-white/10 bg-white/10 p-4 transition">
                                 
