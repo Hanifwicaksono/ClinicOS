@@ -26,6 +26,7 @@
 <div {{ $attributes->class(['min-w-0 overflow-x-hidden']) }}>
     <section class="bg-clinic-950 text-white">
         <div class="mx-auto max-w-screen-2xl px-5 py-9 sm:px-8 sm:py-12 2xl:px-12">
+            <p class="max-w-full break-words text-sm font-bold text-clinic-300">{{ $clinicName }}</p>
             <div class="mt-5 flex min-w-0 flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div class="min-w-0">
                     <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-300">Antrean hari ini</p>

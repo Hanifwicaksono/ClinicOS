@@ -98,7 +98,7 @@ class BillingComponentsTest extends TestCase
         $this->assertStringContainsString('Belum dihitung sampai dana dicek', $html);
         $this->assertStringContainsString('Dihitung sebagai pembayaran', $html);
         $this->assertStringContainsString('Tidak dihitung', $html);
-        $this->assertStringContainsString('diverifikasi 05 Dec 2026 10:30', $html);
+        $this->assertStringContainsString('diverifikasi 05 Des 2026 10:30', $html);
         $this->assertStringContainsString('Alasan gagal: Dana tidak masuk rekening', $html);
         $this->assertSame(1, substr_count($html, 'data-billing-retry'));
         $this->assertStringContainsString('125000.50', $html);
@@ -128,7 +128,7 @@ class BillingComponentsTest extends TestCase
         $this->assertStringContainsString('Kuitansi deposit', $html);
         $this->assertStringContainsString('FIN-1-00000042', $html);
         $this->assertStringContainsString('Rp 50.000', $html);
-        $this->assertStringContainsString('05 Dec 2026 10:00', $html);
+        $this->assertStringContainsString('05 Des 2026 10:00', $html);
         $this->assertStringContainsString('action="'.route('patient-billing.documents.print', 42).'"', $html);
         $this->assertStringContainsString('recipient_identity_verified', $html);
         $this->assertStringNotContainsString('Dokumen historis telah dikoreksi', $html);

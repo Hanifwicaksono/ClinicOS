@@ -72,7 +72,6 @@
 .co-clinic-benefit-inner a:last-child{padding-right:0;border-right:0}
 .co-clinic-benefit-inner a:hover{background:#f9fcf9;color:#158667}
 .co-clinic-benefit-symbol{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border:1px solid #e2f2e6;border-radius:11px;background:#ebf8ee;color:#209269;font-size:21px;font-weight:800}
-.co-clinic-benefit-inner a>span:last-child{margin-left:auto;color:#519977;font-size:16px}
 /* Shared section rhythm */
 .co-clinic-section{padding:104px 0 112px}
 .co-clinic-section-heading{display:flex;align-items:end;justify-content:space-between;gap:34px;margin-bottom:39px}
