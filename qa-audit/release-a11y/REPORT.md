@@ -73,7 +73,7 @@ Diperiksa pada 320, 360, 768 px dan landscape 812×375, lalu sapuan penuh sampai
 
 **Desktop (1440 px):** 112 dari 120 tampilan berubah kurang dari 1%. Dua halaman publik naik 24 px karena F2-12. Enam sisanya hanya beda posisi gulir akibat urutan uji; tanpa langkah landscape selisihnya paling besar 0,2%. Lebar 1024 px diperiksa otomatis, tanpa perbandingan gambar.
 
-**Hasil akhir:** sapuan ponsel dan tablet 552 pemeriksaan tanpa kegagalan, 5 alur keyboard dan uji form lulus. Sapuan penuh, axe, dan seluruh test suite sedang diulang dengan kode akhir.
+**Hasil akhir:** sapuan ponsel dan tablet 552 pemeriksaan tanpa kegagalan, 5 alur keyboard dan uji form lulus. Sapuan penuh 2.376 pemeriksaan pada 138 kombinasi role/halaman tanpa kegagalan. Uji RME lulus. Test PHP: 590 test, 564 lulus, 26 dilewati, 0 gagal. Test JavaScript: 43 lulus, 2 dilewati. axe menemukan satu masalah di odontogram, yaitu nama tombol gigi berbeda dari teks yang terlihat (WCAG 2.5.3). Setelah diperbaiki, axe 0 pelanggaran; uji RME dan test komponen odontogram diulang dan lulus.
 
 Belum diuji: ponsel sungguhan, Safari, Firefox, dan keyboard layar.
 

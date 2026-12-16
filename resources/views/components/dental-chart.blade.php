@@ -114,7 +114,7 @@
                                 selectedTooth === @js($tooth['id']) ? 'ring-2 ring-clinic-600 ring-offset-2' : '',
                             ]"
                             x-bind:aria-pressed="selectedTooth === @js($tooth['id'])"
-                            x-bind:aria-label="`${tooth(@js($tooth['id'])).label}, kondisi ${conditionLabel(tooth(@js($tooth['id'])).condition)}`"
+                            x-bind:aria-label="`${tooth(@js($tooth['id'])).label} ${conditionLabel(tooth(@js($tooth['id'])).condition)}`"
                             x-on:click="selectTooth(@js($tooth['id']))"
                             @disabled($readOnly || $tooth['disabled'])
                         >
