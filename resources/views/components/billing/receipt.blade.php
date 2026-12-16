@@ -13,7 +13,7 @@
         <dt class="text-slate-500">Metode</dt><dd>{{ $method }}</dd>
         <dt class="text-slate-500">Tanggal</dt><dd>{{ \Carbon\CarbonImmutable::parse($occurredAt)->setTimezone($timezone)->translatedFormat('d M Y H:i') }} ({{ $timezone }})</dd>
     </dl>
-    <div class="mt-5 flex items-baseline justify-between gap-4 rounded-xl bg-clinic-50 p-4 print:border print:border-slate-300 print:bg-white">
+    <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl bg-clinic-50 p-4 print:border print:border-slate-300 print:bg-white">
         <span class="text-sm font-semibold">{{ $kind === 'REFUND_RECEIPT' ? 'Uang dikembalikan' : 'Uang diterima' }}</span>
         <x-billing.money class="text-xl font-extrabold tabular-nums text-clinic-950" :minor="$amountMinor" />
     </div>

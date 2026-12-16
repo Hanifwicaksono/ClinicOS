@@ -18,7 +18,6 @@
             <div class="co-clinic-container co-clinic-hero-inner">
                 <div class="co-clinic-hero-copy">
                     <a class="co-clinic-back" href="{{ route('welcome') }}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         ClinicOS <span aria-hidden="true">/</span> Profil klinik
                     </a>
 
@@ -60,13 +59,11 @@
                         @if ($isPatientAccount)
                             <a href="{{ route('public.booking.create', $clinic) }}" class="co-clinic-button co-clinic-button-mint">
                                 Buat booking
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </a>
                             <a href="{{ route('patient.dashboard') }}" class="co-clinic-button co-clinic-button-glass">Dashboard pasien</a>
                         @elseif (auth()->guest())
                             <a href="{{ route('public.booking.create', $clinic) }}" class="co-clinic-button co-clinic-button-mint">
                                 Masuk untuk booking
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </a>
                         @endif
                         <a href="{{ route('public.queue.index', $clinic) }}" class="co-clinic-button co-clinic-button-glass">
@@ -110,9 +107,9 @@
 
         <div class="co-clinic-benefits" aria-label="Akses cepat">
             <div class="co-clinic-container co-clinic-benefit-inner">
-                <a href="#layanan"><span class="co-clinic-benefit-symbol" aria-hidden="true">✚</span><span>Jelajahi layanan klinik</span><span aria-hidden="true">↗</span></a>
-                <a href="#dokter"><span class="co-clinic-benefit-symbol" aria-hidden="true">◷</span><span>Cek jadwal praktik</span><span aria-hidden="true">↗</span></a>
-                <a href="{{ route('public.queue.index', $clinic) }}"><span class="co-clinic-benefit-symbol" aria-hidden="true">☷</span><span>Informasi antrean</span><span aria-hidden="true">↗</span></a>
+                <a href="#layanan"><span class="co-clinic-benefit-symbol" aria-hidden="true">✚</span><span>Jelajahi layanan klinik</span></a>
+                <a href="#dokter"><span class="co-clinic-benefit-symbol" aria-hidden="true">◷</span><span>Cek jadwal praktik</span></a>
+                <a href="{{ route('public.queue.index', $clinic) }}"><span class="co-clinic-benefit-symbol" aria-hidden="true">☷</span><span>Informasi antrean</span></a>
             </div>
         </div>
 
@@ -146,7 +143,7 @@
                             </div>
                             @if ($isPatientAccount || auth()->guest())
                                 <a class="co-clinic-service-link" href="{{ route('public.booking.create', $clinic) }}" aria-label="{{ $isPatientAccount ? 'Buat booking' : 'Masuk untuk booking' }} untuk {{ $service->name }}">
-                                    {{ $isPatientAccount ? 'Buat booking' : 'Masuk untuk booking' }} <span aria-hidden="true">↗</span>
+                                    {{ $isPatientAccount ? 'Buat booking' : 'Masuk untuk booking' }}
                                 </a>
                             @endif
                         </article>
@@ -156,6 +153,51 @@
                 </div>
             </div>
         </section>
+
+        @if ($clinic->branches->count() > 1)
+            <section class="co-clinic-section co-clinic-services" id="cabang" aria-labelledby="branches-heading">
+                <div class="co-clinic-container">
+                    <div class="co-clinic-section-heading">
+                        <div>
+                            <span class="co-clinic-section-kicker">CABANG KLINIK</span>
+                            <h2 id="branches-heading">Pilih lokasi<br><span>yang paling dekat.</span></h2>
+                        </div>
+                        <p></p>
+                    </div>
+
+                    <div class="co-clinic-service-grid">
+                        @foreach ($clinic->branches as $branch)
+                            @php([$opening, $closing] = $branch->hours($clinic->settings))
+                            <article class="co-clinic-service-card">
+                                <div class="co-clinic-service-top">
+                                    <span class="co-clinic-service-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+                                    </span>
+                                    @if ($opening)<span class="co-clinic-service-index">BUKA {{ $opening }} – {{ $closing }}</span>@endif
+                                </div>
+                                <h3 title="{{ $branch->name }}">{{ $branch->name }}</h3>
+                                <p>{{ $branch->address ?: 'Alamat cabang belum diisi.' }}@if ($branch->phone)<br>Telp. {{ $branch->phone }}@endif</p>
+                                <div class="co-clinic-schedule-list">
+                                    @forelse ($schedulesByBranch->get($branch->id, collect()) as $row)
+                                        <div class="co-clinic-schedule">
+                                            <span>{{ $row['schedule']->day_name }} · {{ $row['doctor']->user?->name ?? 'Dokter' }}</span>
+                                            <strong>{{ substr($row['schedule']->start_time, 0, 5) }} – {{ substr($row['schedule']->end_time, 0, 5) }}</strong>
+                                        </div>
+                                    @empty
+                                        <p class="co-clinic-schedule-empty">Jadwal praktik di cabang ini belum tersedia.</p>
+                                    @endforelse
+                                </div>
+                                @if ($isPatientAccount || auth()->guest())
+                                    <a class="co-clinic-service-link" href="{{ route('public.booking.create', ['clinic' => $clinic, 'cabang' => $branch->slug]) }}" aria-label="{{ $isPatientAccount ? 'Booking di' : 'Masuk untuk booking di' }} {{ $branch->name }}">
+                                        {{ $isPatientAccount ? 'Booking di cabang ini' : 'Masuk untuk booking' }} <span aria-hidden="true">↗</span>
+                                    </a>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
 
         <section class="co-clinic-section co-clinic-doctors" id="dokter" aria-labelledby="doctors-heading">
             <div class="co-clinic-container">
@@ -183,7 +225,7 @@
                                 <div class="co-clinic-schedule-list">
                                     @forelse ($doctor->schedules as $schedule)
                                         <div class="co-clinic-schedule">
-                                            <span>{{ $schedule->day_name }}</span>
+                                            <span>{{ $schedule->day_name }}@if ($clinic->branches->count() > 1) · {{ $clinic->branches->firstWhere('id', $schedule->clinic_branch_id)?->name }}@endif</span>
                                             <strong>{{ substr($schedule->start_time, 0, 5) }} – {{ substr($schedule->end_time, 0, 5) }}</strong>
                                         </div>
                                     @empty
@@ -193,7 +235,7 @@
                             </div>
                             @if ($isPatientAccount || auth()->guest())
                                 <a href="{{ route('public.booking.create', $clinic) }}" class="co-clinic-doctor-link">
-                                    {{ $isPatientAccount ? 'Lanjut ke booking' : 'Masuk untuk booking' }} <span aria-hidden="true">↗</span>
+                                    {{ $isPatientAccount ? 'Lanjut ke booking' : 'Masuk untuk booking' }}
                                 </a>
                             @endif
                         </article>
@@ -215,7 +257,6 @@
                 @if ($isPatientAccount || auth()->guest())
                     <a href="{{ route('public.booking.create', $clinic) }}" class="co-clinic-button co-clinic-button-white">
                         {{ $isPatientAccount ? 'Buat booking' : 'Masuk untuk booking' }}
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
                 @endif
             </div>

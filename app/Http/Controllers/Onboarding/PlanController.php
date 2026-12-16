@@ -54,7 +54,7 @@ class PlanController extends Controller
         ], $request->user());
         $request->session()->forget('preferred_subscription_plan');
 
-        return redirect()->route('dashboard')->with('status', 'Paket Free aktif.');
+        return redirect()->route('onboarding.setup')->with('status', 'Paket Free aktif. Lanjutkan setup operasional klinik.');
     }
 
     public function startTrial(
@@ -80,7 +80,7 @@ class PlanController extends Controller
         ], $request->user());
         $request->session()->forget('preferred_subscription_plan');
 
-        return redirect()->route('dashboard')->with('status', 'Trial Team 14 hari aktif.');
+        return redirect()->route('onboarding.setup')->with('status', 'Trial Team 14 hari aktif. Lanjutkan setup operasional klinik.');
     }
 
     public function selectPaid(

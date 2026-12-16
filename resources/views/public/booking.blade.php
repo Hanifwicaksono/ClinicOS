@@ -1,6 +1,8 @@
 <x-public-layout :title="'Booking '.$clinic->name">
     <div class="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-        <div class="mb-8"><a href="{{ route('public.clinic.show', $clinic) }}" class="clinic-text-link text-sm font-bold text-clinic-600">← {{ $clinic->name }}</a><h1 class="mt-4 text-3xl font-extrabold text-clinic-950">Buat booking kunjungan</h1><p class="mt-2 text-slate-500">Pilih layanan dan sesi praktik, lalu lengkapi data diri Anda.</p></div>
+        <div class="mb-8"><h1 class="mt-4 text-3xl font-extrabold text-clinic-950">Buat booking kunjungan</h1><p class="mt-2 text-slate-500">Pilih layanan dan sesi praktik, lalu lengkapi data diri Anda.</p>
+            @if($branch)<div class="mt-4 rounded-2xl border border-clinic-200 bg-clinic-50 px-4 py-3 text-sm text-clinic-900"><p><span class="font-bold">{{ $branch->name }}</span>@if($branch->address) · {{ $branch->address }}@endif</p><p class="mt-1">Hanya sesi di cabang ini yang ditampilkan. <a href="{{ route('public.booking.create', $clinic) }}" class="font-bold text-clinic-700 underline">Lihat semua cabang</a></p></div>@endif
+        </div>
         <x-validation-errors />
         @if($patientProfile && ! $patientProfile->is_active)
             <div role="status" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">Profil pasien Anda di klinik ini nonaktif. Hubungi staf klinik untuk meninjau dan mengaktifkan kembali profil sebelum membuat booking baru. Booking sebelumnya tetap berlaku.</div>

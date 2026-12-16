@@ -16,6 +16,9 @@
     </x-slot>
 
     <div class="mx-auto max-w-5xl">
+        @if ($onboarding)
+            <x-onboarding.stepper :current="2" />
+        @endif
         <div class="mb-7">
             <h2 class="text-2xl font-extrabold text-clinic-950">Identitas dan operasional</h2>
             <p class="mt-2 text-sm leading-6 text-slate-500">Informasi ini menjadi sumber utama untuk layanan, jadwal, dan komunikasi pasien.</p>

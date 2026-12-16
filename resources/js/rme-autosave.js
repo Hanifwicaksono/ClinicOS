@@ -164,6 +164,39 @@ export class RmeAutosave {
     }
 }
 
+const CONNECTION_LOST = 'Koneksi terputus. Data mungkin sudah tersimpan; muat ulang halaman untuk memastikan sebelum mengirim lagi.';
+
+/** Disables every submit button of a care form while it is sending, and restores only the ones it disabled. */
+export function setFormBusy(form, clickedButton, busy) {
+    form.dataset.submitting = busy ? 'true' : 'false';
+    if (busy) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+    for (const button of form.querySelectorAll('button[type="submit"]')) {
+        if (busy && ! button.disabled) { button.disabled = true; button.dataset.busyDisabled = 'true'; }
+        if (! busy && button.dataset.busyDisabled === 'true') { button.disabled = false; delete button.dataset.busyDisabled; }
+    }
+    if (! clickedButton?.dataset.loadingLabel) return;
+    if (busy) { clickedButton.dataset.idleLabel = clickedButton.textContent; clickedButton.textContent = clickedButton.dataset.loadingLabel; }
+    else if (clickedButton.dataset.idleLabel !== undefined) { clickedButton.textContent = clickedButton.dataset.idleLabel; delete clickedButton.dataset.idleLabel; }
+}
+
+/** A timeout or dropped connection may still have saved the request, so the user must reload before resending. */
+export function submitFailureMessage(error) {
+    if (error?.name === 'TimeoutError' || error?.name === 'AbortError' || error instanceof TypeError) return CONNECTION_LOST;
+    return `${error?.message ?? 'Perubahan belum dikonfirmasi.'} Isian masih ada. Periksa lalu kirim lagi.`;
+}
+
+/** Prefills the receipt form from a failed transaction; a fresh request_id makes it a new transaction. */
+export function applyBillingRetry(form, detail, newRequestId) {
+    const kind = form.elements.kind;
+    if (kind && [...kind.options].some(option => option.value === detail.kind)) kind.value = detail.kind;
+    form.elements.method.value = detail.method;
+    form.elements.amount.value = detail.amount;
+    form.elements.request_id.value = newRequestId;
+    const feedback = form.querySelector('[data-care-error]');
+    if (feedback) feedback.textContent = '';
+}
+
 if (typeof document !== 'undefined') {
     let client;
     const initialize = () => {
@@ -189,9 +222,8 @@ if (typeof document !== 'undefined') {
         if (form.dataset.submitting === 'true') return;
         const feedback = form.querySelector('[data-care-error]');
         const button = event.submitter;
-        feedback.textContent = '';
-        form.dataset.submitting = 'true';
-        if (button) button.disabled = true;
+        if (feedback) feedback.textContent = '';
+        setFormBusy(form, button, true);
         try {
             if (client?.hasPendingPhotos()) throw new Error('Simpan foto melalui tombol Simpan draft sebelum mengubah alur pelayanan.');
             if (client && ! await client.flush()) throw new Error('Simpan perubahan RME sebelum mengubah alur pelayanan.');
@@ -202,16 +234,22 @@ if (typeof document !== 'undefined') {
             const payload = await response.json().catch(() => ({}));
             if (! response.ok) {
                 if (response.status === 409) form.querySelector('[data-care-review]')?.classList.remove('hidden');
-                throw new Error(Object.values(payload.errors ?? {}).flat()[0] ?? payload.message ?? 'Perubahan belum dikonfirmasi. Pertahankan isian dan coba lagi.');
+                throw new Error(Object.values(payload.errors ?? {}).flat()[0] ?? payload.message ?? 'Perubahan belum dikonfirmasi.');
             }
             if (client) { client.dirty = false; client.submitting = true; }
             window.location.assign(payload.redirect || window.location.href);
         } catch (error) {
-            feedback.textContent = error.message;
+            if (feedback) feedback.textContent = submitFailureMessage(error);
             if (client) client.form.inert = false;
-            if (button) button.disabled = false;
-            form.dataset.submitting = 'false';
+            setFormBusy(form, button, false);
         }
+    });
+    window.addEventListener('billing-retry', (event) => {
+        const form = document.querySelector('[data-billing-receive]');
+        if (! form) return;
+        applyBillingRetry(form, event.detail, crypto.randomUUID());
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        form.elements.amount.focus({ preventScroll: true });
     });
     document.addEventListener('submit', async (event) => {
         const form = event.target.closest('[data-allergy-form]');

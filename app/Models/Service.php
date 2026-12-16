@@ -35,6 +35,20 @@ class Service extends Model
         return $this->belongsToMany(Doctor::class);
     }
 
+    /** No rows means the service is offered at every branch. */
+    public function branches(): BelongsToMany
+    {
+        return $this->belongsToMany(ClinicBranch::class);
+    }
+
+    /** A null branch is a legacy schedule without one, so no branch limit applies. */
+    public function isOfferedAt(?int $branchId): bool
+    {
+        return $branchId === null
+            || ! $this->branches()->exists()
+            || $this->branches()->whereKey($branchId)->exists();
+    }
+
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);

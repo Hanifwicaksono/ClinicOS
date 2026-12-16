@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['doctor_id', 'day_of_week', 'start_time', 'end_time', 'quota', 'is_active'])]
+#[Fillable(['doctor_id', 'clinic_branch_id', 'day_of_week', 'start_time', 'end_time', 'quota', 'is_active'])]
 class DoctorSchedule extends Model
 {
     /** @use HasFactory<DoctorScheduleFactory> */
@@ -33,6 +33,11 @@ class DoctorSchedule extends Model
     public function doctor(): BelongsTo
     {
         return $this->belongsTo(Doctor::class);
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(ClinicBranch::class, 'clinic_branch_id');
     }
 
     public function appointments(): HasMany

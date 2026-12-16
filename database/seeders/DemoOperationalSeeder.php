@@ -6,6 +6,7 @@ use App\AppointmentStatus;
 use App\MedicalRecordStatus;
 use App\Models\Appointment;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\MedicalRecord;
@@ -150,12 +151,25 @@ class DemoOperationalSeeder extends Seeder
                 'is_active' => true,
             ],
         );
-        $doctor->services()->sync([$service->id]);
+        $scaling = Service::query()->updateOrCreate(
+            ['clinic_id' => $clinic->id, 'name' => 'Scaling Gigi'],
+            [
+                'description' => 'Pembersihan karang gigi dengan alat ultrasonik di Cabang Utama.',
+                'price' => 350_000,
+                'duration_minutes' => 60,
+                'is_active' => true,
+            ],
+        );
+        $branchIds = ClinicBranch::query()->where('clinic_id', $clinic->id)->pluck('id', 'slug');
+        $scaling->branches()->sync([$branchIds['cabang-utama']]);
+        $doctor->services()->sync([$service->id, $scaling->id]);
 
+        // The dentist alternates between branches: even weekdays at Cabang Utama, odd ones at Cabang Dago.
         foreach (range(0, 6) as $dayOfWeek) {
             $doctor->schedules()->updateOrCreate(
                 ['day_of_week' => $dayOfWeek],
                 [
+                    'clinic_branch_id' => $branchIds[$dayOfWeek % 2 === 0 ? 'cabang-utama' : 'dago'],
                     'start_time' => '08:00',
                     'end_time' => '17:00',
                     'quota' => 12,

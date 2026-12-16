@@ -36,6 +36,24 @@ class DoctorSeeder extends Seeder
             ],
         );
 
-        $doctor->services()->sync($clinic->services()->pluck('id'));
+        $doctor->services()->sync($clinic->services()->whereIn('name', ['Konsultasi Umum', 'Pemeriksaan Kesehatan', 'Cek Gula Darah', 'Perawatan Luka', 'Konsultasi Anak'])->pluck('id'));
+
+        $pediatricianUser = User::query()->where('email', 'pediatrician@clinicos.test')->first();
+
+        if ($pediatricianUser === null) {
+            return;
+        }
+
+        $pediatrician = Doctor::query()->updateOrCreate(
+            ['user_id' => $pediatricianUser->id],
+            [
+                'clinic_id' => $clinic->id,
+                'specialization' => 'Dokter Spesialis Anak',
+                'license_number' => 'SIP-DEMO-PED-001',
+                'bio' => 'Dokter spesialis anak untuk tumbuh kembang, imunisasi, dan keluhan anak sehari-hari.',
+                'is_active' => true,
+            ],
+        );
+        $pediatrician->services()->sync($clinic->services()->whereIn('name', ['Konsultasi Umum', 'Konsultasi Anak', 'Imunisasi Anak'])->pluck('id'));
     }
 }

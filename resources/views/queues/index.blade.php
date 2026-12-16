@@ -17,12 +17,13 @@
         @endforeach
     </div>
 
-    <form method="GET" data-realtime-preserve="queue-filters" class="clinic-card mb-6 grid items-end gap-4 p-5 sm:grid-cols-2 xl:grid-cols-4">
+    <form method="GET" data-realtime-preserve="queue-filters" class="clinic-card mb-6 grid items-end gap-4 p-5 sm:grid-cols-2 {{ $branches->count() > 1 ? 'xl:grid-cols-5' : 'xl:grid-cols-4' }}">
+        @if($branches->count() > 1)<div><label class="clinic-label" for="branch_id">Cabang</label><select class="clinic-input" id="branch_id" name="branch_id"><option value="">Semua cabang</option>@foreach($branches as $branchId => $branchName)<option value="{{ $branchId }}" @selected((int) request('branch_id') === $branchId)>{{ $branchName }}</option>@endforeach</select><x-input-error :messages="$errors->get('branch_id')" class="mt-2" /></div>@endif
         <div><label class="clinic-label" for="date">Tanggal</label><input class="clinic-input" id="date" name="date" type="date" value="{{ $date }}"></div>
         @unless($isDoctor)<x-receptionist.search-select name="doctor_id" label="Dokter" placeholder="Cari dokter" :options="$doctorOptions" :selected="request('doctor_id')" :required="false" empty-label="Semua dokter" />@endunless
         <x-receptionist.search-select name="doctor_schedule_id" label="Sesi" placeholder="Cari sesi" :options="$scheduleOptions" :selected="request('doctor_schedule_id')" :required="false" empty-label="Semua sesi" />
         <div><label class="clinic-label" for="status">Status</label><select class="clinic-input" id="status" name="status"><option value="">Semua status</option>@foreach(\App\QueueStatus::cases() as $status)<option value="{{ $status->value }}" @selected(request('status') === $status->value)>{{ $status->label() }}</option>@endforeach</select></div>
-        <div class="flex flex-wrap gap-3 sm:col-span-2 xl:col-span-4"><x-clinic-button variant="primary">Terapkan filter</x-clinic-button><x-clinic-button variant="secondary" href="{{ route($isDoctor ? 'doctor.queues.index' : 'receptionist.queues.index') }}">Atur ulang</x-clinic-button></div>
+        <div class="flex flex-wrap gap-3 sm:col-span-2 xl:col-span-full"><x-clinic-button variant="primary">Terapkan filter</x-clinic-button><x-clinic-button variant="secondary" href="{{ route($isDoctor ? 'doctor.queues.index' : 'receptionist.queues.index') }}">Atur ulang</x-clinic-button></div>
     </form>
 
     <div class="space-y-4">

@@ -2,11 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Models\Appointment;
+use App\Models\Clinic;
+use App\Models\DoctorSchedule;
 use App\Models\MedicalRecord;
 use App\Models\PatientAllergy;
+use App\Models\PatientBill;
+use App\Models\Queue;
+use App\Models\Service;
 use App\Models\User;
+use App\Models\Visit;
 use App\PaymentStatus;
 use App\QueueStatus;
+use App\Services\PatientBillingService;
 use App\SubscriptionStatus;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -33,6 +41,29 @@ class DemoSeederTest extends TestCase
         foreach (SubscriptionStatus::cases() as $status) {
             $this->assertDatabaseHas('subscriptions', ['status' => $status->value]);
         }
+
+        $clinic = Clinic::query()->where('slug', 'klinik-sehat-sentosa')->firstOrFail();
+        $dago = $clinic->branches()->where('slug', 'dago')->firstOrFail();
+        $this->assertEquals(['cabang-utama' => true, 'dago' => true, 'cimahi' => false], $clinic->branches()->pluck('is_active', 'slug')->map(fn ($active): bool => (bool) $active)->all());
+        $this->assertSame([$dago->id], User::query()->where('email', 'receptionist.dago@clinicos.test')->firstOrFail()->branches()->pluck('clinic_branches.id')->all());
+        $this->assertSame(2, User::query()->where('email', 'dentist@clinicos.test')->firstOrFail()->branches()->count());
+        $this->assertSame(7, Queue::query()->whereDate('queue_date', today('Asia/Jakarta'))->whereHas('schedule', fn ($query) => $query->whereKey($dago->doctorSchedules()->pluck('id')))->where('display_number', 'like', '%-D%')->count());
+        $this->assertSame(5, Visit::query()->where('status', 'COMPLETED')->whereHas('appointment', fn ($query) => $query->where('booking_code', 'like', 'DEMO-DGO-H%'))->count());
+        $this->assertSame(6, Appointment::query()->where('idempotency_key', 'like', '40000000-%')->count());
+        $this->assertSame(['Imunisasi Anak', 'Konsultasi Anak'], Service::query()->whereHas('branches', fn ($query) => $query->whereKey($dago->id))->orderBy('name')->pluck('name')->all());
+        $this->assertSame(0, DoctorSchedule::query()->whereNull('clinic_branch_id')->count());
+        $this->assertSame(0, User::query()->role(['Doctor', 'Receptionist'])->whereNotNull('clinic_id')->whereDoesntHave('branches')->count());
+
+        $billing = app(PatientBillingService::class);
+        $bills = PatientBill::query()->where('clinic_id', $clinic->id)->get();
+        $this->assertEqualsCanonicalizing(
+            ['DRAFT', 'UNPAID', 'UNPAID', 'UNPAID', 'PARTIALLY_PAID', 'PAID', 'SETTLED'],
+            $bills->map(fn (PatientBill $bill): string => $billing->balances($bill)['status'])->all(),
+        );
+        foreach (['PENDING_VERIFICATION', 'VERIFIED', 'FAILED'] as $transactionStatus) {
+            $this->assertDatabaseHas('patient_transactions', ['clinic_id' => $clinic->id, 'status' => $transactionStatus]);
+        }
+        $this->assertTrue($bills->contains(fn (PatientBill $bill): bool => $bill->patient->user?->email === 'patient@clinicos.test'));
 
         $dentist = User::query()->where('email', 'dentist@clinicos.test')->firstOrFail();
         $this->assertTrue($dentist->hasRole('Doctor'));
@@ -112,6 +143,9 @@ class DemoSeederTest extends TestCase
             'subscription_reminders',
             'notifications',
             'audit_logs',
+            'patient_bills',
+            'patient_transactions',
+            'patient_billing_documents',
         ];
     }
 }

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -148,6 +149,40 @@ class User extends Authenticatable implements MustVerifyEmail
     public function clinic(): BelongsTo
     {
         return $this->belongsTo(Clinic::class);
+    }
+
+    /** Branches a doctor or receptionist is assigned to; clinic admins are not scoped by this. */
+    public function branches(): BelongsToMany
+    {
+        return $this->belongsToMany(ClinicBranch::class);
+    }
+
+    /**
+     * Branches whose queues and bookings this user may operate.
+     *
+     * @return list<int>|null Null means every branch of the clinic (owner, admin, doctor, patient).
+     */
+    public function branchIds(): ?array
+    {
+        if (! $this->hasRole('Receptionist') || $this->hasRole('Clinic Admin')) {
+            return null;
+        }
+
+        // shortcut: a receptionist without any assignment (pre-branch data) keeps clinic-wide access; the staff form always requires one and branch deletion refuses to leave staff without one.
+        return $this->branches->isEmpty() ? null : array_map('intval', $this->branches->modelKeys());
+    }
+
+    public function worksAtBranch(?int $branchId): bool
+    {
+        $branchIds = $this->branchIds();
+
+        return $branchIds === null || in_array($branchId, $branchIds, true);
+    }
+
+    /** The schedule is only loaded for branch-scoped users, so admin lists stay free of extra queries. */
+    public function worksAtBranchOf(Queue|Appointment $record): bool
+    {
+        return $this->branchIds() === null || $this->worksAtBranch($record->schedule?->clinic_branch_id);
     }
 
     public function ownedClinic(): HasOne

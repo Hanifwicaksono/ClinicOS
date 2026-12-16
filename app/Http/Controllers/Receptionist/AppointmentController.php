@@ -20,6 +20,7 @@ class AppointmentController extends Controller
         $this->authorize('viewAny', Appointment::class);
         $appointments = Appointment::query()
             ->where('clinic_id', $request->user()->clinic_id)
+            ->when($request->user()->branchIds() !== null, fn ($query) => $query->whereHas('schedule', fn ($schedule) => $schedule->whereIn('clinic_branch_id', $request->user()->branchIds())))
             ->with(['patient', 'doctor.user', 'queue'])
             ->when($request->filled('date'), fn ($query) => $query->whereDate('appointment_date', $request->string('date')))
             ->latest('appointment_date')
@@ -33,6 +34,7 @@ class AppointmentController extends Controller
     public function create(Request $request): View|RedirectResponse
     {
         $this->authorize('create', Appointment::class);
+        $branchIds = $request->user()->branchIds();
         $clinicId = $request->user()->clinic_id;
         $selectedPatientId = (int) old('patient_id', $request->integer('patient_id'));
         $selectedPatient = $selectedPatientId > 0
@@ -43,7 +45,7 @@ class AppointmentController extends Controller
         }
         $doctors = Doctor::query()->where('clinic_id', $clinicId)->where('is_active', true)
             ->whereHas('user', fn ($query) => $query->where('is_active', true))
-            ->with(['user:id,name', 'services' => fn ($query) => $query->where('is_active', true), 'schedules' => fn ($query) => $query->where('is_active', true)])->get();
+            ->with(['user:id,name', 'services' => fn ($query) => $query->where('is_active', true), 'schedules' => fn ($query) => $query->where('is_active', true)->when($branchIds !== null, fn ($scoped) => $scoped->whereIn('clinic_branch_id', $branchIds))])->get();
 
         return view('receptionist.appointments.form', [
             'doctors' => $doctors,

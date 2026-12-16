@@ -3,7 +3,9 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
+use App\Models\DoctorSchedule;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\AuditLogger;
@@ -36,7 +38,7 @@ class StaffManagementTest extends TestCase
     public function test_clinic_admin_can_create_doctor_and_assign_services(): void
     {
         Notification::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $service = Service::factory()->for($clinic)->create();
@@ -74,9 +76,44 @@ class StaffManagementTest extends TestCase
         ]);
     }
 
+    public function test_doctor_can_be_assigned_to_several_branches_but_keeps_branches_with_active_schedules(): void
+    {
+        Notification::fake();
+        $clinic = Clinic::factory()->withMainBranch()->create();
+        $main = $clinic->branches()->sole();
+        $east = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Timur']);
+        $closed = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Tutup', 'is_active' => false]);
+        $foreign = ClinicBranch::factory()->create();
+        $admin = User::factory()->forClinic($clinic)->create();
+        $admin->assignRole('Clinic Admin');
+        $payload = ['name' => 'dr. Keliling', 'email' => 'keliling@clinic.test', 'password' => 'StaffPass123!', 'role' => 'Doctor', 'specialization' => 'Dokter Umum'];
+
+        $this->actingAs($admin)->get(route('admin.staff.create'))
+            ->assertOk()->assertSee('Cabang tugas')->assertSee('Cabang Timur')->assertDontSee('Cabang Tutup')->assertDontSee($foreign->name);
+        foreach ([[], [$closed->id], [$foreign->id]] as $branchIds) {
+            $this->post(route('admin.staff.store'), [...$payload, 'branch_ids' => $branchIds])->assertSessionHasErrors();
+        }
+        $this->assertDatabaseMissing('users', ['email' => 'keliling@clinic.test']);
+
+        $this->post(route('admin.staff.store'), [...$payload, 'branch_ids' => [$main->id, $east->id]])->assertSessionHasNoErrors();
+        $doctorUser = User::query()->where('email', 'keliling@clinic.test')->sole();
+        $this->assertEqualsCanonicalizing([$main->id, $east->id], $doctorUser->branches()->pluck('clinic_branches.id')->all());
+
+        DoctorSchedule::factory()->for($doctorUser->doctor)->create(['clinic_branch_id' => $east->id]);
+        $update = ['name' => $doctorUser->name, 'email' => $doctorUser->email, 'is_active' => true, 'specialization' => 'Dokter Umum'];
+        $this->put(route('admin.staff.update', $doctorUser), [...$update, 'branch_ids' => [$main->id]])
+            ->assertSessionHasErrors(['branch_ids' => 'Dokter masih punya jadwal aktif di Cabang Timur. Nonaktifkan atau pindahkan jadwalnya terlebih dahulu.']);
+
+        $version = $doctorUser->fresh()->realtime_auth_version;
+        $this->put(route('admin.staff.update', $doctorUser), [...$update, 'branch_ids' => [$east->id]])->assertSessionHasNoErrors();
+        $this->assertSame([$east->id], $doctorUser->branches()->pluck('clinic_branches.id')->all());
+        $this->assertGreaterThan($version, $doctorUser->fresh()->realtime_auth_version);
+        $this->assertDatabaseHas('audit_logs', ['clinic_id' => $clinic->id, 'action' => 'staff.branches_updated']);
+    }
+
     public function test_clinic_admin_can_change_staff_password(): void
     {
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $staff = User::factory()->forClinic($clinic)->create();
@@ -97,10 +134,10 @@ class StaffManagementTest extends TestCase
 
     public function test_clinic_admin_cannot_edit_staff_from_another_clinic(): void
     {
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
-        $otherStaff = User::factory()->forClinic(Clinic::factory()->create())->create();
+        $otherStaff = User::factory()->forClinic(Clinic::factory()->withMainBranch()->create())->create();
         $otherStaff->assignRole('Receptionist');
 
         $this->actingAs($admin)
@@ -117,7 +154,7 @@ class StaffManagementTest extends TestCase
     public function test_failed_staff_update_preserves_password_session_and_verified_email(): void
     {
         Notification::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $staff = User::factory()->forClinic($clinic)->create();
@@ -140,7 +177,7 @@ class StaffManagementTest extends TestCase
     public function test_verification_transport_failure_is_reported_without_reversing_committed_email_change(): void
     {
         Exceptions::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $staff = User::factory()->forClinic($clinic)->create();
@@ -159,7 +196,7 @@ class StaffManagementTest extends TestCase
     public function test_staff_creation_mail_failure_returns_a_recoverable_created_account(): void
     {
         Exceptions::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $this->mock(Dispatcher::class)->shouldReceive('send')->once()->andThrow(new RuntimeException('Synthetic creation mail failure'));
@@ -191,7 +228,7 @@ class StaffManagementTest extends TestCase
     #[DataProvider('createPermissions')]
     public function test_create_permission_matches_the_target_staff_role(string $permission, string $role, bool $allowed): void
     {
-        $admin = User::factory()->forClinic(Clinic::factory()->create())->create();
+        $admin = User::factory()->forClinic(Clinic::factory()->withMainBranch()->create())->create();
         $admin->assignRole('Clinic Admin');
         Role::findByName('Clinic Admin')->syncPermissions([$permission]);
 
@@ -203,7 +240,7 @@ class StaffManagementTest extends TestCase
     #[DataProvider('staffRoles')]
     public function test_admin_password_change_revokes_old_staff_sessions_and_allows_new_login(string $role, string $dashboard): void
     {
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $staff = User::factory()->forClinic($clinic)->create();
@@ -234,7 +271,7 @@ class StaffManagementTest extends TestCase
     public function test_changed_staff_email_gets_a_new_verification_link_and_rejects_the_old_link(string $role, string $dashboard): void
     {
         Notification::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $staff = User::factory()->forClinic($clinic)->create();
@@ -265,7 +302,7 @@ class StaffManagementTest extends TestCase
     public function test_staff_creation_verification_password_reset_permissions_and_deactivation(string $role, string $dashboard): void
     {
         Notification::fake();
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         $admin = User::factory()->forClinic($clinic)->create();
         $admin->assignRole('Clinic Admin');
         $service = Service::factory()->for($clinic)->create();

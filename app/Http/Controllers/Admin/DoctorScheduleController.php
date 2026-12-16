@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreDoctorScheduleRequest;
 use App\Http\Requests\UpdateDoctorScheduleRequest;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Services\AuditLogger;
@@ -23,7 +24,7 @@ class DoctorScheduleController extends Controller
 
         $schedules = DoctorSchedule::query()
             ->whereHas('doctor', fn ($query) => $query->where('clinic_id', request()->user()->clinic_id))
-            ->with('doctor.user')
+            ->with(['doctor.user', 'branch:id,name'])
             ->orderBy('day_of_week')
             ->orderBy('start_time')
             ->paginate(20);
@@ -37,6 +38,7 @@ class DoctorScheduleController extends Controller
 
         return view('admin.schedules.form', [
             'doctors' => $this->clinicDoctors(),
+            'branches' => $this->clinicBranches(),
         ]);
     }
 
@@ -44,10 +46,12 @@ class DoctorScheduleController extends Controller
         StoreDoctorScheduleRequest $request,
         AuditLogger $auditLogger,
     ): RedirectResponse {
-        $schedule = DoctorSchedule::query()->create($request->validated());
-        $auditLogger->record($request->user(), 'doctor_schedule.created', $schedule);
+        DB::transaction(function () use ($request, $auditLogger): void {
+            $schedule = DoctorSchedule::query()->create($request->validated());
+            $auditLogger->record($request->user(), 'doctor_schedule.created', $schedule);
+        });
 
-        return redirect()->route('admin.doctor-schedules.index')
+        return $this->redirectToIndexOrSetup($request, 'admin.doctor-schedules.index')
             ->with('status', 'Jadwal dokter berhasil ditambahkan.');
     }
 
@@ -58,6 +62,7 @@ class DoctorScheduleController extends Controller
         return view('admin.schedules.form', [
             'schedule' => $doctorSchedule,
             'doctors' => $this->clinicDoctors(),
+            'branches' => $this->clinicBranches(),
         ]);
     }
 
@@ -72,12 +77,12 @@ class DoctorScheduleController extends Controller
             $this->authorize('update', $schedule);
             $data = $request->validated();
             if ($schedule->appointments()->exists() || $schedule->queues()->exists()) {
-                $original = ['doctor_id' => $schedule->doctor_id, 'day_of_week' => $schedule->day_of_week,
+                $original = ['doctor_id' => $schedule->doctor_id, 'clinic_branch_id' => $schedule->clinic_branch_id, 'day_of_week' => $schedule->day_of_week,
                     'start_time' => substr($schedule->start_time, 0, 5), 'end_time' => substr($schedule->end_time, 0, 5)];
                 foreach ($original as $field => $value) {
                     if ((string) $data[$field] !== (string) $value) {
                         throw ValidationException::withMessages([
-                            $field => 'Dokter, hari, dan jam sesi yang sudah memiliki booking atau antrean tidak dapat diganti. Buat sesi baru untuk perubahan jadwal.',
+                            $field => 'Dokter, cabang, hari, dan jam sesi yang sudah memiliki booking atau antrean tidak dapat diganti. Buat sesi baru untuk perubahan jadwal.',
                         ]);
                     }
                 }
@@ -88,6 +93,16 @@ class DoctorScheduleController extends Controller
 
         return redirect()->route('admin.doctor-schedules.index')
             ->with('status', 'Jadwal dokter berhasil diperbarui.');
+    }
+
+    /** @return Collection<int, ClinicBranch> */
+    private function clinicBranches(): Collection
+    {
+        return ClinicBranch::query()
+            ->where('clinic_id', request()->user()->clinic_id)
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name']);
     }
 
     /** @return Collection<int, Doctor> */

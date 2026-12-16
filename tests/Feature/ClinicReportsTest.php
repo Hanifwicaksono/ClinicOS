@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\ClinicBranch;
 use App\Models\ClinicReportExport;
 use App\Models\PatientBill;
 use App\Models\Queue;
@@ -138,6 +139,47 @@ class ClinicReportsTest extends TestCase
     }
 
     /** @return array{PatientBill,User,User} */
+    public function test_operational_reports_can_be_limited_to_one_branch_while_finance_stays_clinic_wide(): void
+    {
+        [$bill,$admin] = $this->context();
+        $queue = $bill->rootAppointment->queue;
+        $branchA = $queue->schedule->branch;
+        $branchB = ClinicBranch::factory()->for($bill->clinic)->create(['name' => 'Cabang Timur']);
+        AuditLog::factory()->create(['clinic_id' => $bill->clinic_id, 'user_id' => $admin->id, 'entity_type' => Queue::class, 'entity_id' => $queue->id,
+            'action' => 'queue.status_changed', 'metadata' => ['from' => 'SKIPPED', 'to' => 'WAITING'], 'created_at' => '2026-11-18 02:00:00']);
+        $service = app(ClinicReportService::class);
+        $metricsFor = function (?ClinicBranch $branch) use ($service, $bill, $admin): array {
+            $report = $service->request($bill->clinic, $admin, [...$this->data('queue'), 'clinic_branch_id' => $branch?->id]);
+            $service->generate($report->id);
+
+            return $report->fresh()->metrics;
+        };
+
+        $clinicWide = $metricsFor(null);
+        $this->assertSame(1, $clinicWide['returned_events_count']);
+        $this->assertSame($clinicWide, $metricsFor($branchA));
+        $branchMetrics = $metricsFor($branchB);
+        $this->assertSame(0, $branchMetrics['scheduled_queue_count']);
+        $this->assertSame(0, $branchMetrics['returned_events_count']);
+        $report = ClinicReportExport::query()->latest('id')->firstOrFail();
+        $this->assertStringContainsString('branch,"Cabang Timur"', Storage::disk('local')->get($report->file_path));
+        $this->actingAs($admin)->get(route('clinic-reports.show', $report))->assertOk()->assertSee('Cabang Timur');
+        foreach (['activity', 'service'] as $kind) {
+            $other = $service->request($bill->clinic, $admin, [...$this->data($kind), 'clinic_branch_id' => $branchB->id]);
+            $service->generate($other->id);
+            $this->assertSame('READY', $other->fresh()->status);
+            $this->assertSame(0, array_sum($other->fresh()->metrics));
+        }
+
+        $data = [...$this->data('queue'), 'clinic_branch_id' => $branchA->id];
+        $this->postJson(route('clinic-reports.store'), $data)->assertOk();
+        $this->postJson(route('clinic-reports.store'), [...$data, 'clinic_branch_id' => $branchB->id])->assertConflict();
+        $this->postJson(route('clinic-reports.store'), [...$this->data('finance'), 'clinic_branch_id' => $branchA->id])
+            ->assertJsonValidationErrors(['clinic_branch_id' => 'Laporan keuangan selalu untuk seluruh klinik.']);
+        $this->postJson(route('clinic-reports.store'), [...$this->data('queue'), 'clinic_branch_id' => ClinicBranch::factory()->create()->id])
+            ->assertJsonValidationErrors('clinic_branch_id');
+    }
+
     private function context(): array
     {
         Auth::logout();

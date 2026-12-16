@@ -1,7 +1,7 @@
 # ClinicOS — Plan Sprint: Aksesibilitas, Review Final, dan Responsivitas
 
 - Tanggal: 15 Desember 2026
-- Status: **Fase 1, 2, dan 3 selesai di branch `a11y/fase-1-3` (16 Des 2026), belum di-merge.** Bukti: `qa-audit/release-a11y/CHECKLIST.md` dan `REPORT.md`. Sisa: uji pembaca layar (NVDA) dan ponsel sungguhan belum dilakukan.
+- Status: **Fase 1, 2, dan 3 selesai dan di-merge ke `main` (16 Des 2026).** Bukti: `qa-audit/release-a11y/CHECKLIST.md` dan `REPORT.md`. Sisa: uji pembaca layar (NVDA) dan ponsel sungguhan belum dilakukan.
 - Pelaksana: satu orang. Tidak ada langkah yang menunggu orang lain; review Vioni, hasil audit desain, dan acceptance BA diganti checklist + bukti yang bisa diperiksa ulang (bagian 6).
 - Rencana sebelumnya (komponen Owner Report & Receipt) tersimpan di riwayat git file ini.
 
