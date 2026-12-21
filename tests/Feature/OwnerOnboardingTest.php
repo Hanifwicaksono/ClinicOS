@@ -15,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Volt\Volt;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class OwnerOnboardingTest extends TestCase
@@ -54,6 +55,24 @@ class OwnerOnboardingTest extends TestCase
             ->assertRedirect(route('onboarding.clinic.create'));
     }
 
+    public function test_owner_registration_still_completes_when_the_verification_email_cannot_be_sent(): void
+    {
+        Notification::shouldReceive('send')->andThrow(new TransportException('STARTTLS gagal'));
+
+        Volt::test('pages.auth.register-clinic')
+            ->set('name', 'Pemilik Klinik')
+            ->set('email', 'owner@smtp-mati.test')
+            ->set('password', 'password')
+            ->set('password_confirmation', 'password')
+            ->set('accept_terms', true)
+            ->call('register')
+            ->assertRedirect(route('dashboard', absolute: false));
+
+        $owner = User::query()->where('email', 'owner@smtp-mati.test')->firstOrFail();
+        $this->assertAuthenticatedAs($owner);
+        $this->get(route('dashboard'))->assertRedirect(route('verification.notice'));
+    }
+
     public function test_owner_must_accept_terms_to_register(): void
     {
         Volt::test('pages.auth.register-clinic')
@@ -77,7 +96,7 @@ class OwnerOnboardingTest extends TestCase
         $this->get(route('notifications.index'))->assertRedirect(route('onboarding.clinic.create'));
         $this->actingAs($owner)->get(route('admin.dashboard'))
             ->assertRedirect(route('onboarding.clinic.create'));
-        $this->get(route('onboarding.clinic.create'))->assertOk()->assertSee('Daftarkan klinik');
+        $this->get(route('onboarding.clinic.create'))->assertOk()->assertSee('Daftarkan klinik')->assertSee('Langkah 2 dari 8');
         $this->post(route('onboarding.clinic.store'), $payload)
             ->assertRedirect(route('onboarding.plans.index'));
 
@@ -85,6 +104,7 @@ class OwnerOnboardingTest extends TestCase
         $this->assertSame($owner->id, $clinic->owner_user_id);
         $this->assertSame($clinic->id, $owner->refresh()->clinic_id);
         $this->assertDatabaseHas('clinic_settings', ['clinic_id' => $clinic->id, 'timezone' => 'Asia/Jakarta']);
+        $this->assertSame('Cabang Utama', $clinic->branches()->sole()->name);
         $this->assertDatabaseHas('audit_logs', ['clinic_id' => $clinic->id, 'action' => 'clinic.created']);
 
         $this->post(route('onboarding.clinic.store'), $payload)
@@ -93,6 +113,7 @@ class OwnerOnboardingTest extends TestCase
         $this->get(route('onboarding.clinic.create'))->assertRedirect(route('onboarding.plans.index'));
         $this->get(route('onboarding.plans.index'))
             ->assertOk()
+            ->assertSee('Langkah 3 dari 8')
             ->assertSee('Rp 149.000')
             ->assertSee('Rp 4.999.000')
             ->assertSee('Akun tak terbatas');
@@ -108,6 +129,7 @@ class OwnerOnboardingTest extends TestCase
             ->assertSessionHasErrors('closing_time');
 
         $this->assertDatabaseCount('clinics', 0);
+        $this->assertDatabaseCount('clinic_branches', 0);
         $this->assertNull($owner->refresh()->clinic_id);
     }
 
@@ -129,7 +151,7 @@ class OwnerOnboardingTest extends TestCase
     {
         [$owner, $clinic] = $this->ownerWithClinic();
 
-        $this->actingAs($owner)->post(route('onboarding.plans.free'))->assertRedirect(route('dashboard'));
+        $this->actingAs($owner)->post(route('onboarding.plans.free'))->assertRedirect(route('onboarding.setup'));
         $this->assertSame(SubscriptionStatus::Free, $clinic->subscription->status);
         $this->assertDatabaseHas('audit_logs', [
             'clinic_id' => $clinic->id,
@@ -144,7 +166,7 @@ class OwnerOnboardingTest extends TestCase
     {
         [$owner, $clinic] = $this->ownerWithClinic();
 
-        $this->actingAs($owner)->post(route('onboarding.plans.trial'))->assertRedirect(route('dashboard'));
+        $this->actingAs($owner)->post(route('onboarding.plans.trial'))->assertRedirect(route('onboarding.setup'));
         $this->assertSame(SubscriptionStatus::Trialing, $clinic->subscription->status);
         $this->assertSame('team', $clinic->subscription->plan->code);
         $this->post(route('onboarding.plans.trial'))->assertRedirect(route('dashboard'));

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Service;
@@ -98,5 +99,30 @@ class PublicClinicTest extends TestCase
             ->assertOk()
             ->assertSee('Buat booking')
             ->assertSee('Dashboard pasien');
+    }
+
+    public function test_clinic_page_lists_active_branches_with_their_sessions_and_booking_links(): void
+    {
+        $clinic = Clinic::factory()->create();
+        $clinic->settings()->create(['opening_time' => '08:00', 'closing_time' => '17:00', 'timezone' => 'Asia/Jakarta', 'queue_prefix' => 'A']);
+        $main = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Utama', 'slug' => 'utama']);
+        $east = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Timur', 'slug' => 'timur', 'opening_time' => '16:00', 'closing_time' => '21:00']);
+        ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Tutup', 'is_active' => false]);
+        $doctor = Doctor::factory()->for($clinic)->for(User::factory()->forClinic($clinic)->create(['name' => 'dr. Keliling']))->create();
+        DoctorSchedule::factory()->for($doctor)->create(['clinic_branch_id' => $east->id, 'day_of_week' => 2, 'start_time' => '17:00', 'end_time' => '20:00']);
+
+        $this->get(route('public.clinic.show', $clinic))
+            ->assertOk()
+            ->assertSeeInOrder(['BUKA 08:00 – 17:00', 'Cabang Utama', 'Jadwal praktik di cabang ini belum tersedia.', 'BUKA 16:00 – 21:00', 'Cabang Timur', 'Selasa · dr. Keliling', '17:00 – 20:00'])
+            ->assertSee(route('public.booking.create', ['clinic' => $clinic, 'cabang' => 'timur']), false)
+            ->assertSee(route('public.booking.create', ['clinic' => $clinic, 'cabang' => 'utama']), false)
+            ->assertDontSee('Cabang Tutup');
+
+        $east->update(['is_active' => false]);
+        DoctorSchedule::query()->update(['clinic_branch_id' => $main->id]);
+
+        $this->get(route('public.clinic.show', $clinic))
+            ->assertOk()
+            ->assertDontSee('CABANG KLINIK');
     }
 }

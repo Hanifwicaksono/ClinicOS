@@ -9,7 +9,7 @@
         @if ($addonPrice)
             <section class="clinic-card p-6">
                 <h3 class="text-lg font-extrabold text-clinic-950">Add-on {{ $addonPrice->name }}</h3>
-                <p class="mt-2 text-sm text-slate-500">Harga baru hanya berlaku untuk invoice berikutnya.</p>
+                <p class="mt-2 text-sm text-slate-500">Harga baru hanya berlaku untuk invoice berikutnya. Status katalog; tidak mengaktifkan add-on klinik yang sudah ada.</p>
                 <form method="POST" action="{{ route('platform.addon-prices.update', $addonPrice) }}" class="mt-5 flex flex-wrap items-end gap-4">@csrf @method('PATCH')
                     <div><label class="clinic-label" for="monthly_amount">Harga per klinik per bulan (Rp)</label><input class="clinic-input mt-2" id="monthly_amount" name="monthly_amount" type="number" min="1" required value="{{ old('monthly_amount', $addonPrice->monthly_amount) }}"></div>
                     <div><label class="clinic-label" for="addon_is_active">Status</label><select class="clinic-input mt-2" id="addon_is_active" name="is_active"><option value="1" @selected($addonPrice->is_active)>Aktif</option><option value="0" @selected(! $addonPrice->is_active)>Nonaktif</option></select></div>

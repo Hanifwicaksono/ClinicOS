@@ -2,6 +2,9 @@
     <x-slot name="header"><div><p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Subscription</p><h1 class="mt-1 text-xl font-extrabold text-clinic-950">Pilih paket klinik</h1></div></x-slot>
 
     <div class="mx-auto max-w-7xl">
+        @unless ($subscription)
+            <x-onboarding.stepper :current="3" />
+        @endunless
         <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div class="max-w-2xl"><h2 class="text-3xl font-extrabold text-clinic-950">{{ $subscription ? 'Perpanjang akses ClinicOS' : 'Aktifkan akses ClinicOS' }}</h2><p class="mt-3 text-sm leading-7 text-slate-500">{{ $plans->isEmpty() ? 'Ketersediaan paket subscription sedang diperbarui.' : 'Mulai gratis, coba kapasitas Team selama 14 hari, atau pilih durasi paket berbayar.' }}</p></div>
             <x-clinic-button href="{{ route('subscription.payments.index') }}" variant="secondary" wire:navigate>Riwayat pembayaran</x-clinic-button>

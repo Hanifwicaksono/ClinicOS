@@ -69,7 +69,7 @@ class ClinicReportService
                 abort(422, 'Periode atau masa berlaku laporan tidak sah.');
             }
             $report = ClinicReportExport::query()->create(['clinic_id' => $clinic->id, 'requested_by_user_id' => $actor->id, 'kind' => $data['kind'], 'timezone' => $timezone, 'period_starts_at' => $from->utc(),
-                'period_ends_at' => $until->utc(), 'expires_at' => $expires->utc(), 'request_id' => $data['request_id'], 'request_fingerprint' => $fingerprint]);
+                'period_ends_at' => $until->utc(), 'expires_at' => $expires->utc(), 'request_id' => $data['request_id'], 'request_fingerprint' => $fingerprint, 'clinic_branch_id' => $data['clinic_branch_id'] ?? null]);
             QueueDispatcher::connection('database')->push((new BuildClinicReport($report->id))->onQueue('reports')->beforeCommit(), '', 'reports');
             $this->auditLogger->recordForClinic($clinic, 'clinic_report.requested', $report, ['kind' => $report->kind], $actor);
 
@@ -98,7 +98,7 @@ class ClinicReportService
                 $stream = fopen('php://temp', 'w+');
                 try {
                     fwrite($stream, chr(239).chr(187).chr(191));
-                    $rows = [['report_kind', $report->kind], ['timezone', $report->timezone], ['period_start_inclusive', $report->period_starts_at->setTimezone($report->timezone)->toIso8601String()],
+                    $rows = [['report_kind', $report->kind], ['timezone', $report->timezone], ['branch', $report->branch?->name ?? 'Seluruh klinik'], ['period_start_inclusive', $report->period_starts_at->setTimezone($report->timezone)->toIso8601String()],
                         ['period_end_exclusive', $report->period_ends_at->setTimezone($report->timezone)->toIso8601String()], ['generated_at', $generated->setTimezone($report->timezone)->toIso8601String()], ['definition_version', $report->definition_version ?? '2026-11-v1'], [], ['metric', 'value', 'unit']];
                     foreach ($metrics as $metric => $value) {
                         $rows[] = [$metric, $value, str_ends_with($metric, '_minor') ? 'IDR minor (100 = Rp1)' : 'count'];
@@ -158,26 +158,30 @@ class ClinicReportService
         $clinic = $report->clinic_id;
         $from = $report->period_starts_at;
         $until = $report->period_ends_at;
-        $visits = Visit::query()->where('clinic_id', $clinic);
-        $entries = PatientBillEntry::query()->where('clinic_id', $clinic)->where('occurred_at', '>=', $from)->where('occurred_at', '<', $until);
+        $branch = $report->clinic_branch_id;
+        // Branch reports follow each row back to the session (doctor_schedule) it belongs to; null means the whole clinic.
+        $atBranch = fn (string $scheduleRelation) => fn ($query) => $query->when($branch !== null, fn ($scoped) => $scoped->whereHas($scheduleRelation, fn ($schedule) => $schedule->where('clinic_branch_id', $branch)));
+        $visits = Visit::query()->where('clinic_id', $clinic)->tap($atBranch('appointment.schedule'));
+        $entries = PatientBillEntry::query()->where('clinic_id', $clinic)->where('occurred_at', '>=', $from)->where('occurred_at', '<', $until)->tap($atBranch('bill.rootAppointment.schedule'));
         if ($report->kind === 'activity') {
-            $bookings = Appointment::query()->where('clinic_id', $clinic)->where('created_at', '>=', $from)->where('created_at', '<', $until);
+            $bookings = Appointment::query()->where('clinic_id', $clinic)->where('created_at', '>=', $from)->where('created_at', '<', $until)->tap($atBranch('schedule'));
 
             return ['bookings_created_count' => (clone $bookings)->count(), 'patients_on_created_bookings_count' => (clone $bookings)->distinct()->count('patient_id'),
                 'visit_episodes_started_count' => (clone $visits)->where('started_at', '>=', $from)->where('started_at', '<', $until)->count(),
                 'visit_episodes_completed_count' => (clone $visits)->where('status', VisitStatus::Completed)->where('completed_at', '>=', $from)->where('completed_at', '<', $until)->count(),
-                'reschedule_events_count' => AppointmentReplacement::query()->where('clinic_id', $clinic)->where('created_at', '>=', $from)->where('created_at', '<', $until)->count(),
-                'pause_events_count' => $this->workflowCount($clinic, 'pause', $from, $until), 'resume_events_count' => $this->workflowCount($clinic, 'resume', $from, $until),
-                'interruption_events_count' => $this->workflowCount($clinic, 'interrupt', $from, $until),
-                'prescriptions_issued_count' => IssuedPrescription::query()->where('clinic_id', $clinic)->where('issued_at', '>=', $from)->where('issued_at', '<', $until)->count()];
+                'reschedule_events_count' => AppointmentReplacement::query()->where('clinic_id', $clinic)->where('created_at', '>=', $from)->where('created_at', '<', $until)->tap($atBranch('replacement.schedule'))->count(),
+                'pause_events_count' => $this->workflowCount($clinic, 'pause', $from, $until, $atBranch), 'resume_events_count' => $this->workflowCount($clinic, 'resume', $from, $until, $atBranch),
+                'interruption_events_count' => $this->workflowCount($clinic, 'interrupt', $from, $until, $atBranch),
+                'prescriptions_issued_count' => IssuedPrescription::query()->where('clinic_id', $clinic)->where('issued_at', '>=', $from)->where('issued_at', '<', $until)->tap($atBranch('visit.appointment.schedule'))->count()];
         }
         if ($report->kind === 'queue') {
-            $queues = Queue::query()->where('clinic_id', $clinic)->whereDate('queue_date', '>=', $from->setTimezone($report->timezone)->toDateString())->whereDate('queue_date', '<', $until->setTimezone($report->timezone)->toDateString());
+            $queues = Queue::query()->where('clinic_id', $clinic)->whereDate('queue_date', '>=', $from->setTimezone($report->timezone)->toDateString())->whereDate('queue_date', '<', $until->setTimezone($report->timezone)->toDateString())->tap($atBranch('schedule'));
             $metrics = ['scheduled_queue_count' => (clone $queues)->count()];
             foreach (QueueStatus::cases() as $status) {
                 $metrics['scheduled_queue_current_status_'.$status->value.'_count'] = (clone $queues)->where('status', $status)->count();
             }
-            $events = AuditLog::query()->where('clinic_id', $clinic)->where('action', 'queue.status_changed')->where('created_at', '>=', $from)->where('created_at', '<', $until);
+            $events = AuditLog::query()->where('clinic_id', $clinic)->where('action', 'queue.status_changed')->where('created_at', '>=', $from)->where('created_at', '<', $until)
+                ->when($branch !== null, fn ($query) => $query->where('entity_type', (new Queue)->getMorphClass())->whereIn('entity_id', Queue::query()->select('id')->where('clinic_id', $clinic)->tap($atBranch('schedule'))));
             $metrics['checked_in_events_count'] = (clone $events)->where('metadata->from', 'BOOKED')->where('metadata->to', 'WAITING')->count();
             $metrics['returned_events_count'] = (clone $events)->where('metadata->from', 'SKIPPED')->where('metadata->to', 'WAITING')->count();
             $metrics['called_events_count'] = (clone $events)->where('metadata->to', 'CALLED')->count();
@@ -202,8 +206,8 @@ class ClinicReportService
             'refunds_approved_in_period_still_pending_count' => PatientBillRequest::query()->where('clinic_id', $clinic)->where('kind', 'REFUND')->where('status', 'APPROVED')->where('approved_at', '>=', $from)->where('approved_at', '<', $until)->count()];
     }
 
-    private function workflowCount(int $clinic, string $action, CarbonImmutable $from, CarbonImmutable $until): int
+    private function workflowCount(int $clinic, string $action, CarbonImmutable $from, CarbonImmutable $until, \Closure $atBranch): int
     {
-        return VisitWorkflowEvent::query()->where('clinic_id', $clinic)->where('action', $action)->where('created_at', '>=', $from)->where('created_at', '<', $until)->count();
+        return VisitWorkflowEvent::query()->where('clinic_id', $clinic)->where('action', $action)->where('created_at', '>=', $from)->where('created_at', '<', $until)->tap($atBranch('visit.appointment.schedule'))->count();
     }
 }

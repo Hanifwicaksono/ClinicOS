@@ -35,4 +35,10 @@ class ClinicFactory extends Factory
             ->state(fn (array $attributes) => ['owner_user_id' => $owner->id])
             ->afterCreating(fn (Clinic $clinic) => $owner->update(['clinic_id' => $clinic->id]));
     }
+
+    /** Like a registered clinic, which always starts with a "Cabang Utama". */
+    public function withMainBranch(): static
+    {
+        return $this->afterCreating(fn (Clinic $clinic) => $clinic->branches()->create(['name' => 'Cabang Utama']));
+    }
 }

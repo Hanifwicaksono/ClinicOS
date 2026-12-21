@@ -7,6 +7,7 @@ use App\MedicalRecordStatus;
 use App\Models\Appointment;
 use App\Models\CareNotificationDelivery;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
@@ -191,6 +192,9 @@ class CareContinuityTest extends TestCase
         $plan = SubscriptionPlan::factory()->create(['monthly_visit_limit' => 1, 'doctor_limit' => 5, 'staff_limit' => 5]);
         Subscription::factory()->for($visit->clinic)->for($plan, 'plan')->create(['status' => SubscriptionStatus::Suspended]);
         $book = ['request_id' => (string) Str::uuid(), 'expected_version' => $handoff->fresh()->lock_version, 'doctor_schedule_id' => $schedule->id, 'appointment_date' => '2026-11-18'];
+        // The protected service stays bookable even if it is later limited to another branch.
+        $this->assertTrue($handoff->fresh()->protected_service);
+        Service::query()->findOrFail($handoff->service_id)->branches()->attach(ClinicBranch::factory()->for($visit->clinic)->create());
         $this->actingAs($staff)->postJson(route('care-continuity.handoffs.book', $handoff), $book)->assertOk();
         $appointment = $handoff->fresh()->targetAppointment;
         $this->assertSame($appointment->id, app(BookingService::class)->scheduleContinuation($handoff, $staff, $book)->id);

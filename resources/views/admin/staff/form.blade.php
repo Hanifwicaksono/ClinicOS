@@ -10,7 +10,7 @@
         <div class="mb-7"><h2 class="text-2xl font-extrabold text-clinic-950">{{ $editing ? $staff->name : 'Akun staf baru' }}</h2><p class="mt-2 text-sm text-slate-500">{{ $editing ? 'Perbarui profil, kata sandi, dan status akses staf.' : 'Tentukan kata sandi awal. Staf akan menerima email verifikasi setelah akun dibuat.' }}</p></div>
 
         <form method="POST" action="{{ $editing ? route('admin.staff.update', $staff) : route('admin.staff.store') }}" class="space-y-6" x-data="{ role: '{{ old('role', $editing ? $staff->roles->first()?->name : 'Doctor') }}', submitting: false }" @submit="submitting = true">
-            @csrf
+            @csrf @php($fromSetup = request()->boolean('from_setup') || old('from_setup'))@if ($fromSetup)<input type="hidden" name="from_setup" value="1">@endif
             @if ($editing) @method('PUT') @endif
 
             <section class="clinic-card p-6 sm:p-8">
@@ -27,6 +27,20 @@
                 </div>
             </section>
 
+            @if ($branches->count() > 1)
+                @php($selectedBranchIds = array_map('intval', old('branch_ids', $editing ? $staff->branches->modelKeys() : [])))
+                <section class="clinic-card p-6 sm:p-8"><fieldset>
+                    <legend class="font-bold text-clinic-950">Cabang tugas</legend>
+                    <p class="mt-1 text-sm text-slate-500">Resepsionis hanya mengelola antrean dan booking di cabang yang dicentang. Dokter hanya bisa dijadwalkan di cabang yang dicentang; centang lebih dari satu bila dokter praktik di beberapa cabang.</p>
+                    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                        @foreach ($branches as $branch)
+                            <label class="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-clinic-200"><input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array($branch->id, $selectedBranchIds, true)) class="rounded border-slate-300 text-clinic-500 focus:ring-clinic-500">{{ $branch->name }}</label>
+                        @endforeach
+                    </div>
+                    <x-input-error :messages="$errors->get('branch_ids') ?: collect($errors->get('branch_ids.*'))->flatten()->all()" class="mt-2" />
+                </fieldset></section>
+            @endif
+
             <section x-show="role === 'Doctor'" class="clinic-card p-6 sm:p-8">
                 <div class="border-b border-slate-100 pb-5"><h3 class="font-bold text-clinic-950">Profil dokter</h3><p class="mt-1 text-sm text-slate-500">Informasi profesi yang akan digunakan dalam jadwal dan layanan.</p></div>
                 <div class="mt-6 grid gap-6 md:grid-cols-2">
@@ -41,7 +55,7 @@
                 <section class="clinic-card p-6 sm:p-8"><input type="hidden" name="is_active" value="0"><label class="inline-flex items-center gap-3 text-sm font-semibold text-slate-700"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $staff->is_active)) class="rounded border-slate-300 text-clinic-500 focus:ring-clinic-500">Akun staf aktif</label><p class="ml-7 mt-1 text-xs text-slate-500">Staf nonaktif tidak dapat masuk ke ClinicOS.</p></section>
             @endif
 
-            <div class="flex justify-end gap-3"><x-clinic-button href="{{ route('admin.staff.index') }}" variant="secondary" wire:navigate>Batal</x-clinic-button><x-clinic-button type="submit" variant="primary" class="disabled:cursor-wait disabled:opacity-60" x-bind:disabled="submitting"><span x-show="! submitting">{{ $editing ? 'Simpan perubahan' : 'Buat akun staf' }}</span><span x-show="submitting" x-cloak>Menyimpan…</span></x-clinic-button></div>
+            <div class="flex justify-end gap-3"><x-clinic-button href="{{ $fromSetup ? route('onboarding.setup') : route('admin.staff.index') }}" variant="secondary" wire:navigate>Batal</x-clinic-button><x-clinic-button type="submit" variant="primary" class="disabled:cursor-wait disabled:opacity-60" x-bind:disabled="submitting"><span x-show="! submitting">{{ $editing ? 'Simpan perubahan' : 'Buat akun staf' }}</span><span x-show="submitting" x-cloak>Menyimpan…</span></x-clinic-button></div>
         </form>
     </div>
 </x-app-layout>

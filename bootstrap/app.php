@@ -65,6 +65,16 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->header('Cache-Control', 'private, no-store');
             }
 
+            $isWizardSave = in_array($request->method(), ['POST', 'PUT', 'PATCH'], true)
+                && ($request->routeIs('onboarding.*') || $request->boolean('from_setup'));
+
+            if ($isWizardSave && $response->getStatusCode() >= 500 && ! $request->expectsJson()) {
+                return back()
+                    ->withInput($request->except(['_token', 'password', 'password_confirmation']))
+                    ->withErrors(['save' => 'Data belum tersimpan karena gangguan sistem. Isian Anda masih ada, silakan coba simpan lagi.'
+                        .($request->allFiles() === [] ? '' : ' File yang dipilih perlu diunggah ulang.')]);
+            }
+
             return $response;
         });
         $exceptions->shouldRenderJsonWhen(

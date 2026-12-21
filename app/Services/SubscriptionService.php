@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AddonPeriod;
 use App\Models\Appointment;
 use App\Models\Clinic;
 use App\Models\Payment;
@@ -601,9 +602,12 @@ class SubscriptionService
 
     private function revokeFuturePeriods(Clinic $clinic, CarbonImmutable $at): void
     {
-        $clinic->subscriptionPeriods()
+        $periodIds = $clinic->subscriptionPeriods()
             ->where('ends_at', '>', $at)
             ->where(fn ($query) => $query->whereNull('revoked_at')->orWhere('revoked_at', '>', $at))
+            ->pluck('id');
+        $clinic->subscriptionPeriods()->whereKey($periodIds)->update(['revoked_at' => $at]);
+        AddonPeriod::query()->whereIn('subscription_period_id', $periodIds)->whereNull('revoked_at')
             ->update(['revoked_at' => $at]);
         $clinic->payments()->where('status', PaymentStatus::Pending)->update(['status' => PaymentStatus::Expired]);
     }

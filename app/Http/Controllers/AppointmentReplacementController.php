@@ -31,7 +31,7 @@ class AppointmentReplacementController extends Controller
         $requiredServiceId = $handoff?->service_id ?? $followUp?->service_id;
         $linkedWorkflow = $handoff !== null || $followUp !== null;
         $doctors = Doctor::query()->when($requiredDoctorId !== null, fn ($query) => $query->whereKey($requiredDoctorId))->where('clinic_id', $appointment->clinic_id)->where('is_active', true)->whereHas('user', fn ($query) => $query->where('is_active', true))
-            ->with(['user', 'services' => fn ($query) => $query->where('is_active', true)->when($requiredServiceId !== null, fn ($services) => $services->whereKey($requiredServiceId)), 'schedules' => fn ($query) => $query->where('is_active', true)])->get();
+            ->with(['user', 'services' => fn ($query) => $query->where('is_active', true)->when($requiredServiceId !== null, fn ($services) => $services->whereKey($requiredServiceId)), 'schedules' => fn ($query) => $query->where('is_active', true)->when($request->user()->branchIds() !== null, fn ($scoped) => $scoped->whereIn('clinic_branch_id', $request->user()->branchIds()))])->get();
 
         return view('receptionist.appointments.replace', ['appointment' => $appointment, 'doctors' => $doctors, 'linkedWorkflow' => $linkedWorkflow, 'requestId' => old('request_id', (string) Str::uuid()), 'expectedVersion' => $appointment->replacementVersion()]);
     }

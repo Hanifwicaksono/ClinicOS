@@ -10,6 +10,9 @@
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&family=plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet" />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
+        @if (request()->routeIs('public.clinic.show'))
+            @include('partials.ga4')
+        @endif
     </head>
     <body class="min-h-screen min-w-0 [overflow-wrap:anywhere] bg-[#f7f8f5] font-sans antialiased">
         <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-sm">

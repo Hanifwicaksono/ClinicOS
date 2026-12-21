@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreStaffRequest;
 use App\Http\Requests\Admin\UpdateStaffRequest;
+use App\Models\ClinicBranch;
 use App\Models\RealtimeRevocation;
 use App\Models\Service;
 use App\Models\User;
@@ -39,6 +40,7 @@ class StaffController extends Controller
 
         return view('admin.staff.form', [
             'services' => $this->clinicServices(),
+            'branches' => $this->activeBranches(),
         ]);
     }
 
@@ -46,7 +48,7 @@ class StaffController extends Controller
     {
         $service->create($request->user(), $request->validated());
 
-        return redirect()->route('admin.staff.index')
+        return $this->redirectToIndexOrSetup($request, 'admin.staff.index')
             ->with('status', 'Akun staf berhasil dibuat. Staf wajib memverifikasi emailnya dan dapat meminta ulang tautan melalui halaman verifikasi jika belum diterima.');
     }
 
@@ -55,8 +57,9 @@ class StaffController extends Controller
         $this->authorize('update', $staff);
 
         return view('admin.staff.form', [
-            'staff' => $staff->load('doctor.services', 'roles'),
+            'staff' => $staff->load('doctor.services', 'roles', 'branches:id'),
             'services' => $this->clinicServices(),
+            'branches' => $this->activeBranches(),
         ]);
     }
 
@@ -73,6 +76,16 @@ class StaffController extends Controller
 
         return redirect()->route('admin.staff.index')
             ->with('status', $message);
+    }
+
+    /** @return Collection<int, ClinicBranch> */
+    private function activeBranches(): Collection
+    {
+        return ClinicBranch::query()
+            ->where('clinic_id', request()->user()->clinic_id)
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name']);
     }
 
     /** @return Collection<int, Service> */

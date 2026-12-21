@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
@@ -15,6 +16,7 @@ use App\UserAccountType;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class BookingTest extends TestCase
@@ -43,7 +45,36 @@ class BookingTest extends TestCase
                 ->services->where('is_active', true)->modelKeys() === [$service->id])
             ->assertDontSee($inactiveService->name)
             ->assertDontSee('name="nik"', false)
-            ->assertSee('name="address"', false);
+            ->assertSee('name="address"', false)
+            ->assertSee('Cabang Utama');
+    }
+
+    public function test_branch_booking_link_shows_only_that_branch_and_rejects_unknown_branches(): void
+    {
+        [$clinic, $doctor, , $schedule] = $this->bookingContext();
+        $east = ClinicBranch::factory()->for($clinic)->create(['name' => 'Cabang Timur', 'slug' => 'timur', 'address' => 'Jl. Timur 9']);
+        $eastDoctor = Doctor::factory()->for($clinic)->for(User::factory()->forClinic($clinic)->create(['name' => 'dr. Timur']))->create();
+        $eastDoctor->services()->attach($doctor->services);
+        $eastSchedule = DoctorSchedule::factory()->for($eastDoctor)->create(['clinic_branch_id' => $east->id, 'day_of_week' => 3]);
+        $closed = ClinicBranch::factory()->for($clinic)->create(['slug' => 'tutup', 'is_active' => false]);
+        $foreign = ClinicBranch::factory()->create(['slug' => 'asing']);
+        $patient = $this->patientUser();
+
+        $this->actingAs($patient)->get(route('public.booking.create', ['clinic' => $clinic, 'cabang' => 'timur']))
+            ->assertOk()
+            ->assertSee('Jl. Timur 9')
+            ->assertSee('Lihat semua cabang')
+            ->assertViewHas('clinic', fn (Clinic $loaded): bool => $loaded->doctors->modelKeys() === [$eastDoctor->id]
+                && $loaded->doctors->flatMap->schedules->pluck('id')->all() === [$eastSchedule->id]);
+
+        $this->get(route('public.booking.create', $clinic))
+            ->assertOk()
+            ->assertDontSee('Lihat semua cabang')
+            ->assertViewHas('clinic', fn (Clinic $loaded): bool => $loaded->doctors->flatMap->schedules->pluck('id')->all() === [$schedule->id, $eastSchedule->id]);
+
+        foreach (['tidak-ada', $closed->slug, $foreign->slug] as $slug) {
+            $this->get(route('public.booking.create', ['clinic' => $clinic, 'cabang' => $slug]))->assertNotFound();
+        }
     }
 
     public function test_receptionist_booking_form_has_a_submit_button(): void
@@ -181,6 +212,40 @@ class BookingTest extends TestCase
         $this->assertDatabaseCount('patients', 0);
         $this->assertDatabaseCount('appointments', 0);
         $this->assertDatabaseCount('queues', 0);
+    }
+
+    public function test_booking_is_rejected_when_the_session_is_outside_its_branch_hours(): void
+    {
+        [$clinic, $doctor, $service, $schedule, $date] = $this->bookingContext();
+        $schedule->branch->update(['opening_time' => '09:00', 'closing_time' => '17:00']);
+
+        try {
+            app(BookingService::class)->book($clinic, $this->bookingPayload($doctor, $service, $schedule, $date, Str::uuid()->toString()));
+            $this->fail('Booking di luar jam cabang seharusnya ditolak.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(['Sesi berada di luar jam operasional cabang saat ini. Pilih sesi lain atau hubungi klinik.'], $exception->errors()['doctor_schedule_id']);
+        }
+
+        $schedule->branch->update(['opening_time' => '07:00', 'closing_time' => '23:59']);
+        $this->assertTrue(app(BookingService::class)->book($clinic, $this->bookingPayload($doctor, $service, $schedule, $date, Str::uuid()->toString()))['created']);
+    }
+
+    public function test_booking_rejects_a_service_not_offered_at_the_sessions_branch(): void
+    {
+        [$clinic, $doctor, $service, $schedule, $date] = $this->bookingContext();
+        $east = ClinicBranch::factory()->for($clinic)->create();
+        $service->branches()->attach($east);
+
+        try {
+            app(BookingService::class)->book($clinic, $this->bookingPayload($doctor, $service, $schedule, $date, Str::uuid()->toString()));
+            $this->fail('Layanan khusus cabang lain seharusnya ditolak.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(['Layanan tidak tersedia di cabang ini.'], $exception->errors()['service_id']);
+        }
+        $this->assertDatabaseCount('appointments', 0);
+
+        $service->branches()->attach($schedule->clinic_branch_id);
+        $this->assertTrue(app(BookingService::class)->book($clinic, $this->bookingPayload($doctor, $service, $schedule, $date, Str::uuid()->toString()))['created']);
     }
 
     public function test_status_requires_secret_token_and_cancellation_releases_capacity(): void

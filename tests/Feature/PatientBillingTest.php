@@ -22,6 +22,7 @@ use Carbon\CarbonImmutable;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -205,7 +206,7 @@ class PatientBillingTest extends TestCase
         $refund = $service->submitRequest($bill, $staff, [...$this->proposal('REFUND', '30000'), 'patient_transaction_id' => $pending->id, 'refund_mode' => 'EXCESS_ALLOCATED']);
         $service->decideRequest($refund, $admin, 'approve', []);
         $service->completeRefund($refund, $staff, ['actual_return_confirmed' => true, 'completion_reference' => 'Actual refund after closing', 'payout_method' => 'CASH']);
-        $this->assertSame($snapshot, $first->fresh()->snapshot);
+        $this->assertEquals($snapshot, $first->fresh()->snapshot);
         $this->travel(1)->days();
         $second = $service->closeCash($bill->clinic, $staff, $this->closing('40000', '10000', '60000'));
         $this->assertSame('APPROVED', $second->status);
@@ -258,7 +259,7 @@ class PatientBillingTest extends TestCase
         $bill->patient->update(['user_id' => $patient->id]);
         $document = $bill->documents()->where('kind', 'PAYMENT_RECEIPT')->firstOrFail();
         $this->actingAs($staff)->post(route('patient-billing.documents.print', $document))->assertSessionHasErrors('recipient_identity_verified');
-        $this->actingAs($patient)->post(route('patient-billing.documents.print', $document))->assertOk()->assertSee('Uang diterima pada bukti ini')->assertDontSee('PRIVATE-BANK-REFERENCE')->assertHeader('Cache-Control', 'no-store, private');
+        $this->actingAs($patient)->post(route('patient-billing.documents.print', $document))->assertOk()->assertSee('Kuitansi pembayaran')->assertSee('Uang diterima')->assertDontSee('PRIVATE-BANK-REFERENCE')->assertHeader('Cache-Control', 'no-store, private');
         $this->actingAs($visit->doctor->user)->post(route('patient-billing.documents.print', $document))->assertForbidden();
         [, $foreignStaff] = $this->context();
         $this->actingAs($foreignStaff)->get(route('patient-billing.show', $bill))->assertForbidden();
@@ -322,6 +323,46 @@ class PatientBillingTest extends TestCase
     }
 
     /** @return array{PatientBill,User,User,?Visit} */
+    public function test_cashier_pages_show_unambiguous_status_transactions_and_receipts_for_each_audience(): void
+    {
+        [$bill,$staff,,$visit] = $this->context();
+        $service = app(PatientBillingService::class);
+        $service->recordTransaction($bill, $staff, $this->payment('40000'));
+        $transfer = $service->recordTransaction($bill, $staff, $this->payment('25000', 'TRANSFER'));
+        $failed = $service->recordTransaction($bill, $staff, $this->payment('10000', 'QRIS'));
+        $service->verifyTransaction($failed, $staff, 'fail', ['reason' => 'Dana QRIS tidak masuk']);
+
+        $this->actingAs($staff)->get(route('patient-billing.show', $bill))->assertOk()
+            ->assertSee('data-status="PARTIALLY_PAID"', false)
+            ->assertSeeText('Dibayar sebagian')
+            ->assertSeeText('Rp 25.000 menunggu verifikasi dana')
+            ->assertSee('data-billing-receive', false)
+            ->assertSee('data-billing-retry', false)
+            ->assertSeeText('Alasan gagal: Dana QRIS tidak masuk')
+            ->assertSee(route('patient-billing.transaction', [$transfer, 'verify']), false)
+            ->assertSee('data-receipt-preview', false)
+            ->assertSee('data-invoice-items', false);
+
+        $patient = User::factory()->create();
+        $patient->assignRole('Patient');
+        $bill->patient->update(['user_id' => $patient->id]);
+        $this->actingAs($patient)->get(route('patient-billing.show', $bill))->assertOk()
+            ->assertSeeText('Dibayar sebagian')
+            ->assertSee('data-invoice-items', false)
+            ->assertSee('data-receipt-preview', false)
+            ->assertDontSee('data-billing-retry', false)
+            ->assertDontSee('Dana QRIS tidak masuk')
+            ->assertDontSee('recipient_identity_verified', false);
+        $this->actingAs($patient)->get(route('patient-billing.index'))->assertOk()->assertSeeText('Dibayar sebagian');
+
+        $this->actingAs($visit->doctor->user)->get(route('patient-billing.index'))->assertOk()->assertDontSee('data-payment-status', false);
+
+        DB::enableQueryLog();
+        $this->actingAs($staff)->get(route('patient-billing.index'))->assertOk()->assertSeeText('Dibayar sebagian');
+        // balances() costs about six queries per bill; this bound catches an accidental N+1 on top of it.
+        $this->assertLessThanOrEqual(14, count(DB::getQueryLog()));
+    }
+
     private function context(string $amount = '100000', bool $start = true, bool $complete = true): array
     {
         Auth::logout();

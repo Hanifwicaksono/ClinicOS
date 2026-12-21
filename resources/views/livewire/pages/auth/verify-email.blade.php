@@ -19,7 +19,17 @@ new #[Layout('layouts.guest')] class extends Component
             return;
         }
 
-        Auth::user()->sendEmailVerificationNotification();
+        $sent = rescue(function (): bool {
+            Auth::user()->sendEmailVerificationNotification();
+
+            return true;
+        }, false);
+
+        if (! $sent) {
+            $this->addError('verification', 'Email verifikasi belum bisa dikirim karena gangguan layanan email. Silakan coba lagi beberapa saat lagi.');
+
+            return;
+        }
 
         Session::flash('status', 'verification-link-sent');
     }
@@ -47,6 +57,10 @@ new #[Layout('layouts.guest')] class extends Component
             Tautan verifikasi baru telah dikirim ke email Anda.
         </div>
     @endif
+
+    @error('verification')
+        <div role="alert" class="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">{{ $message }}</div>
+    @enderror
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <x-primary-button wire:click="sendVerification" class="sm:flex-1">

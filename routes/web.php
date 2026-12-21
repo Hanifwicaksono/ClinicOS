@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\ClinicBranchController;
 use App\Http\Controllers\Admin\ClinicController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DoctorScheduleController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Onboarding\ClinicController as OnboardingClinicController;
 use App\Http\Controllers\Onboarding\PlanController as OnboardingPlanController;
+use App\Http\Controllers\Onboarding\SetupController as OnboardingSetupController;
 use App\Http\Controllers\Patient\AppointmentController as PatientAppointmentController;
 use App\Http\Controllers\Patient\DashboardController as PatientDashboardController;
 use App\Http\Controllers\PatientBillingController;
@@ -68,6 +70,9 @@ Route::domain($baseDomain)->group(function (): void {
     if (app()->environment(['local', 'testing'])) {
         Route::view('previews/visit-summary', 'previews.visit-summary')
             ->name('previews.visit-summary');
+        Route::view('previews/owner-report', 'previews.owner-report')->name('previews.owner-report');
+        Route::view('previews/receipt', 'previews.receipt')->name('previews.receipt');
+        Route::view('previews/cashier', 'previews.cashier')->name('previews.cashier');
     }
 
     Route::get('/', function () {
@@ -124,6 +129,7 @@ Route::domain($baseDomain)->group(function (): void {
         Route::post('plans/trial', [OnboardingPlanController::class, 'startTrial'])->name('plans.trial');
         Route::post('plans/paid/{subscriptionPrice}', [OnboardingPlanController::class, 'selectPaid'])
             ->middleware('throttle:checkout')->name('plans.paid');
+        Route::get('setup', [OnboardingSetupController::class, 'show'])->middleware('onboarding.complete')->name('setup');
     });
 
     Route::prefix('subscription')->name('subscription.')->middleware(['auth', 'verified', 'clinic_owner', 'throttle:payment-status'])->group(function () {
@@ -169,6 +175,7 @@ Route::domain($baseDomain)->group(function (): void {
         Route::resource('staff', StaffController::class)->except(['show', 'destroy']);
         Route::post('realtime-revocations/{revocation}/retry', [RealtimeRevocationController::class, 'retry'])
             ->withoutMiddleware('subscription.writable')->name('realtime-revocations.retry');
+        Route::resource('branches', ClinicBranchController::class)->except(['show']);
         Route::resource('services', ServiceController::class)->except(['show', 'destroy']);
         Route::resource('doctor-schedules', DoctorScheduleController::class)
             ->parameters(['doctor-schedules' => 'doctor_schedule'])

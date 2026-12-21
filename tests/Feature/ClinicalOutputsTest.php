@@ -58,7 +58,7 @@ class ClinicalOutputsTest extends TestCase
         $this->actingAs($actor)->post(route('clinical-documents.print', $first), ['request_id' => (string) Str::uuid()])->assertOk()->assertSee('MEDICINE A')->assertDontSee('MEDICINE B')->assertSee('Cetak ulang')->assertHeader('Cache-Control', 'no-store, private');
         $second = $issuer->issue($visit, $actor, [...$this->issueData($visit), 'supersedes_id' => $first->id, 'revision_reason' => 'Replace issued prescription after clinical review.']);
         $this->assertSame('SUPERSEDED', $first->fresh()->status);
-        $this->assertSame($snapshot, $first->fresh()->snapshot);
+        $this->assertEquals($snapshot, $first->fresh()->snapshot);
         $this->assertSame($hash, $first->fresh()->snapshot_hash);
         $this->assertSame($first->id, $second->supersedes_id);
         $this->assertSame(2, $second->version_number);

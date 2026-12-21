@@ -73,6 +73,11 @@ class Clinic extends Model
         return $this->hasMany(Service::class);
     }
 
+    public function branches(): HasMany
+    {
+        return $this->hasMany(ClinicBranch::class);
+    }
+
     public function patients(): HasMany
     {
         return $this->hasMany(Patient::class);

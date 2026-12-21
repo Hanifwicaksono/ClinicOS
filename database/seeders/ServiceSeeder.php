@@ -22,12 +22,18 @@ class ServiceSeeder extends Seeder
             return;
         }
 
+        $branchIds = $clinic->branches()->pluck('id', 'slug');
+
+        // An empty branch list means the service is offered at every branch.
         foreach ([
-            ['Konsultasi Umum', 75000, 30],
-            ['Pemeriksaan Kesehatan', 125000, 45],
-            ['Konsultasi Anak', 100000, 30],
-        ] as [$name, $price, $duration]) {
-            $clinic->services()->updateOrCreate(
+            ['Konsultasi Umum', 75000, 30, []],
+            ['Pemeriksaan Kesehatan', 125000, 45, []],
+            ['Cek Gula Darah', 45000, 15, []],
+            ['Perawatan Luka', 90000, 30, ['cabang-utama']],
+            ['Konsultasi Anak', 100000, 30, ['dago']],
+            ['Imunisasi Anak', 185000, 20, ['dago']],
+        ] as [$name, $price, $duration, $branchSlugs]) {
+            $service = $clinic->services()->updateOrCreate(
                 ['name' => $name],
                 [
                     'description' => 'Layanan '.$name.' di Klinik Sehat Sentosa.',
@@ -36,6 +42,7 @@ class ServiceSeeder extends Seeder
                     'is_active' => true,
                 ],
             );
+            $service->branches()->sync($branchIds->only($branchSlugs)->values());
         }
     }
 }

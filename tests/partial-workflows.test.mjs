@@ -289,6 +289,20 @@ test('booking filters services by doctor and sessions by the selected date', () 
     assert.deepEqual(state.availableSchedules, []);
 });
 
+test('booking narrows services to the branch of the selected session', () => {
+    const state = bookingSelection([{ id: 1,
+        services: [{ id: 10, branches: [] }, { id: 11, branches: [5] }, { id: 12, branches: [6] }],
+        schedules: [{ id: 21, day: 1, branch: 5 }, { id: 22, day: 1, branch: 6 }, { id: 23, day: 1, branch: null }],
+    }], { doctor_id: 1 });
+    assert.deepEqual(state.availableServices.map(service => service.id), [10, 11, 12]);
+    state.scheduleId = '21';
+    assert.deepEqual(state.availableServices.map(service => service.id), [10, 11]);
+    state.scheduleId = '22';
+    assert.deepEqual(state.availableServices.map(service => service.id), [10, 12]);
+    state.scheduleId = '23';
+    assert.deepEqual(state.availableServices.map(service => service.id), [10, 11, 12]);
+});
+
 test('booking excludes dates blocked by doctor absence without hiding other sessions', () => {
     const state = bookingSelection([{ id: 1, schedules: [
         { id: 11, day: 3, blocked_dates: ['2026-11-18'] }, { id: 12, day: 3, blocked_dates: [] },

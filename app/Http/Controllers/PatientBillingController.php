@@ -21,14 +21,18 @@ use Illuminate\View\View;
 
 class PatientBillingController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, PatientBillingService $service): View
     {
         $actor = $request->user();
         $bills = PatientBill::query()->when($actor->hasRole('Patient'), fn ($query) => $query->whereHas('patient', fn ($patient) => $patient->where('user_id', $actor->id)),
             fn ($query) => $query->where('clinic_id', $actor->clinic_id)->when($actor->hasRole('Doctor') && ! $actor->hasAnyRole(['Clinic Admin', 'Receptionist']), fn ($query) => $query->whereHas('appointments.visit.doctor', fn ($doctor) => $doctor->where('user_id', $actor->id)->where('is_active', true))))
             ->with(['patient', 'tasks'])->latest('id')->paginate(20);
+        // shortcut: balances() runs a few queries per bill (20 per page), switch to one aggregate over patient_bill_entries if this page gets slow.
+        $balances = $bills->getCollection()
+            ->filter(fn (PatientBill $bill): bool => $actor->can('operate', $bill) || $actor->can('patient', $bill))
+            ->mapWithKeys(fn (PatientBill $bill): array => [$bill->id => $service->balances($bill)]);
 
-        return view('patient-billing.index', compact('bills'));
+        return view('patient-billing.index', compact('bills', 'balances'));
     }
 
     public function open(Request $request, Appointment $appointment, PatientBillingService $service): RedirectResponse|JsonResponse
@@ -68,8 +72,10 @@ class PatientBillingController extends Controller
             $clinicalReviews = $bill->clinicalReviews()->select(['id', 'patient_bill_id', 'visit_id', 'author_user_id', 'record_version', 'lines', 'authorized_minor', 'created_at'])->latest('id')->get();
         }
         $balance = $service->balances($bill);
+        $pendingVerificationMinor = $operate || $patient ? (int) $bill->transactions->where('status', 'PENDING_VERIFICATION')->sum('amount_minor') : 0;
+        $invoiceReview = $patient && ! $operate ? $bill->clinicalReviews()->latest('id')->first(['id', 'lines', 'authorized_minor']) : null;
 
-        return view('patient-billing.show', compact('bill', 'balance', 'operate', 'approve', 'patient', 'proposals', 'previews', 'clinicalReviews'));
+        return view('patient-billing.show', compact('bill', 'balance', 'operate', 'approve', 'patient', 'proposals', 'previews', 'clinicalReviews', 'pendingVerificationMinor', 'invoiceReview'));
     }
 
     public function receive(Request $request, PatientBill $bill, PatientBillingService $service): RedirectResponse|JsonResponse

@@ -301,7 +301,7 @@ class SubscriptionEnforcementTest extends TestCase
     /** @return array{Clinic, User} */
     private function ownedClinic(): array
     {
-        $clinic = Clinic::factory()->create();
+        $clinic = Clinic::factory()->withMainBranch()->create();
         ClinicSetting::factory()->for($clinic)->create(['timezone' => 'Asia/Jakarta']);
         $owner = User::factory()->clinicOwner($clinic)->create();
 

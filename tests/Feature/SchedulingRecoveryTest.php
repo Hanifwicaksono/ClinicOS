@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\Clinic;
+use App\Models\ClinicBranch;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
@@ -282,6 +283,28 @@ class SchedulingRecoveryTest extends TestCase
         app(DoctorAvailabilityService::class)->report($old->doctor->user, [...$this->absenceData($old), 'starts_at' => '2026-11-18T17:00', 'ends_at' => '2026-11-18T18:00']);
         app(DoctorAvailabilityService::class)->assertSessionAvailable($old->clinic, $old->schedule, CarbonImmutable::parse('2026-11-18', 'Asia/Jakarta'));
         $this->assertDatabaseCount('doctor_absences', 1);
+    }
+
+    public function test_replacement_into_a_branch_that_does_not_offer_the_service_is_rejected(): void
+    {
+        [$old, $staff] = $this->context();
+        $east = ClinicBranch::factory()->for($old->clinic)->create(['name' => 'Cabang Timur']);
+        $eastSchedule = DoctorSchedule::factory()->for($old->doctor)->create(['clinic_branch_id' => $east->id, 'day_of_week' => 3, 'start_time' => '18:00', 'end_time' => '20:00']);
+        $old->clinic->settings()->updateOrCreate([], ['opening_time' => '07:00', 'closing_time' => '21:00', 'timezone' => 'Asia/Jakarta', 'queue_prefix' => 'A']);
+        $old->service->branches()->attach($old->schedule->clinic_branch_id);
+        $data = [...$this->replacementData($old), 'doctor_schedule_id' => $eastSchedule->id];
+
+        foreach (['replacementPreview', 'replace'] as $method) {
+            try {
+                app(BookingService::class)->{$method}($old, $staff, $data);
+                $this->fail("{$method} harus menolak layanan yang tidak tersedia di cabang tujuan.");
+            } catch (ValidationException $exception) {
+                $this->assertSame(['Layanan tidak tersedia di cabang ini.'], $exception->errors()['service_id']);
+            }
+        }
+
+        $old->service->branches()->attach($east);
+        $this->assertSame($eastSchedule->id, app(BookingService::class)->replace($old->fresh(), $staff, [...$this->replacementData($old->fresh()), 'doctor_schedule_id' => $eastSchedule->id])->doctor_schedule_id);
     }
 
     /** @return array{Appointment, User} */
