@@ -8,6 +8,7 @@ const receivedNotificationIds = new Set();
 let refreshTimer;
 let connectionState = 'reconnecting';
 let highlightedQueueId = null;
+let queueIdAwaitingFocus = null;
 
 const connectionPresentations = {
     connected: {
@@ -122,6 +123,21 @@ function restoreRealtimeFocus(region, focusState) {
     target?.focus({ preventScroll: true });
 }
 
+// Focus the card, not its next button: a held Enter key must not trigger the following action.
+function restoreQueueActionFocus(region) {
+    if (queueIdAwaitingFocus === null) {
+        return;
+    }
+
+    const target = region.querySelector(`[data-queue-id="${queueIdAwaitingFocus}"]`)
+        ?? document.querySelector('[data-queue-action-feedback]');
+    queueIdAwaitingFocus = null;
+
+    if (document.activeElement === document.body) {
+        target?.focus();
+    }
+}
+
 async function refreshRealtimeRegion(showRefetching = true) {
     if (window.ClinicOSRealtimeAccess?.blocked) return false;
     const currentRegion = document.querySelector('[data-realtime-refresh-root]');
@@ -160,6 +176,7 @@ async function refreshRealtimeRegion(showRefetching = true) {
         }
         currentRegion.replaceWith(freshRegion);
         restoreRealtimeFocus(freshRegion, focusState);
+        restoreQueueActionFocus(freshRegion);
         setConnectionState(window.Echo
             ? (isRealtimeConnected() ? 'connected' : 'disconnected')
             : 'offline');
@@ -241,6 +258,8 @@ async function handleQueueActionSubmit(event) {
         return;
     }
 
+    const submitter = form.contains(document.activeElement) ? document.activeElement : null;
+    queueIdAwaitingFocus = submitter ? form.closest('[data-queue-id]')?.dataset.queueId ?? null : null;
     setQueueActionPending(form, true);
 
     // Key dipertahankan bila jaringan putus, jadi klik ulang tidak menjalankan aksi dua kali.
@@ -271,6 +290,7 @@ async function handleQueueActionSubmit(event) {
 
             showQueueActionFeedback(message);
             setQueueActionPending(form, false);
+            submitter?.focus();
 
             if (response.status === 409 || response.status === 422) {
                 scheduleRefresh(false);
@@ -293,6 +313,7 @@ async function handleQueueActionSubmit(event) {
     } catch (error) {
         showQueueActionFeedback('Koneksi ke server terputus. Coba lagi, aksi yang sama tidak akan tercatat dua kali.');
         setQueueActionPending(form, false);
+        submitter?.focus();
         console.warn('ClinicOS queue action gagal.', error);
     }
 }

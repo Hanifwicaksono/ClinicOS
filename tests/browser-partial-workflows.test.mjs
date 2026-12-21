@@ -7,10 +7,12 @@ import { join, resolve } from 'node:path';
 import { auditWorkspacePresentation } from './workspace-presentation.mjs';
 import { auditVoiceScribe } from './voice-scribe-browser.mjs';
 import { auditRmeWorkspace } from './rme-workspace-browser.mjs';
+import { auditFormFeedback } from './form-feedback-browser.mjs';
+import { auditKeyboardFlows } from './keyboard-flows-browser.mjs';
 
 const enabled = process.env.CLINICOS_BROWSER_TEST === '1';
 
-test('clinical and booking workflows in Chrome with an isolated demo database', { skip: !enabled, timeout: process.env.CLINICOS_PRESENTATION_SWEEP === '1' ? 900000 : 300000 }, async () => {
+test('clinical and booking workflows in Chrome with an isolated demo database', { skip: !enabled, timeout: process.env.CLINICOS_PRESENTATION_SWEEP === '1' ? 1500000 : 300000 }, async () => {
     const { DatabaseSync } = await import('node:sqlite');
     const directory = mkdtempSync(join(tmpdir(), 'clinicos-browser-'));
     const database = join(directory, 'testing.sqlite');
@@ -151,6 +153,18 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
             await auditVoiceScribe({ sql, call, evaluate, go, waitFor, directory, root, env, php, phpBinary, visit });
             assert.equal(errors.length, 0, 'Voice workflow has no JavaScript exceptions');
             console.log(`Voice browser screenshots: ${directory}`);
+            return;
+        }
+        if (process.env.CLINICOS_KEYBOARD_BROWSER_TEST === '1') {
+            await auditKeyboardFlows({ sql, call, evaluate, go, waitFor, directory, visit, secret });
+            assert.equal(errors.length, 0, 'Keyboard flows have no JavaScript exceptions');
+            console.log(`Keyboard browser evidence: ${directory}`);
+            return;
+        }
+        if (process.env.CLINICOS_FORM_BROWSER_TEST === '1') {
+            await auditFormFeedback({ sql, call, evaluate, go, login, waitFor, directory, visit });
+            assert.equal(errors.length, 0, 'Form feedback has no JavaScript exceptions');
+            console.log(`Form browser evidence: ${directory}`);
             return;
         }
         const activePatient=sql.prepare('SELECT p.id,p.name FROM patients p JOIN visits v ON v.patient_id=p.id WHERE v.id=?').get(visit.id);
@@ -408,7 +422,7 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         const receiver = sql.prepare("SELECT doctors.id FROM doctors JOIN users ON users.id=doctors.user_id WHERE users.email='dentist@clinicos.test'").get();
         sql.prepare('INSERT OR IGNORE INTO doctor_service (doctor_id,service_id) VALUES (?,?)').run(receiver.id,care.service_id);
         sql.prepare("UPDATE clinic_settings SET opening_time='00:00',closing_time='23:59' WHERE clinic_id=?").run(care.clinic_id);
-        const receiverSchedule = Number(sql.prepare("INSERT INTO doctor_schedules (doctor_id,day_of_week,start_time,end_time,quota,is_active,created_at,updated_at) VALUES (?,?,'00:00','23:59',5,1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)").run(receiver.id,new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(new Date()) === 'Sun' ? 0 : ['Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(new Date()))+1).lastInsertRowid);
+        const receiverSchedule = Number(sql.prepare("INSERT INTO doctor_schedules (doctor_id,day_of_week,clinic_branch_id,start_time,end_time,quota,is_active,created_at,updated_at) VALUES (?,?,(SELECT id FROM clinic_branches WHERE slug='cabang-utama' ORDER BY id LIMIT 1),'00:00','23:59',5,1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)").run(receiver.id,new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(new Date()) === 'Sun' ? 0 : ['Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(new Date()))+1).lastInsertRowid);
         const localDateTime = offset => {
             const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(Date.now()+offset)).map(part=>[part.type,part.value]));
             return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
@@ -581,14 +595,16 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         await go(`/patient-billing/bills/${patientBill.id}`,'Boolean(document.querySelector("form[action$=transactions]"))');
         await fill('form[action$=transactions] [name=amount]',moneyText(halfMinor));
         await evaluate('document.querySelector("form[action$=transactions] [name=funds_received_confirmed]").click(); document.querySelector("form[action$=transactions]").requestSubmit()');
-        await waitFor(`Boolean(document.querySelector('[data-bill-balance] [data-status="PARTIALLY_PAID"]'))`);
+        await waitFor(`Boolean(document.querySelector('[data-bill-balance][data-status="PARTIALLY_PAID"]'))`);
         await fill('form[action$=transactions] [name=amount]',moneyText(billedMinor-halfMinor));
         await fill('form[action$=transactions] [name=method]','TRANSFER');
         await evaluate('document.querySelector("form[action$=transactions]").requestSubmit()');
         await waitFor(`Boolean(document.querySelector('[data-transactions] [data-status="PENDING_VERIFICATION"]'))`);
         const pendingPatientPayment=sql.prepare("SELECT * FROM patient_transactions WHERE patient_bill_id=? AND method='TRANSFER' ORDER BY id DESC LIMIT 1").get(patientBill.id);
         await go('/patient-billing/closings','Boolean(document.querySelector("[name=opening_cash]"))');
-        await fill('[name=opening_cash]','0'); await fill('[name=counted_cash]',moneyText(halfMinor)); await fill('[name=counted_qris]','0'); await fill('[name=counted_transfer]','0');
+        const ledgerMinor=method=>sql.prepare('SELECT COALESCE(SUM(cash_delta_minor),0) AS amount FROM patient_bill_entries WHERE clinic_id=? AND cash_method=?').get(patientBill.clinic_id,method).amount;
+        await fill('[name=opening_cash]','0');
+        for(const method of ['CASH','QRIS','TRANSFER']) await fill(`[name=counted_${method.toLowerCase()}]`,moneyText(ledgerMinor(method)));
         await evaluate('document.querySelector("form[data-care-form]").requestSubmit()');
         await waitFor('location.pathname.startsWith("/patient-billing/closings/")');
         const closed=sql.prepare('SELECT * FROM patient_cash_closings ORDER BY id DESC LIMIT 1').get(); assert.equal(closed.status,'APPROVED');
@@ -597,7 +613,7 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         const verifyPatientSelector=`form[action$="/${pendingPatientPayment.id}/verify"]`;
         await fill(`${verifyPatientSelector} [name=verification_reference]`,'Konfirmasi dana sintetis setelah closing.');
         await evaluate(`document.querySelector('${verifyPatientSelector} [name=funds_received_confirmed]').click();document.querySelector(${JSON.stringify(verifyPatientSelector)}).requestSubmit()`);
-        await waitFor(`!document.querySelector('[data-transactions] [data-status="PENDING_VERIFICATION"]') && Boolean(document.querySelector('[data-bill-balance] [data-status="PAID"]'))`);
+        await waitFor(`!document.querySelector('[data-transactions] [data-status="PENDING_VERIFICATION"]') && Boolean(document.querySelector('[data-bill-balance][data-status="PAID"]'))`);
         assert.equal(sql.prepare('SELECT SUM(cash_delta_minor) AS amount FROM patient_bill_entries WHERE patient_bill_id=?').get(patientBill.id).amount,billedMinor);
         await fill('form[action$=requests] [name=kind]','DISCOUNT'); await fill('form[action$=requests] [name=amount]',moneyText(discountMinor));
         await fill('form[action$=requests] [name=reason]','Permohonan diskon operasional sintetis.');
@@ -625,7 +641,7 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         const completeRefundSelector=`form[action$="/${refundProposal.id}/refund"]`;
         await fill(`${completeRefundSelector} [name=completion_reference]`,'Pengembalian kas sintetis telah selesai.');
         await evaluate(`document.querySelector('${completeRefundSelector} [name=actual_return_confirmed]').click();document.querySelector(${JSON.stringify(completeRefundSelector)}).requestSubmit()`);
-        await waitFor(`Boolean(document.querySelector('[data-bill-balance] [data-status="COMPLETED"]')) && !document.body.innerText.includes("Persetujuan belum mencatat uang keluar")`);
+        await waitFor(`document.querySelector('[data-bill-balance]').innerText.includes("Dana sudah dikembalikan.") && !document.body.innerText.includes("Persetujuan belum mencatat uang keluar")`);
         assert.equal(sql.prepare('SELECT SUM(cash_delta_minor) AS amount FROM patient_bill_entries WHERE patient_bill_id=?').get(patientBill.id).amount,billedMinor-discountMinor);
         assert.equal(sql.prepare('SELECT snapshot FROM patient_cash_closings WHERE id=?').get(closed.id).snapshot,closedSnapshot);
         for(const width of [375,768,1024,1440]) {
@@ -636,7 +652,7 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         const refundDocument=sql.prepare("SELECT id FROM patient_billing_documents WHERE patient_bill_id=? AND kind='REFUND_RECEIPT' ORDER BY id DESC LIMIT 1").get(patientBill.id);
         const financialPrintSelector=`form[action$="/documents/${refundDocument.id}/print"]`;
         await evaluate(`const printForm=document.querySelector(${JSON.stringify(financialPrintSelector)});printForm.querySelector('[name=recipient_identity_verified]').click();printForm.removeAttribute('target');printForm.requestSubmit()`);
-        await waitFor('document.body.innerText.includes("Uang dikembalikan pada bukti ini")');
+        await waitFor('document.body.innerText.includes("Cetak / simpan PDF") && document.body.innerText.includes("Uang dikembalikan")');
         await login('admin');
         await go('/clinic-reports','Boolean(document.querySelector("[name=kind]"))');
         await fill('[name=kind]','finance'); await fill('[name=range_from]',localDateTime(0).slice(0,10)); await fill('[name=range_until]',localDateTime(0).slice(0,10)); await fill('[name=expires_at]',localDateTime(86400000));
@@ -647,7 +663,7 @@ test('clinical and booking workflows in Chrome with an isolated demo database', 
         execFileSync(phpBinary,[...php,'artisan','queue:work','database','--queue=reports','--once','--tries=1','--no-interaction'],{cwd:root,env,stdio:'pipe',timeout:30000});
         await go(`/clinic-reports/${reportId}`,'document.body.innerText.includes("Unduh CSV agregat")');
         const csv=await evaluate(`(async()=>{const response=await fetch('/clinic-reports/${reportId}/download',{headers:{Accept:'application/json'}});return {status:response.status,body:await response.text()};})()`);
-        assert.equal(csv.status,200,csv.body.slice(0,500)); assert.ok(csv.body.includes(`net_cash_minor,${billedMinor-discountMinor},`)); assert.equal(csv.body.includes('Rizky Pratama'),false);
+        assert.equal(csv.status,200,csv.body.slice(0,500)); const clinicNetMinor=sql.prepare('SELECT SUM(cash_delta_minor) AS amount FROM patient_bill_entries WHERE clinic_id=?').get(patientBill.clinic_id).amount; assert.ok(csv.body.includes(`net_cash_minor,${clinicNetMinor},`),csv.body.slice(0,500)); assert.equal(csv.body.includes('Rizky Pratama'),false);
         for(const width of [375,768,1024,1440]) {
             await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false}); await evaluate('new Promise(resolve=>setTimeout(resolve,350))');
             assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),`Clinic report overflow at ${width}px`);

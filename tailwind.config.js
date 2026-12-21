@@ -46,6 +46,7 @@ export default {
                     surface: '#ffffff',
                     text: '#253331',
                     border: '#dde5e1',
+                    control: '#7d8f8b',
                 },
                 slate: {
                     50: '#f7f8f5',
@@ -53,7 +54,7 @@ export default {
                     200: '#dde5e1',
                     300: '#c7d3cf',
                     400: '#91a29e',
-                    500: '#667976',
+                    500: '#5b6e6b',
                     600: '#3d5f5c',
                     700: '#314b48',
                     800: '#293d3a',

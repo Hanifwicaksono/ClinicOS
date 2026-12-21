@@ -6,7 +6,7 @@ export class RmeWorkspace {
         const header = document.querySelector('.rme-patient-header')?.closest('header');
         if (header) {
             this.headerObserver = new ResizeObserver(() => {
-                form.style.setProperty('--rme-sticky-top', `${header.offsetHeight + (parseFloat(getComputedStyle(header).top) || 0) + 8}px`);
+                form.style.setProperty('--rme-sticky-top', `${(getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0) + (parseFloat(getComputedStyle(header).top) || 0) + 8}px`);
             });
             this.headerObserver.observe(header);
         }

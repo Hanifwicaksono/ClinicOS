@@ -15,7 +15,7 @@
 
             <div class="relative mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1fr_.9fr]">
                 <section class="text-center lg:text-left">
-                    <a href="{{ route('welcome') }}" class="inline-flex items-center gap-3">
+                    <a href="{{ route('welcome') }}" class="inline-flex min-h-11 items-center gap-3">
                         <x-application-logo class="h-11 w-11" />
                         <span class="font-display text-2xl font-extrabold text-clinic-950">Clinic<span class="text-clinic-500">OS</span></span>
                     </a>
@@ -35,7 +35,7 @@
                 <section class="relative mx-auto w-full max-w-md" aria-label="Ilustrasi berkas medis yang tersesat">
                     <div class="absolute -inset-5 rotate-3 rounded-[2.5rem] bg-clinic-100/60"></div>
                     <div class="clinic-card relative overflow-hidden p-7 sm:p-10">
-                        <div class="absolute right-6 top-6 rounded-full bg-[#FFF1E2] px-3 py-1 text-xs font-bold text-[#A96D34]">Tidak darurat kok</div>
+                        <div class="absolute right-6 top-6 rounded-full bg-[#FFF1E2] px-3 py-1 text-xs font-bold text-[#8A5427]">Tidak darurat kok</div>
 
                         <div class="mt-10 flex justify-center" aria-hidden="true">
                             <div class="relative h-56 w-48">

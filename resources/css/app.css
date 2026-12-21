@@ -41,6 +41,30 @@
     h1, h2, h3, h4 {
         @apply font-display;
     }
+
+    :where(a, button, summary, [tabindex="0"]):focus-visible {
+        outline: 2px solid var(--color-brand-primary);
+        outline-offset: 2px;
+    }
+
+    :where(.bg-clinic-950) :where(a, button):focus-visible {
+        outline-color: white;
+    }
+
+    button[aria-busy="true"] {
+        cursor: wait;
+    }
+
+    button[aria-busy="true"]::after {
+        content: '';
+        width: 1em;
+        height: 1em;
+        flex-shrink: 0;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 9999px;
+        @apply inline-block animate-spin;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -110,11 +134,11 @@
     }
 
     .clinic-input {
-        @apply block min-h-11 w-full rounded-xl border-clinic-border bg-clinic-surface px-4 py-3 text-sm text-clinic-text shadow-sm placeholder:text-slate-400 focus:border-clinic-primary focus:ring-clinic-primary disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500;
+        @apply block min-h-11 w-full rounded-xl border-clinic-control bg-clinic-surface px-4 py-3 text-sm text-clinic-text shadow-sm placeholder:text-slate-500 focus:border-clinic-primary focus:ring-clinic-primary disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500;
     }
 
     .clinic-input[aria-invalid="true"] {
-        @apply border-red-400 focus:border-red-500 focus:ring-red-500;
+        @apply border-red-600 focus:border-red-600 focus:ring-red-500;
     }
 
     .clinic-button-primary, .clinic-button-secondary, .clinic-button-danger {
@@ -210,15 +234,15 @@
     }
 
     .clinic-status-active {
-        @apply inline-flex max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-clinic-100 px-2.5 py-1 text-xs font-bold text-clinic-700;
+        @apply inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full bg-clinic-100 px-2.5 py-1 text-xs font-bold text-clinic-700;
     }
 
     .clinic-status-inactive {
-        @apply inline-flex max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600;
+        @apply inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600;
     }
 
     .clinic-badge-accent {
-        @apply inline-flex items-center rounded-full border border-[#E7C199] bg-[#FFF4E8] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#A96D34];
+        @apply inline-flex items-center rounded-full border border-[#E7C199] bg-[#FFF4E8] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8A5427];
     }
 
     .clinic-highlight-soft {
@@ -321,6 +345,38 @@
     }
 }
 
+/* Phones and tablets: comfortable touch targets without changing desktop density. */
+@media (max-width: 1023px) {
+    .clinic-text-link { display: inline-flex; min-height: 2.75rem; align-items: center; }
+    main label:has(> input[type='checkbox']), main label:has(> input[type='radio']) { min-height: 2.75rem; align-items: center; }
+}
+
+/* Daily lists become cards on phones; each cell shows its column name from data-label. */
+@media (max-width: 639px) {
+    .clinic-table-stack::before { display: none; }
+    .clinic-table-stack .clinic-table { display: block; min-width: 0; }
+    .clinic-table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .clinic-table-stack tbody { display: block; }
+    .clinic-table-stack tr { display: block; padding: .75rem 1.25rem; border-bottom: 1px solid var(--color-border); }
+    .clinic-table-stack tr:last-child { border-bottom: 0; }
+    .clinic-table-stack td { display: block; padding: 0; border: 0; }
+    .clinic-table-stack td[data-label] { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: .75rem; padding-block: .375rem; text-align: left; }
+    .clinic-table-stack td[data-label]::before { content: attr(data-label); font-size: .75rem; font-weight: 600; line-height: 1.25rem; color: #5b6e6b; }
+    .clinic-table-stack td[data-label] > * { grid-column: 2; justify-self: start; min-width: 0; max-width: 100%; }
+    .clinic-table-stack td[data-label='Antrean'] { grid-template-columns: minmax(0, 6.5rem) minmax(min-content, 1fr); }
+    .clinic-table-stack td[data-label='Aksi']::before { content: none; }
+    .clinic-table-stack td[data-label='Aksi'] > a { grid-column: 1 / -1; justify-self: stretch; justify-content: center; border: 1px solid var(--color-border); border-radius: .75rem; }
+}
+
+/* Keep the focused control clear of sticky bars (WCAG 2.4.11). */
+html { scroll-padding-top: 9rem; }
+@media (max-width: 639px) { html { scroll-padding-top: 5rem; } }
+html:has(.rme-actions) { scroll-padding: min(20rem, 40vh) 0 min(9rem, 25vh); }
+@media (max-height: 30rem) {
+    html, html:has(.rme-actions) { scroll-padding: 5rem 0 1rem; }
+    .sticky, .sm\:sticky, .rme-tabs, .rme-actions { position: static !important; }
+}
+
 /* Clinical workspace: all fields stay mounted in the same versioned RME form. */
 .rme-patient-header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
 .rme-tabs { margin-top: 0 !important; position: sticky; top: var(--rme-sticky-top, 11rem); z-index: 15; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; padding: .375rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); box-shadow: 0 4px 12px rgb(37 51 49 / .04); }
@@ -338,9 +394,8 @@
 .rme-actions [data-rme-autosave-status] { min-width: 0; }
 .rme-voice-disclosure { padding: .5rem 1rem; }
 .rme-voice-disclosure .voice-panel { margin: 1rem 0 0; box-shadow: none; }
-#patient-context h2 { scroll-margin-top: 15rem; }
 @media (min-width: 640px) { .rme-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 639px) { .rme-patient-header > div { flex-basis: 100%; } .rme-actions > div { flex-basis: 100%; } .rme-actions > div:last-child > button { flex: 1; } }
+@media (max-width: 639px) { .rme-patient-header { padding-block: .5rem .25rem; row-gap: 0; } .rme-tabs { position: static; } .rme-actions { gap: .5rem; padding: .5rem; } .rme-patient-header > div { flex-basis: 100%; } .rme-actions > div { flex-basis: 100%; } .rme-actions > div:last-child > button { flex: 1; } }
 
 /* Final RME refinement stays inside the clinical workspace. */
 [data-clinical-workspace] .rme-soap-fields .clinic-label { margin-bottom: .375rem; }

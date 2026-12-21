@@ -29,16 +29,16 @@
         default => 'ready',
     };
 @endphp
-<x-app-layout clinical-workspace>
+<x-app-layout title="Pemeriksaan" clinical-workspace>
     <x-slot name="header">
         <div class="rme-patient-header w-full py-3">
             <div class="min-w-0 flex-1">
                 <p class="text-xs font-bold text-clinic-600">Pemeriksaan pasien · {{ $visit->queue->display_number }}</p>
                 <h1 class="mt-1 truncate text-lg font-extrabold text-clinic-950 sm:text-xl" title="{{ $visit->patient->name }}">{{ $visit->patient->name }}</h1>
-                <p class="mt-1 text-xs leading-5 text-slate-600">{{ $visit->patient->medical_record_number }} · {{ $visit->patient->birth_date->age }} tahun · {{ $visit->patient->gender === 'MALE' ? 'Laki-laki' : 'Perempuan' }}<span class="block sm:inline"> · {{ $visit->service_name }}</span></p>
+                <p class="mt-1 text-xs leading-5 text-slate-600">{{ $visit->patient->medical_record_number }} · {{ $visit->patient->birth_date->age }} tahun · {{ $visit->patient->gender === 'MALE' ? 'Laki-laki' : 'Perempuan' }}<span class="hidden sm:inline"> · {{ $visit->service_name }}</span></p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <span class="rounded-lg bg-clinic-50 px-2 py-1 text-clinic-800">{{ $visit->status->label() }}</span>
+                <span class="hidden rounded-lg bg-clinic-50 px-2 py-1 text-clinic-800 sm:inline">{{ $visit->status->label() }}</span>
                 <span class="rounded-lg border border-slate-200 px-2 py-1">RME {{ $isFinal ? ($hasModifications ? 'Final · dikoreksi' : 'Final') : 'Draft' }}</span>
                 <a href="#patient-history-heading" class="inline-flex min-h-11 items-center text-clinic-700 underline">Riwayat</a>
                 <a href="#patient-allergies-heading" class="inline-flex min-h-11 items-center underline"><x-rme.allergy-status :allergies="$visit->patient->allergies" /></a>
@@ -170,7 +170,7 @@
                     </div>
                     <details class="md:col-span-2 rounded-xl border border-slate-200 p-4" data-rme-photo-details><summary class="min-h-11 cursor-pointer text-sm font-bold text-clinic-700">Foto pendukung ({{ count($record->photos ?? []) }} tersimpan)</summary>
                     <div class="md:col-span-2">
-                        <label class="clinic-label" for="photos">Foto pendukung <span class="font-normal text-slate-400">(opsional)</span></label>
+                        <label class="clinic-label" for="photos">Foto pendukung <span class="font-normal text-slate-500">(opsional)</span></label>
                         <input class="clinic-input file:mr-4 file:rounded-lg file:border-0 file:bg-clinic-50 file:px-3 file:py-2 file:text-sm file:font-bold file:text-clinic-700" id="photos" x-ref="photos" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photos_description{{ $errors->has('photos') || $errors->has('photos.*') ? ' photos_error' : '' }}" @change="addPhotos($event.target.files)" @if($errors->has('photos') || $errors->has('photos.*')) aria-invalid="true" @endif>
                         <p id="photos_description" class="mt-2 text-xs text-slate-500">Pilih hingga 10 foto (maks. 5 MB per foto), atau paste gambar langsung di halaman ini.</p>
                         <x-input-error id="photos_error" :messages="array_merge($errors->get('photos'), $errors->get('photos.*'))" class="mt-2" role="alert" />
@@ -178,7 +178,7 @@
                             <template x-for="(photo, index) in selectedPhotos" :key="photo.url">
                                 <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                                     <img :src="photo.url" :alt="photo.file.name" class="h-28 w-full object-cover">
-                                    <button type="button" class="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-slate-950/75 text-lg font-bold leading-none text-white hover:bg-red-600" @click="removePhoto(index)" aria-label="Hapus foto yang dipilih">×</button>
+                                    <button type="button" class="absolute right-1 top-1 flex size-11 items-center justify-center rounded-full bg-slate-950/75 text-lg font-bold leading-none text-white hover:bg-red-600" @click="removePhoto(index)" aria-label="Hapus foto yang dipilih">×</button>
                                     <p class="truncate px-3 py-2 text-xs text-slate-600" x-text="photo.file.name"></p>
                                 </div>
                             </template>
@@ -192,7 +192,7 @@
                                         <img src="{{ route('doctor.visits.photos.show', [$visit, $index]) }}" alt="{{ $photo['name'] ?? 'Foto rekam medis' }}" class="h-28 w-full object-cover" loading="lazy">
                                         <p class="truncate px-3 py-2 text-xs text-slate-600">{{ $photo['name'] ?? 'Foto rekam medis' }}</p>
                                     </a>
-                                    <button type="button" class="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-slate-950/75 text-lg font-bold leading-none text-white hover:bg-red-600" @click="removedPhotos.push({{ $index }}); $nextTick(() => $dispatch('rme-changed'))" aria-label="Hapus {{ $photo['name'] ?? 'foto rekam medis' }}">×</button>
+                                    <button type="button" class="absolute right-1 top-1 flex size-11 items-center justify-center rounded-full bg-slate-950/75 text-lg font-bold leading-none text-white hover:bg-red-600" @click="removedPhotos.push({{ $index }}); $nextTick(() => $dispatch('rme-changed'))" aria-label="Hapus {{ $photo['name'] ?? 'foto rekam medis' }}">×</button>
                                 </div>
                             @endforeach
                         </div>
@@ -216,7 +216,7 @@
             </div>
             <div id="rme-panel-vital" role="tabpanel" aria-labelledby="rme-tab-vital" tabindex="0" data-rme-panel="vital" class="rme-panel space-y-4">
             <x-rme.section heading-id="vital-signs-heading" title="Tanda vital" description="Catat hasil pengukuran kunjungan ini. Semua isian opsional.">
-                @if($vital)<p class="mb-4 text-xs text-slate-500">Data dari RME kunjungan ini · terakhir dicatat {{ $vital->updated_at->timezone($timezone)->format('d M Y, H:i') }}. Koreksi hanya bila diperlukan.</p>@endif
+                @if($vital)<p class="mb-4 text-xs text-slate-500">Data dari RME kunjungan ini · terakhir dicatat {{ $vital->updated_at->timezone($timezone)->translatedFormat('d M Y, H:i') }}. Koreksi hanya bila diperlukan.</p>@endif
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach([
                         ['weight_kg', 'Berat badan', 'kg', '0.1', '0.1', '500'],
@@ -361,7 +361,7 @@
                                     <button type="button" @click="medicines.splice(index,1); $nextTick(() => $dispatch('rme-changed'))" class="inline-flex min-h-11 items-center font-bold text-red-600 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2">Hapus obat</button>
                                 </div>
                                 <div class="md:col-span-3">
-                                    <label class="clinic-label" :for="`medicine_instructions_${index}`">Instruksi penggunaan <span class="font-normal text-slate-400">(opsional)</span></label>
+                                    <label class="clinic-label" :for="`medicine_instructions_${index}`">Instruksi penggunaan <span class="font-normal text-slate-500">(opsional)</span></label>
                                     <textarea class="clinic-input" :id="`medicine_instructions_${index}`" :name="`prescription_items[${index}][instructions]`" x-model="item.instructions" rows="2" placeholder="Contoh: diminum setelah makan"></textarea>
                                 </div>
                             </div>
@@ -405,7 +405,7 @@
                     <x-clinic-button variant="primary" class="disabled:opacity-60" x-bind:disabled="submitting">Simpan Modification</x-clinic-button>
                 @else
                     <x-clinic-button variant="secondary" class="disabled:opacity-60" x-bind:disabled="submitting" formnovalidate>Simpan draft</x-clinic-button>
-                    <x-clinic-button type="button" variant="primary" data-rme-review class="disabled:opacity-60" x-bind:disabled="submitting" x-on:click="$dispatch('open-modal', 'confirm-finalize-visit')">Tinjau &amp; finalisasi</x-clinic-button>
+                    <x-clinic-button type="button" variant="primary" data-rme-review class="px-3 disabled:opacity-60 sm:px-5" x-bind:disabled="submitting" x-on:click="$dispatch('open-modal', 'confirm-finalize-visit')">Tinjau &amp; finalisasi</x-clinic-button>
                 @endif
             </div></div>
 
@@ -470,7 +470,7 @@
                         <details class="p-4">
                             @php($historyRecord = $item->medicalRecord)
                             <summary class="min-h-11 cursor-pointer text-sm font-bold text-clinic-950">
-                                {{ $item->started_at->timezone($timezone)->format('d M Y') }}
+                                {{ $item->started_at->timezone($timezone)->translatedFormat('d M Y') }}
                                 <span class="mt-1 block text-xs font-normal text-slate-500">{{ $item->service_name }} &middot; {{ $item->status->label() }}</span>
                                 <span class="mt-2 inline-block rounded-md border border-slate-200 px-2 py-1 text-xs" data-history-record-status="{{ $historyRecord?->status->value ?? 'NONE' }}">{{ $historyRecord?->status === \App\MedicalRecordStatus::Final ? 'RME Final' : ($historyRecord ? 'RME Draft - belum final' : 'RME belum tersedia') }}</span>
                             </summary>
@@ -497,9 +497,9 @@
                             <article class="min-w-0 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 p-4">
                                 <p class="truncate text-xs font-extrabold uppercase tracking-wider text-amber-800">Modification {{ $modifications->count() - $loop->index }}</p>
                                 <p class="mt-2 text-sm font-semibold text-slate-900 [overflow-wrap:anywhere]">{{ $revision->reason }}</p>
-                                <p class="mt-1 truncate text-xs text-slate-600" title="{{ $revision->correctedBy->name }} · {{ $revision->created_at->timezone($timezone)->format('d M Y, H:i') }}">{{ $revision->correctedBy->name }} · {{ $revision->created_at->timezone($timezone)->format('d M Y, H:i') }}</p>
+                                <p class="mt-1 truncate text-xs text-slate-600" title="{{ $revision->correctedBy->name }} · {{ $revision->created_at->timezone($timezone)->translatedFormat('d M Y, H:i') }}">{{ $revision->correctedBy->name }} · {{ $revision->created_at->timezone($timezone)->translatedFormat('d M Y, H:i') }}</p>
                                 <details class="mt-4">
-                                    <summary class="cursor-pointer text-sm font-bold text-clinic-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 focus-visible:ring-offset-2">Lihat semua perubahan</summary>
+                                    <summary class="min-h-11 cursor-pointer py-3 text-sm font-bold text-clinic-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 focus-visible:ring-offset-2">Lihat semua perubahan</summary>
                                     <div class="mt-3 grid gap-3">
                                         <x-medical-record-modification :before="$revision->before_data" :after="$revision->after_data" />
                                         @foreach(['before' => 'Sebelum', 'after' => 'Sesudah'] as $snapshot => $label)
@@ -525,12 +525,12 @@
                 <summary>Jadwal &amp; informasi kunjungan</summary>
                 <dl class="mt-4 space-y-3 text-sm">
                     <div><dt class="text-xs font-bold text-slate-500">Kode booking</dt><dd class="mt-1 font-semibold">{{ $visit->appointment->booking_code }}</dd></div>
-                    <div><dt class="text-xs font-bold text-slate-500">Tanggal janji</dt><dd class="mt-1 font-semibold">{{ $visit->appointment->appointment_date->format('d M Y') }}</dd></div>
-                    <div><dt class="text-xs font-bold text-slate-500">Mulai pemeriksaan</dt><dd class="mt-1 font-semibold">{{ $visit->started_at->timezone($timezone)->format('d M Y, H:i') }}</dd></div>
+                    <div><dt class="text-xs font-bold text-slate-500">Tanggal janji</dt><dd class="mt-1 font-semibold">{{ $visit->appointment->appointment_date->translatedFormat('d M Y') }}</dd></div>
+                    <div><dt class="text-xs font-bold text-slate-500">Mulai pemeriksaan</dt><dd class="mt-1 font-semibold">{{ $visit->started_at->timezone($timezone)->translatedFormat('d M Y, H:i') }}</dd></div>
                     <div><dt class="text-xs font-bold text-slate-500">Dokter</dt><dd class="mt-1 font-semibold">{{ $visit->doctor->user->name }}</dd></div>
                     <div><dt class="text-xs font-bold text-slate-500">Tarif layanan</dt><dd class="mt-1 font-semibold">Rp {{ number_format((float) $visit->service_price, 0, ',', '.') }}</dd></div>
                     <div><dt class="text-xs font-bold text-slate-500">Nilai layanan kunjungan</dt><dd class="mt-1 font-semibold">Rp {{ number_format((float) $visit->total_amount, 0, ',', '.') }}</dd></div>
-                    @if($visit->completed_at)<div><dt class="text-xs font-bold text-slate-500">Selesai</dt><dd class="mt-1 font-semibold">{{ $visit->completed_at->timezone($timezone)->format('d M Y, H:i') }}</dd></div>@endif
+                    @if($visit->completed_at)<div><dt class="text-xs font-bold text-slate-500">Selesai</dt><dd class="mt-1 font-semibold">{{ $visit->completed_at->timezone($timezone)->translatedFormat('d M Y, H:i') }}</dd></div>@endif
                 </dl>
             </details>
             @if($visit->status===\App\VisitStatus::InProgress)<details class="clinic-disclosure"><summary>Jeda pemeriksaan</summary><form class="mt-4 space-y-3" method="POST" action="{{ route('care-continuity.workflow',[$visit,'pause']) }}" data-care-form>@include('care-continuity.version')<label class="clinic-label">Mode jeda<select class="clinic-input" name="pause_mode"><option value="HOLD">Pertahankan slot</option><option value="RELEASE">Lepas slot sementara</option></select></label><label class="clinic-label">Estimasi kembali ({{ $timezone }})<input class="clinic-input" type="datetime-local" name="estimated_return_at" required></label><label class="clinic-label">Alasan klinis<textarea class="clinic-input" name="reason" required maxlength="2000"></textarea></label><button class="clinic-button-secondary" type="submit">Jeda pemeriksaan</button></form></details>@endif

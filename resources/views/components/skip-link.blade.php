@@ -1,0 +1,1 @@
+<a href="#main-content" class="sr-only rounded-xl bg-white px-5 py-3 font-bold text-clinic-800 shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:outline-none focus:ring-2 focus:ring-clinic-500">Lewati ke konten utama</a>

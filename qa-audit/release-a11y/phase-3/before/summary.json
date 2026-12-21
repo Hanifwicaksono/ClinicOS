@@ -1,0 +1,370 @@
+{
+ "checks": 528,
+ "problems": 0,
+ "targetsUnder44": [
+  {
+   "target": "{\"name\":\"INPUT remember\",\"size\":\"89x40\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Lupa kata sandi?\",\"size\":\"112x40\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"INPUT remember\",\"size\":\"92x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Lupa kata sandi?\",\"size\":\"115x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Kembali ke halaman masuk\",\"size\":\"185x17\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Masuk\",\"size\":\"46x20\",\"small\":false}",
+   "pages": 4
+  },
+  {
+   "target": "{\"name\":\"A ClinicOS / Profil klinik\",\"size\":\"159x17\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Masuk untuk booking ↗\",\"size\":\"229x27\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Masuk untuk booking ↗\",\"size\":\"269x27\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A ClinicOS / Profil klinik\",\"size\":\"169x18\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Masuk untuk booking ↗\",\"size\":\"275x27\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Masuk untuk booking ↗\",\"size\":\"297x27\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A ← Klinik Sehat Sentosa\",\"size\":\"160x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A ClinicOS\",\"size\":\"120x36\",\"small\":false}",
+   "pages": 113
+  },
+  {
+   "target": "{\"name\":\"A Kelola semua →\",\"size\":\"231x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Kelola semua →\",\"size\":\"271x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Kelola semua →\",\"size\":\"107x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Kelanjutan pelayanan\",\"size\":\"141x17\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A drg. Raka Adinata | Selesai\",\"size\":\"231x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"SUMMARY Bila memilih layanan berbeda\",\"size\":\"271x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A drg. Raka Adinata | Selesai\",\"size\":\"271x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT patient_consent\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"SUMMARY Bila memilih layanan berbeda\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A drg. Raka Adinata | Selesai\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT safe_to_close\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"SUMMARY Batalkan tugas salah input / duplikat\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT patient_consent\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"SUMMARY Bila memilih layanan berbeda\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A drg. Raka Adinata | Selesai\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT safe_to_close\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"SUMMARY Batalkan tugas salah input / duplikat\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Kembali ke daftar kelanjutan\",\"size\":\"213x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Pratinjau - belum berlaku\",\"size\":\"190x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Kembali ke RME\",\"size\":\"121x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A RX-1-00000001 | Versi 1 | Berlaku\",\"size\":\"271x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT clinical_review_confirmed\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT critical_allergies_reviewed\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT release_to_patient\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A RX-1-00000001 | Versi 1 | Berlaku\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT clinical_review_confirmed\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT critical_allergies_reviewed\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT release_to_patient\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A RX-1-00000001 | Versi 1 | Berlaku\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Tinjau RME dan penerbitan versi baru\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Tinjau RME dan penerbitan versi baru\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT instructions_approved\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT instructions_approved\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Kontrol dan follow-up\",\"size\":\"142x17\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"A Kembali ke dokumentasi RME\",\"size\":\"223x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Cari pasien →\",\"size\":\"93x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Berikutnya »\",\"size\":\"118x38\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A 2\",\"size\":\"43x38\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A \",\"size\":\"38x38\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"A « Sebelumnya\",\"size\":\"129x38\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A 1\",\"size\":\"40x38\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"107x20\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"INPUT recipient_identity_verified\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 4
+  },
+  {
+   "target": "{\"name\":\"INPUT recipient_identity_verified\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 4
+  },
+  {
+   "target": "{\"name\":\"A Tagihan layanan\",\"size\":\"107x17\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"INPUT funds_received_confirmed\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"INPUT funds_received_confirmed\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A #1 | 15 Des 2026 | Disetujui\",\"size\":\"231x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A #1 | 15 Des 2026 | Disetujui\",\"size\":\"271x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A #1 | 15 Des 2026 | Disetujui\",\"size\":\"663x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A #1 | 15 Des 2026 | Disetujui\",\"size\":\"707x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Daftar closing\",\"size\":\"105x24\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Kelola\",\"size\":\"42x20\",\"small\":false}",
+   "pages": 33
+  },
+  {
+   "target": "{\"name\":\"A Lihat semua\",\"size\":\"56x40\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat audit\",\"size\":\"231x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat semua\",\"size\":\"67x40\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat audit\",\"size\":\"271x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat semua\",\"size\":\"83x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A Lihat audit\",\"size\":\"72x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"223x40\",\"small\":false}",
+   "pages": 4
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"244x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"127x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"234x20\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"INPUT allows_patient_deposit\",\"size\":\"671x24\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"INPUT allows_patient_deposit\",\"size\":\"715x24\",\"small\":false}",
+   "pages": 3
+  },
+  {
+   "target": "{\"name\":\"INPUT is_active\",\"size\":\"110x20\",\"small\":false}",
+   "pages": 2
+  },
+  {
+   "target": "{\"name\":\"A 3\",\"size\":\"43x38\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A 4\",\"size\":\"43x38\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Kembali ke laporan\",\"size\":\"144x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat semua\",\"size\":\"53x40\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat semua\",\"size\":\"63x40\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"BUTTON Simpan harga\",\"size\":\"94x20\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A Lihat dan cetak resep\",\"size\":\"167x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"A ← Klinik Sehat Sentosa\",\"size\":\"156x17\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT near_turn\",\"size\":\"151x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT appointment\",\"size\":\"108x24\",\"small\":false}",
+   "pages": 1
+  },
+  {
+   "target": "{\"name\":\"INPUT follow_up\",\"size\":\"146x24\",\"small\":false}",
+   "pages": 1
+  }
+ ]
+}

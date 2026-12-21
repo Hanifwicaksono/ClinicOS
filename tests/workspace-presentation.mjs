@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export async function auditWorkspacePresentation({ sql, call, evaluate, go, login, waitFor, directory, fixtures }) {
@@ -13,18 +13,27 @@ export async function auditWorkspacePresentation({ sql, call, evaluate, go, logi
     const schedule = sql.prepare('SELECT id FROM doctor_schedules WHERE doctor_id=? LIMIT 1').get(child.doctor_id);
     const doctorUser = sql.prepare('SELECT user_id FROM doctors WHERE id=?').get(child.doctor_id);
     const payments = sql.prepare('SELECT id FROM payments WHERE clinic_id=? ORDER BY id').all(clinic.id);
+    // The demo clinic has no add-on, and the dental chart must be measured too.
+    const period=sql.prepare('SELECT id FROM subscription_periods WHERE clinic_id=? AND revoked_at IS NULL ORDER BY id DESC').get(clinic.id);
+    sql.prepare("UPDATE subscription_periods SET source='manual_grant' WHERE id=?").run(period.id);
+    sql.prepare(`INSERT INTO addon_periods (clinic_id,subscription_period_id,payment_id,code,amount,starts_at,ends_at) VALUES (?,?,?,'odontogram',1,datetime('now','-1 day'),datetime('now','+30 days'))`).run(clinic.id,period.id,payments[0].id);
     const publicToken=randomUUID();
     const originalTokenHash=sql.prepare('SELECT access_token_hash FROM appointments WHERE id=?').get(appointment.id).access_token_hash;
     sql.prepare('UPDATE appointments SET access_token_hash=? WHERE id=?').run(createHash('sha256').update(publicToken).digest('hex'),appointment.id);
     const publicOnly=process.env.CLINICOS_PRESENTATION_PUBLIC_ONLY==='1';
-    const widths=[375,768,1024,1440,1920,2560];
+    const axeOnly=process.env.CLINICOS_AXE_SWEEP==='1';
+    const axeSource=axeOnly?readFileSync(new URL('../node_modules/axe-core/axe.min.js',import.meta.url),'utf8'):'';
+    const axeFindings=[];
+    const mobileOnly=process.env.CLINICOS_MOBILE_SWEEP==='1';
+    const landscape=[812,375];
+    const viewports=(axeOnly?[320,640,1440]:mobileOnly?[320,360,768,landscape]:[320,360,375,768,1024,1440,1920,2560,landscape]).map(size=>Array.isArray(size)?size:[size,900]);
     const cases = [];
     const failures = [];
     const baselineColumns = new Map();
 
     async function inspect(label, scenario, capture = true) {
-        for (const width of widths) {
-            await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        for (const [width,height] of viewports) {
+            await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
             await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
             const result = await evaluate(`(() => {
                 const visible=node=>{const r=node.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>0&&r.left<innerWidth;};
@@ -58,23 +67,55 @@ export async function auditWorkspacePresentation({ sql, call, evaluate, go, logi
                         area.scrollLeft=original;
                     }
                 }
+                const text=document.createTreeWalker(document.querySelector('main')??document.body,NodeFilter.SHOW_TEXT);
+                while(text.nextNode()) {
+                    const raw=text.currentNode.textContent.match(/(?<![-\\w])([A-Z]{2,}(_[A-Z]+)+|OPEN|BOOKED|CANCELLED|COMPLETED|RESOLVED|REQUESTED|SUPERSEDED|ISSUED|RECALLED|PENDING|PRIMARY|ALTERNATE)\\b/);
+                    if(raw&&!text.currentNode.parentElement.closest('script,style,template,[translate=no]')) problems.push('raw-status: '+raw[0]);
+                }
+                const targets=[];
+                if(innerWidth<=812) {
+                    const controls=[...document.querySelectorAll('a[href],button,summary,select,input:not([type=hidden]),textarea,[role=button],[role=tab]')].filter(node=>node.checkVisibility({visibilityProperty:true,opacityProperty:true})&&!node.disabled&&!node.closest('.sr-only,[inert],[aria-hidden=true]')&&visible(node));
+                    const boxes=controls.map(node=>{
+                        const own=node.getBoundingClientRect(),wrap=node.matches('[type=checkbox],[type=radio]')&&node.labels[0]?.getBoundingClientRect();
+                        return wrap?{left:Math.min(own.left,wrap.left),right:Math.max(own.right,wrap.right),top:Math.min(own.top,wrap.top),bottom:Math.max(own.bottom,wrap.bottom)}:own;
+                    });
+                    controls.forEach((node,index)=>{
+                        const box=boxes[index],width=Math.round(box.right-box.left),height=Math.round(box.bottom-box.top);
+                        if((height>=44&&width>=44)||width<2) return;
+                        // A link inside a sentence is exempt (WCAG 2.5.8).
+                        if(node.tagName==='A'&&getComputedStyle(node).display==='inline'&&[...node.parentElement.childNodes].some(sibling=>sibling.nodeType===3&&sibling.textContent.trim().length>3)) return;
+                        const x=(box.left+box.right)/2,y=(box.top+box.bottom)/2;
+                        const crowded=boxes.some((other,at)=>at!==index&&!node.contains(controls[at])&&!controls[at].contains(node)&&Math.hypot(Math.max(other.left-x,0,x-other.right),Math.max(other.top-y,0,y-other.bottom))<12);
+                        const small=(width<24||height<24)&&crowded;
+                        if(small) problems.push('target-under-24: '+label(node));
+                        targets.push({name:label(node).replace(/\\s+/g,' ').slice(0,60),size:width+'x'+height,small});
+                    });
+                }
+                const fixed=[...document.querySelectorAll('body *')].filter(node=>['sticky','fixed'].includes(getComputedStyle(node).position)&&node.checkVisibility({visibilityProperty:true})&&!node.closest('[role=dialog],aside,.sr-only')&&visible(node)&&node.getBoundingClientRect().top<innerHeight/2&&parseFloat(getComputedStyle(node).top)>=0).reduce((bottom,node)=>Math.max(bottom,Math.round(parseFloat(getComputedStyle(node).top)+node.getBoundingClientRect().height)),0);
                 const columns=[...document.querySelectorAll('main table')].map(table=>[...table.querySelectorAll('thead tr:first-child th')].map(cell=>Math.round(cell.getBoundingClientRect().width)));
-                return { title:document.querySelector('h1')?.innerText.slice(0,80), problems:[...new Set(problems)], columns, tableCount:columns.length };
+                return { title:document.querySelector('h1')?.innerText.slice(0,80), problems:[...new Set(problems)], columns, tableCount:columns.length, targets, stickyTop:fixed };
             })()`);
-            const key = `${label}:${width}`;
+            const key = `${label}:${width}x${height}`;
             if (scenario === 'normal') baselineColumns.set(key,result.columns);
             if (scenario === 'long-content' && baselineColumns.has(key)) {
                 if (JSON.stringify(result.columns)!==JSON.stringify(baselineColumns.get(key))) result.problems.push('table-columns-changed-with-content');
             }
-            cases.push({ label,scenario,width,...result });
-            if(result.problems.length) failures.push({ label,scenario,width,problems:result.problems });
-            if((capture && [375,1440].includes(width)) || ([1920,2560].includes(width) && /dashboard$|appointments$|^public-\/display|^public-\/$/.test(label)) || result.problems.length) {
+            if(axeOnly) {
+                await evaluate(axeSource+';true');
+                await evaluate('Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))');
+                const found=await evaluate(`axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}).then(result=>result.violations.map(rule=>({rule:rule.id,impact:rule.impact,tags:rule.tags.filter(tag=>/^wcag\\d{3,}|best/.test(tag)),help:rule.help,nodes:rule.nodes.map(node=>({target:node.target.join(' '),html:node.html.slice(0,220),summary:node.failureSummary?.slice(0,260)}))})))`);
+                for(const violation of found) axeFindings.push({label,scenario,width,...violation});
+                writeFileSync(join(directory,'axe-results.json'),JSON.stringify(axeFindings,null,2));
+            }
+            cases.push({ label,scenario,width,height,...result });
+            if(result.problems.length) failures.push({ label,scenario,width,height,problems:result.problems });
+            if((capture && (mobileOnly?[360,768,812]:[375,1440,812]).includes(width)) || ([1920,2560].includes(width) && /dashboard$|appointments$|^public-\/display|^public-\/$/.test(label)) || result.problems.length) {
                 await evaluate('new Promise(resolve=>setTimeout(resolve,250))');
                 const screenshot=await call('Page.captureScreenshot',{format:'png'});
-                writeFileSync(join(directory,`sweep-${scenario}-${label.replace(/[^a-z0-9-]/gi,'-')}-${width}.png`),Buffer.from(screenshot.data,'base64'));
+                writeFileSync(join(directory,`sweep-${scenario}-${label.replace(/[^a-z0-9-]/gi,'-')}-${width}${height===900?'':`x${height}`}.png`),Buffer.from(screenshot.data,'base64'));
             }
         }
-        writeFileSync(join(directory,'presentation-results.json'),JSON.stringify({ cases,failures },null,2));
+        writeFileSync(join(directory,'presentation-results.json'),JSON.stringify({ cases,failures },null,1));
     }
 
     async function page(role,path,scenario='normal') {
@@ -84,6 +125,13 @@ export async function auditWorkspacePresentation({ sql, call, evaluate, go, logi
         const denied=await evaluate('Boolean(document.title.match(/403|500|419/))');
         if(actual!==expected || denied) failures.push({label:`${role}-${path}`,scenario,problem:`unexpected route or denial: ${actual}`});
         await inspect(`${role}-${expected}${new URL(path,'http://127.0.0.1:18947').search}`,scenario);
+        // Closed RME tabs are not laid out, so each one needs its own pass. axe would report fields that
+        // only happen to sit under a sticky bar; the keyboard flows cover real obscured focus.
+        for (const tab of await evaluate(`[...document.querySelectorAll('[data-rme-tab]')].slice(1).map(node=>node.dataset.rmeTab)`)) {
+            const charted=await evaluate(`(()=>{document.querySelector('[data-rme-tab="${tab}"]').click();const panel=document.querySelector('[data-rme-panel="${tab}"]');for(const item of panel.querySelectorAll('details')) item.open=true;const chart=panel.querySelector('[data-dental-chart]');chart?.querySelector('button')?.click();if(${Boolean(axeOnly)}) document.querySelectorAll('header,.rme-tabs,.rme-actions').forEach(bar=>{bar.style.position='static';});(chart?.querySelector('fieldset')??panel).scrollIntoView();return Boolean(chart);})()`);
+            if(tab==='clinical' && !charted) failures.push({label:`${role}-${expected}-tab-${tab}`,scenario,problems:['dental-chart-missing']});
+            await inspect(`${role}-${expected}-tab-${tab}`,scenario);
+        }
     }
 
     // The fixture's patient is explicitly linked to the completed case for patient-only pages.
@@ -112,7 +160,7 @@ export async function auditWorkspacePresentation({ sql, call, evaluate, go, logi
     }
 
     try {
-        for(const scenario of ['normal','long-content']) {
+        for(const scenario of axeOnly||mobileOnly?['normal']:['normal','long-content']) {
             if(scenario==='long-content') {
                 for(const row of sql.prepare('SELECT id FROM patients').all()) setLong('patients',row.id,'name','Pasien'+ 'a'.repeat(229));
                 for(const row of sql.prepare('SELECT id FROM users').all()) setLong('users',row.id,'name','Pengguna dengan nama panjang '+ 'b'.repeat(180));
@@ -194,5 +242,6 @@ export async function auditWorkspacePresentation({ sql, call, evaluate, go, logi
         writeFileSync(join(directory,'presentation-results.json'),JSON.stringify({cases,failures},null,2));
     }
     console.log(`Presentation coverage: ${new Set(cases.map(row=>row.label)).size} role/page combinations, ${cases.length} viewport/scenario checks`);
+    assert.deepEqual([...new Set(axeFindings.map(row=>`${row.rule}: ${row.label}`))],[],'Pages must have no axe violations; see axe-results.json');
     assert.deepEqual(failures,[],'Every presentation scenario must keep text and controls inside their layout; see presentation-results.json');
 }

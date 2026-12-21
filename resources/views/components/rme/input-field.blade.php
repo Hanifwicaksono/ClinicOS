@@ -44,7 +44,7 @@
             ]) }}
         >
         @if ($unit)
-            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-slate-400">{{ $unit }}</span>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-slate-500">{{ $unit }}</span>
         @endif
     </div>
 

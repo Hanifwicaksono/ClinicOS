@@ -103,7 +103,7 @@ class PatientPrescriptionDashboardTest extends TestCase
         $previous = IssuedPrescription::query()->where('visit_id', $visit->id)->firstOrFail();
         app(PrescriptionIssuanceService::class)->issue($visit, $actor, ['request_id' => (string) Str::uuid(), 'record_version' => $record->fresh()->lock_version,
             'allergy_version' => $visit->patient->allergyVersion(), 'clinical_review_confirmed' => true, 'release_to_patient' => true, 'supersedes_id' => $previous->id, 'revision_reason' => 'Replace the issued prescription after review.']);
-        $this->get('/patient/dashboard')->assertOk()->assertSee('Nama Obat Koreksi')->assertDontSee('Nama Obat Lama')->assertSee('Tidak berlaku - SUPERSEDED');
+        $this->get('/patient/dashboard')->assertOk()->assertSee('Nama Obat Koreksi')->assertDontSee('Nama Obat Lama')->assertSee('Tidak berlaku - Sudah diganti');
     }
 
     private function patientUser(): User

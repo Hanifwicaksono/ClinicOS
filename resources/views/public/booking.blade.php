@@ -3,7 +3,7 @@
         <div class="mb-8"><h1 class="mt-4 text-3xl font-extrabold text-clinic-950">Buat booking kunjungan</h1><p class="mt-2 text-slate-500">Pilih layanan dan sesi praktik, lalu lengkapi data diri Anda.</p>
             @if($branch)<div class="mt-4 rounded-2xl border border-clinic-200 bg-clinic-50 px-4 py-3 text-sm text-clinic-900"><p><span class="font-bold">{{ $branch->name }}</span>@if($branch->address) · {{ $branch->address }}@endif</p><p class="mt-1">Hanya sesi di cabang ini yang ditampilkan. <a href="{{ route('public.booking.create', $clinic) }}" class="font-bold text-clinic-700 underline">Lihat semua cabang</a></p></div>@endif
         </div>
-        @if($errors->any())<div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700"><p class="font-bold">Periksa kembali data berikut:</p><ul class="mt-2 list-disc space-y-1 pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+        <x-validation-errors />
         @if($patientProfile && ! $patientProfile->is_active)
             <div role="status" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">Profil pasien Anda di klinik ini nonaktif. Hubungi staf klinik untuk meninjau dan mengaktifkan kembali profil sebelum membuat booking baru. Booking sebelumnya tetap berlaku.</div>
         @endif

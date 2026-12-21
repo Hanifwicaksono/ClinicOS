@@ -3,9 +3,10 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Konfirmasi kata sandi')] class extends Component
 {
     public string $password = '';
 
@@ -36,7 +37,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <div class="mb-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Area aman</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-clinic-950">Konfirmasi kata sandi</h2>
+        <h1 class="mt-2 text-2xl font-extrabold text-clinic-950">Konfirmasi kata sandi</h1>
         <p class="mt-2 text-sm leading-6 text-slate-500">Masukkan kembali kata sandi Anda sebelum melanjutkan.</p>
     </div>
 
@@ -51,7 +52,7 @@ new #[Layout('layouts.guest')] class extends Component
                           name="password"
                           required autocomplete="current-password" />
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-input-error id="password-error" :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <div>

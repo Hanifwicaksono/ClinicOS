@@ -20,8 +20,8 @@ new class extends Component
 }" @keydown.escape.window="if (open) { $event.preventDefault(); close(); }"
     @resize.window="desktop = window.matchMedia('(min-width: 1024px)').matches; if (desktop) open = false"
     data-user-notification-channel="users.{{ auth()->id() }}">
-    <div class="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-3" wire:navigate>
+    <div role="region" aria-label="Bilah atas" class="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
+        <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3" wire:navigate>
             <x-application-logo class="h-9 w-9" />
             <span class="font-display text-lg font-extrabold text-clinic-950">Clinic<span class="text-clinic-500">OS</span></span>
         </a>
@@ -34,14 +34,14 @@ new class extends Component
 
     <aside id="workspace-navigation" x-trap.inert.noscroll.noreturn="open && !desktop" :inert="!open && !desktop" :aria-hidden="!open && !desktop" :role="desktop ? 'complementary' : 'dialog'" :aria-modal="open && !desktop ? 'true' : null" aria-label="Navigasi utama" :class="open ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:translate-x-0">
         <div class="flex h-20 items-center justify-between border-b border-slate-100 px-6">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-3" wire:navigate>
+            <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3" wire:navigate>
                 <x-application-logo class="h-11 w-11" />
                 <div>
                     <div class="font-display text-xl font-extrabold tracking-tight text-clinic-950">Clinic<span class="text-clinic-500">OS</span></div>
-                    <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Clinic workspace</div>
+                    <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Clinic workspace</div>
                 </div>
             </a>
-            <button type="button" @click="close()" class="flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 lg:hidden" aria-label="Tutup navigasi">✕</button>
+            <button type="button" @click="close()" class="flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500 lg:hidden" aria-label="Tutup navigasi">✕</button>
         </div>
 
         <div class="border-b border-slate-100 px-6 py-5">
@@ -183,7 +183,7 @@ new class extends Component
                 <span class="flex h-9 w-9 items-center justify-center rounded-full bg-clinic-100 font-bold text-clinic-700">{{ str(auth()->user()->name)->substr(0, 1)->upper() }}</span>
                 <span class="min-w-0 flex-1"><span class="block truncate text-slate-900">{{ auth()->user()->name }}</span><span class="block truncate text-xs font-normal text-slate-500">{{ auth()->user()->email }}</span></span>
             </a>
-            <button wire:click="logout" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-500 hover:bg-red-50 hover:text-red-600">
+            <button wire:click="logout" class="flex w-full items-center gap-3 rounded-xl min-h-11 px-3 py-2.5 text-sm font-semibold text-slate-500 hover:bg-red-50 hover:text-red-600">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
                 Keluar
             </button>

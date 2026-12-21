@@ -96,7 +96,7 @@ new class extends Component
                     placeholder="Kata sandi"
                 />
 
-                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                <x-input-error id="password-error" :messages="$errors->get('password')" class="mt-2" />
             </div>
 
             <div class="mt-6 flex flex-col-reverse justify-end gap-3 sm:flex-row">

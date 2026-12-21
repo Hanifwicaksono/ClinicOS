@@ -7,7 +7,7 @@
     $isCalled = $queue->status === \App\QueueStatus::Called;
 @endphp
 
-<article data-queue-id="{{ $queue->id }}" data-queue-card {{ $attributes->class([
+<article data-queue-id="{{ $queue->id }}" data-queue-card tabindex="-1" {{ $attributes->class([
     'clinic-card',
     'border-blue-300 ring-2 ring-blue-100' => $isCalled,
 ]) }}>
@@ -85,7 +85,7 @@
         </div>
     </div>
     @if($queue->status === \App\QueueStatus::Called)
-        <div class="rounded-b-3xl border-t border-[#DDE5E1] bg-[#EEF3F2] px-5 py-3 text-sm font-bold text-[#287F78]">
+        <div class="rounded-b-3xl border-t border-[#DDE5E1] bg-[#EEF3F2] px-5 py-3 text-sm font-bold text-clinic-600">
             Sedang dipanggil sejak {{ $queue->called_at?->timezone($timezone)->format('H:i') }}
         </div>
     @endif

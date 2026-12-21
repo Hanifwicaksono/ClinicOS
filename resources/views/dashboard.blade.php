@@ -26,12 +26,12 @@
             <div class="mt-5 space-y-5">@forelse($issuedPrescriptions as $document)
             @php($snapshot=$document->snapshot)
             <article class="clinic-card p-6"><h3 class="font-bold">{{ $snapshot['clinic']['name'] }}</h3><p class="mt-1 text-sm">Dokter {{ $snapshot['doctor']['name'] }} | {{ $document->document_number }} | Versi {{ $document->version_number }}</p>
-            @if($document->status!=='ISSUED')<p class="mt-4 rounded-xl bg-red-50 p-3 font-bold text-red-800">Tidak berlaku - {{ $document->status }}. Hubungi klinik untuk instruksi yang berlaku.</p>
+            @if($document->status!=='ISSUED')<p class="mt-4 rounded-xl bg-red-50 p-3 font-bold text-red-800">Tidak berlaku - {{ \App\StatusLabel::for($document->status) }}. Hubungi klinik untuk instruksi yang berlaku.</p>
             @else
             @if(filled($snapshot['notes']))<p class="mt-4 whitespace-pre-wrap rounded-xl bg-clinic-50 p-3 text-sm">{{ $snapshot['notes'] }}</p>@endif
             <ul class="mt-4 divide-y">@foreach($snapshot['items'] as $item)<li class="py-3"><p class="font-bold">{{ $item['medicine_name'] }}</p><p class="mt-1 text-sm">{{ $item['dosage'] }} | {{ $item['frequency'] }} | {{ $item['quantity'] }}{{ filled($item['unit']??null)?' '.$item['unit']:'' }}</p>@if(filled($item['instructions']??null))<p class="mt-1 text-sm">{{ $item['instructions'] }}</p>@endif</li>@endforeach</ul>
             @endif
-            <a class="mt-4 inline-block font-bold underline" href="{{ route('clinical-documents.show',$document) }}">Lihat dan cetak resep</a></article>
+            <a class="clinic-text-link mt-4 inline-block font-bold underline" href="{{ route('clinical-documents.show',$document) }}">Lihat dan cetak resep</a></article>
             @empty<div class="clinic-card p-6"><p class="font-bold">Belum ada resep</p><p class="mt-2 text-sm text-slate-500">Resep tampil setelah dokter menerbitkan dan merilis dokumen untuk Anda.</p></div>@endforelse</div>{{ $issuedPrescriptions->links() }}
             </section>
         @endisset

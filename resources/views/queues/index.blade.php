@@ -2,16 +2,6 @@
     $isDoctor = auth()->user()->hasRole('Doctor');
     $doctorOptions = $doctors->map(fn ($doctor) => ['id' => $doctor->id, 'label' => $doctor->user->name])->values();
     $scheduleOptions = $doctors->flatMap(fn ($doctor) => $doctor->schedules->map(fn ($schedule) => ['id' => $schedule->id, 'label' => $doctor->user->name.' · '.$schedule->day_name.' '.substr($schedule->start_time, 0, 5)]))->values();
-    $statusStyles = [
-        'BOOKED' => 'bg-slate-100 text-slate-700',
-        'WAITING' => 'bg-[#F7F1EA] text-[#D89B68]',
-        'CALLED' => 'bg-[#EAF2F0] text-[#287F78]',
-        'IN_PROGRESS' => 'bg-[#EEF3F2] text-[#3D5F5C]',
-        'COMPLETED' => 'bg-[#EAF2F0] text-[#287F78]',
-        'SKIPPED' => 'bg-orange-100 text-orange-700',
-        'CANCELLED' => 'bg-slate-100 text-slate-500',
-        'NO_SHOW' => 'bg-red-100 text-red-700',
-    ];
 @endphp
 <x-app-layout>
     <x-slot name="header"><div class="flex w-full flex-wrap items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Operasional hari ini</p><h1 class="mt-1 text-xl font-extrabold text-clinic-950">Antrean pasien</h1></div>@unless($isDoctor)<x-clinic-button href="{{ route('receptionist.appointments.create') }}" variant="primary" wire:navigate>+ Booking walk-in</x-clinic-button>@endunless</div></x-slot>
@@ -20,15 +10,14 @@
         <x-edge.connection-indicator :mode="$edgeEnabled ? 'edge' : 'cloud'" :wan-online="$wanOnline" :status-url="route('edge.status')" />
         <x-edge.pending-sync-badge :pending="$edgeSummary['pending']" :conflict="$edgeSummary['conflict']" :stale="$edgeSummary['is_stale']" :href="$isDoctor ? null : route('edge.sync.index')" />
     </div>
-    <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback role="status" aria-live="polite"></div>
+    <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback tabindex="-1" role="status" aria-live="polite"></div>
     <div data-realtime-queue-channel="clinic.{{ auth()->user()->clinic_id }}.queues" data-realtime-refresh-root>
-    @if($errors->any())<div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">{{ $errors->first() }}</div>@endif
 
     <div class="mb-7"><h2 class="text-2xl font-extrabold text-clinic-950">Antrean {{ \Carbon\CarbonImmutable::parse($date)->translatedFormat('d F Y') }}</h2><p class="mt-2 text-sm text-slate-500">Check-in pasien sesuai kedatangan, lalu panggil satu per satu dalam setiap sesi dokter.</p></div>
 
     <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         @foreach([[\App\QueueStatus::Booked, 'Terdaftar'], [\App\QueueStatus::Waiting, 'Menunggu'], [\App\QueueStatus::Called, 'Dipanggil'], [\App\QueueStatus::InProgress, 'Diperiksa'], [\App\QueueStatus::Completed, 'Selesai'], [\App\QueueStatus::Skipped, 'Dilewati']] as [$status, $label])
-            <div class="clinic-card p-4"><p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ $label }}</p><p class="mt-2 text-2xl font-extrabold text-clinic-950">{{ $statusCounts[$status->value] ?? 0 }}</p></div>
+            <div class="clinic-card p-4"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ $label }}</p><p class="mt-2 text-2xl font-extrabold text-clinic-950">{{ $statusCounts[$status->value] ?? 0 }}</p></div>
         @endforeach
     </div>
 

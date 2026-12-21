@@ -1,0 +1,3042 @@
+[
+  {
+    "label": "guest-/",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".co-demo-tag",
+        "html": "<span class=\"co-demo-tag\">ILUSTRASI PRODUK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #287f78, background color: #eaf2f2, font size: 4.5pt (6px), font weight: bold). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".co-demo-tag",
+        "html": "<span class=\"co-demo-tag\">ILUSTRASI PRODUK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #287f78, background color: #eaf2f2, font size: 6.0pt (8px), font weight: bold). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/admin",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".text-xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/admin",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".text-xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/register",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "guest-/register",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/register/clinic",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "guest-/register/clinic",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/forgot-password",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "guest-/forgot-password",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "guest-/reset-password/layout-fixture?email=layout@example.test",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "guest-/reset-password/layout-fixture?email=layout@example.test",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "public-/",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".co-clinic-mini-label",
+        "html": "<span class=\"co-clinic-mini-label\">LAYANAN KLINIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #4a8b70, background color: #fbfdfb, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-stat:nth-child(1) > span:nth-child(3)",
+        "html": "<span>Layanan aktif</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #83968a, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-stat:nth-child(2) > span:nth-child(3)",
+        "html": "<span>Dokter praktik</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.94 (foreground color: #83968a, background color: #f4f9f5, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-steps-header > span:nth-child(1)",
+        "html": "<span>ALUR KUNJUNGAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #6a9279, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step-badge",
+        "html": "<span class=\"co-clinic-step-badge\">3 langkah</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #25865f, background color: #edf7ef, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(2) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">01</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(2) > div > small",
+        "html": "<small>Lihat biaya dan durasi layanan</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(3) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">02</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(3) > div > small",
+        "html": "<small>Sesuaikan dengan sesi dokter</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(4) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">03</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(4) > div > small",
+        "html": "<small>Ikuti informasi antrean klinik</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-overview-foot",
+        "html": "<div class=\"co-clinic-overview-foot\"><span class=\"co-clinic-overview-foot-dot\" aria-hidden=\"true\"></span> Informasi layanan terhubung ke ClinicOS</div>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.77 (foreground color: #8c9e90, background color: #fbfdfb, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": "#layanan > .co-clinic-container > .co-clinic-section-heading > div > .co-clinic-section-kicker",
+        "html": "<span class=\"co-clinic-section-kicker\">LAYANAN TERSEDIA</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.81 (foreground color: #20916e, background color: #fafcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">01 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > p",
+        "html": "<p>Layanan Konsultasi Anak di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">02 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > p",
+        "html": "<p>Layanan Konsultasi Umum di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">03 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > p",
+        "html": "<p>Pemeriksaan, konsultasi, dan perawatan dasar kesehatan gigi.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">04 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > p",
+        "html": "<p>Layanan Pemeriksaan Kesehatan di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-doctor-top > .co-clinic-doctor-details > p",
+        "html": "<p>Dokter Umum</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #238d6c, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedules-title > span",
+        "html": "<span>JADWAL PRAKTIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #759483, background color: #f9fcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(1) > span",
+        "html": "<span>Minggu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(2) > span",
+        "html": "<span>Senin</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(3) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(4) > span",
+        "html": "<span>Rabu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(5) > span",
+        "html": "<span>Kamis</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(6) > span",
+        "html": "<span>Jumat</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(7) > span",
+        "html": "<span>Sabtu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-doctor-link",
+        "html": "<a href=\"http://127.0.0.1:18947/clinic/klinik-sehat-sentosa/booking\" class=\"co-clinic-doctor-link\">\n                                    Masuk untuk booking <span aria-hidden=\"true\">↗</span>\n                              ",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #178765, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-doctor-top > .co-clinic-doctor-details > p",
+        "html": "<p>Dokter Gigi</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #238d6c, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedules-title > span",
+        "html": "<span>JADWAL PRAKTIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #759483, background color: #f9fcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(1) > span",
+        "html": "<span>Minggu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(2) > span",
+        "html": "<span>Senin</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(3) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(4) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(5) > span",
+        "html": "<span>Rabu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(6) > span",
+        "html": "<span>Kamis</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(7) > span",
+        "html": "<span>Jumat</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-schedule:nth-child(8) > span",
+        "html": "<span>Sabtu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-doctor-link",
+        "html": "<a href=\"http://127.0.0.1:18947/clinic/klinik-sehat-sentosa/booking\" class=\"co-clinic-doctor-link\">\n                                    Masuk untuk booking <span aria-hidden=\"true\">↗</span>\n                              ",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #178765, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-last-label",
+        "html": "<span class=\"co-clinic-last-label\">LANGKAH SELANJUTNYA</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #b4efce, background color: #16755d, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-last-copy > p",
+        "html": "<p>Atur kunjungan di Klinik Sehat Sentosa lewat proses booking ClinicOS.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #d1e9db, background color: #16755d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  },
+  {
+    "label": "public-/",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".co-clinic-mini-label",
+        "html": "<span class=\"co-clinic-mini-label\">LAYANAN KLINIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.93 (foreground color: #4a8b70, background color: #fbfdfb, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-stat:nth-child(1) > span:nth-child(3)",
+        "html": "<span>Layanan aktif</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #83968a, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-stat:nth-child(2) > span:nth-child(3)",
+        "html": "<span>Dokter praktik</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.94 (foreground color: #83968a, background color: #f4f9f5, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-steps-header > span:nth-child(1)",
+        "html": "<span>ALUR KUNJUNGAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #6a9279, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step-badge",
+        "html": "<span class=\"co-clinic-step-badge\">3 langkah</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #25865f, background color: #edf7ef, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(2) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">01</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(2) > div > small",
+        "html": "<small>Lihat biaya dan durasi layanan</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(3) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">02</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(3) > div > small",
+        "html": "<small>Sesuaikan dengan sesi dokter</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(4) > .co-clinic-step-number",
+        "html": "<span class=\"co-clinic-step-number\">03</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #1a8c6b, background color: #e7f4ea, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-step:nth-child(4) > div > small",
+        "html": "<small>Ikuti informasi antrean klinik</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #8a9b90, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-overview-foot",
+        "html": "<div class=\"co-clinic-overview-foot\"><span class=\"co-clinic-overview-foot-dot\" aria-hidden=\"true\"></span> Informasi layanan terhubung ke ClinicOS</div>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.77 (foreground color: #8c9e90, background color: #fbfdfb, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": "#layanan > .co-clinic-container > .co-clinic-section-heading > div > .co-clinic-section-kicker",
+        "html": "<span class=\"co-clinic-section-kicker\">LAYANAN TERSEDIA</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.81 (foreground color: #20916e, background color: #fafcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">01 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > p",
+        "html": "<p>Layanan Konsultasi Anak di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(1) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">02 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > p",
+        "html": "<p>Layanan Konsultasi Umum di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(2) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">03 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > p",
+        "html": "<p>Pemeriksaan, konsultasi, dan perawatan dasar kesehatan gigi.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(3) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-top > .co-clinic-service-index",
+        "html": "<span class=\"co-clinic-service-index\">04 / LAYANAN</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #94a79a, background color: #ffffff, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > p",
+        "html": "<p>Layanan Pemeriksaan Kesehatan di Klinik Sehat Sentosa.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #75887c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-footer > div > small",
+        "html": "<small>BIAYA LAYANAN</small>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.44 (foreground color: #99aa9d, background color: #ffffff, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-service-card:nth-child(4) > .co-clinic-service-footer > .co-clinic-duration",
+        "html": "<span class=\"co-clinic-duration\">",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #4d8366, background color: #eff7f0, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-doctor-top > .co-clinic-doctor-details > p",
+        "html": "<p>Dokter Umum</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #238d6c, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-doctor-top > .co-clinic-doctor-tag",
+        "html": "<span class=\"co-clinic-doctor-tag\">DOKTER</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.79 (foreground color: #378a6c, background color: #edf6ef, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedules-title > span",
+        "html": "<span>JADWAL PRAKTIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #759483, background color: #f9fcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(1) > span",
+        "html": "<span>Minggu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(2) > span",
+        "html": "<span>Senin</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(3) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(4) > span",
+        "html": "<span>Rabu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(5) > span",
+        "html": "<span>Kamis</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(6) > span",
+        "html": "<span>Jumat</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(7) > span",
+        "html": "<span>Sabtu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(1) > .co-clinic-doctor-link",
+        "html": "<a href=\"http://127.0.0.1:18947/clinic/klinik-sehat-sentosa/booking\" class=\"co-clinic-doctor-link\">\n                                    Masuk untuk booking <span aria-hidden=\"true\">↗</span>\n                              ",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #178765, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-doctor-top > .co-clinic-doctor-details > p",
+        "html": "<p>Dokter Gigi</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #238d6c, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-doctor-top > .co-clinic-doctor-tag",
+        "html": "<span class=\"co-clinic-doctor-tag\">DOKTER</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.79 (foreground color: #378a6c, background color: #edf6ef, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedules-title > span",
+        "html": "<span>JADWAL PRAKTIK</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.21 (foreground color: #759483, background color: #f9fcf9, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(1) > span",
+        "html": "<span>Minggu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(2) > span",
+        "html": "<span>Senin</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(3) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(4) > span",
+        "html": "<span>Selasa</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(5) > span",
+        "html": "<span>Rabu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(6) > span",
+        "html": "<span>Kamis</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-schedules > .co-clinic-schedule-list > .co-clinic-schedule:nth-child(7) > span",
+        "html": "<span>Jumat</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-schedule:nth-child(8) > span",
+        "html": "<span>Sabtu</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #647f6e, background color: #f9fcf9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-doctor-card:nth-child(2) > .co-clinic-doctor-link",
+        "html": "<a href=\"http://127.0.0.1:18947/clinic/klinik-sehat-sentosa/booking\" class=\"co-clinic-doctor-link\">\n                                    Masuk untuk booking <span aria-hidden=\"true\">↗</span>\n                              ",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #178765, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-last-label",
+        "html": "<span class=\"co-clinic-last-label\">LANGKAH SELANJUTNYA</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #b4efce, background color: #16755d, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "target": ".co-clinic-last-copy > p",
+        "html": "<p>Atur kunjungan di Klinik Sehat Sentosa lewat proses booking ClinicOS.</p>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #d1e9db, background color: #16755d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/dashboard",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/queues",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/medical-records",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3.items-center.flex",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/visits/12",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/care-continuity",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/care-continuity/visits/12",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/care-continuity/handoffs/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor-absences",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/follow-ups",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/clinical-documents",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/notifications",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/profile",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/confirm-password",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/confirm-password",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/doctor/visits/17",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/clinical-documents/visits/17",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/clinical-documents/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/follow-ups/visits/17/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/follow-ups/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "dentist-/patient-billing/visits/17/clinical-review",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/dashboard",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/queues",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3.flex.items-center",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "aria-prohibited-attr",
+    "impact": "serious",
+    "tags": [
+      "wcag412"
+    ],
+    "help": "Elements must only use permitted ARIA attributes",
+    "nodes": [
+      {
+        "target": "span[aria-label=\"&laquo; Sebelumnya\"]",
+        "html": "<span aria-disabled=\"true\" aria-label=\"&laquo; Sebelumnya\">",
+        "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments?page=2",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3.flex.items-center",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments?page=2",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "aria-prohibited-attr",
+    "impact": "serious",
+    "tags": [
+      "wcag412"
+    ],
+    "help": "Elements must only use permitted ARIA attributes",
+    "nodes": [
+      {
+        "target": "span[aria-label=\"Berikutnya &raquo;\"]",
+        "html": "<span aria-disabled=\"true\" aria-label=\"Berikutnya &raquo;\">",
+        "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments/25",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/appointments/25/replace",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/patients",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3.flex.items-center",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/patients/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/patients/7",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/patients/7/edit",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/care-continuity",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/care-continuity/visits/12",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/care-continuity/handoffs/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/doctor-absences",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/doctor-absences/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/follow-ups",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/follow-ups/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/clinical-documents",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/clinical-documents/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/patient-billing",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/patient-billing/bills/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/patient-billing/closings",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/patient-billing/closings/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/clinic-reports",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/notifications",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-choice-open",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-choice-empty",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/dashboard",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/clinic/1/edit",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/staff",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/staff/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/staff/6/edit",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/services",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/services/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/services/1/edit",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/doctor-schedules",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3.flex.items-center",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/doctor-schedules/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/doctor-schedules/8/edit",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/audit-logs",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/audit-logs",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "aria-prohibited-attr",
+    "impact": "serious",
+    "tags": [
+      "wcag412"
+    ],
+    "help": "Elements must only use permitted ARIA attributes",
+    "nodes": [
+      {
+        "target": "span[aria-label=\"&laquo; Sebelumnya\"]",
+        "html": "<span aria-disabled=\"true\" aria-label=\"&laquo; Sebelumnya\">",
+        "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+      }
+    ]
+  },
+  {
+    "label": "admin-/doctor-absences",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/doctor-absences/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/patient-billing",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/patient-billing/bills/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/patient-billing/closings",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/patient-billing/closings/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/clinic-reports",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/clinic-reports/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/addons",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/2",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/3",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/4",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/5",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/subscription/payments/6",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/onboarding/plans",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/notifications",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/profile",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/dashboard",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "empty-table-header",
+    "impact": "minor",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Table header text should not be empty",
+    "nodes": [
+      {
+        "target": "th:nth-child(7)",
+        "html": "<th class=\"px-5 py-4\"></th>",
+        "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "empty-table-header",
+    "impact": "minor",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Table header text should not be empty",
+    "nodes": [
+      {
+        "target": "th:nth-child(7)",
+        "html": "<th class=\"px-5 py-4\"></th>",
+        "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/subscription-plans",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": [
+      {
+        "target": ".overflow-hidden:nth-child(3) > .overflow-x-auto.clinic-table-scroll[role=\"region\"]",
+        "html": "<div class=\"overflow-x-auto clinic-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Tabel data, geser untuk melihat kolom lainnya\">",
+        "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/subscription-plans",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/subscription-plans",
+    "scenario": "normal",
+    "width": 1440,
+    "rule": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": [
+      {
+        "target": ".overflow-hidden:nth-child(3) > .overflow-x-auto.clinic-table-scroll[role=\"region\"]",
+        "html": "<div class=\"overflow-x-auto clinic-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Tabel data, geser untuk melihat kolom lainnya\">",
+        "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/2",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/3",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/4",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/5",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments/6",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/notifications",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/profile",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient/dashboard",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient/appointments",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient/appointments/create",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient/appointments/26",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/follow-ups",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/follow-ups/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/clinical-documents",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/clinical-documents/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient-billing",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/patient-billing/bills/1",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/notifications",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/profile",
+    "scenario": "normal",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/patients?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/appointments?date=1901-01-01",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-/receptionist/queues?date=1901-01-01",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/medical-records?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "doctor-/doctor/dashboard?date=1901-01-01",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-/admin/audit-logs?actor=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > .gap-3",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "empty-table-header",
+    "impact": "minor",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Table header text should not be empty",
+    "nodes": [
+      {
+        "target": "th:nth-child(7)",
+        "html": "<th class=\"px-5 py-4\"></th>",
+        "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/tenants?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 1440,
+    "rule": "empty-table-header",
+    "impact": "minor",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Table header text should not be empty",
+    "nodes": [
+      {
+        "target": "th:nth-child(7)",
+        "html": "<th class=\"px-5 py-4\"></th>",
+        "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+    ]
+  },
+  {
+    "label": "platform-/platform/payments?search=layout-empty-98473",
+    "scenario": "empty-filter",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "admin-validation",
+    "scenario": "validation-errors",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "receptionist-validation",
+    "scenario": "validation-errors",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "owner-/onboarding/clinic",
+    "scenario": "new-owner",
+    "width": 375,
+    "rule": "region",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "All page content should be contained by landmarks",
+    "nodes": [
+      {
+        "target": ".inset-x-0 > a",
+        "html": "<a href=\"http://127.0.0.1:18947/dashboard\" class=\"flex items-center gap-3\" wire:navigate=\"\">",
+        "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+      }
+    ]
+  },
+  {
+    "label": "patient-/verify-email",
+    "scenario": "unverified",
+    "width": 375,
+    "rule": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+      "best-practice"
+    ],
+    "help": "Page should contain a level-one heading",
+    "nodes": [
+      {
+        "target": "html",
+        "html": "<html lang=\"id\">",
+        "summary": "Fix all of the following:\n  Page must have a level-one heading"
+      }
+    ]
+  },
+  {
+    "label": "patient-/verify-email",
+    "scenario": "unverified",
+    "width": 1440,
+    "rule": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "wcag143"
+    ],
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+      {
+        "target": ".lg\\:text-2xl > .text-clinic-500",
+        "html": "<span class=\"text-clinic-500\">OS</span>",
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.75 (foreground color: #287f78, background color: #253331, font size: 18.0pt (24px), font weight: bold). Expected contrast ratio of 3:1"
+      }
+    ]
+  }
+]

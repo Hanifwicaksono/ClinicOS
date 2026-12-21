@@ -65,7 +65,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-y:scroll;scrollbar-
 .co-dashboard-topline,.co-dashboard-heading,.co-kpi-label,.co-panel-header,.co-next-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .co-dashboard-topline{font-size:9px;color:var(--co-muted)}
 .co-dashboard-breadcrumb{color:var(--co-muted)}
-.co-demo-tag{padding:5px 7px;background:var(--co-mint);border-radius:5px;color:var(--co-green);font-size:8px;font-weight:800;letter-spacing:.4px}
+.co-demo-tag{padding:5px 7px;background:var(--co-mint);border-radius:5px;color:#206a64;font-size:8px;font-weight:800;letter-spacing:.4px}
 .co-dashboard-heading{margin-top:25px;margin-bottom:16px}
 .co-dashboard-heading small{color:var(--co-muted);font-size:8px;font-weight:800;letter-spacing:1px}
 .co-dashboard-heading h2{margin-top:5px;font-size:17px;font-weight:800;letter-spacing:-.7px}

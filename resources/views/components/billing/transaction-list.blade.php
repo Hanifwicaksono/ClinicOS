@@ -19,7 +19,7 @@
             </div>
             <p class="text-sm text-slate-600">
                 {{ $meanings[$transaction['status']] ?? 'Status transaksi belum dikenali; jangan dihitung sebagai pembayaran' }}.
-                Dicatat {{ \Carbon\CarbonImmutable::parse($transaction['created_at'])->setTimezone($timezone)->format('d M Y H:i') }}@if($transaction['verified_at']), diverifikasi {{ \Carbon\CarbonImmutable::parse($transaction['verified_at'])->setTimezone($timezone)->format('d M Y H:i') }}@endif.
+                Dicatat {{ \Carbon\CarbonImmutable::parse($transaction['created_at'])->setTimezone($timezone)->translatedFormat('d M Y H:i') }}@if($transaction['verified_at']), diverifikasi {{ \Carbon\CarbonImmutable::parse($transaction['verified_at'])->setTimezone($timezone)->translatedFormat('d M Y H:i') }}@endif.
             </p>
             @if($operate && $transaction['status'] === 'FAILED')
                 @if(filled($transaction['failure_reason']))<p class="rounded-xl bg-red-50 p-3 text-sm text-red-800">Alasan gagal: {{ $transaction['failure_reason'] }}</p>@endif

@@ -5,7 +5,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'ClinicOS') }}</title>
+        @php
+            $pageTitle = $title ?? (isset($header) && preg_match('/<h1[^>]*>(.*?)<\/h1>/s', (string) $header, $heading)
+                ? html_entity_decode(trim(strip_tags($heading[1])), ENT_QUOTES)
+                : null);
+        @endphp
+        <title>{{ filled($pageTitle) ? $pageTitle.' · ' : '' }}{{ config('app.name', 'ClinicOS') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&family=plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet" />
@@ -13,7 +18,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <a href="#main-content" class="sr-only rounded-xl bg-white px-5 py-3 font-bold text-clinic-800 shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:outline-none focus:ring-2 focus:ring-clinic-500">Lewati ke konten utama</a>
+        <x-skip-link />
         @php
             $validationMessages = session('errors')?->all() ?? $errors->all();
             $isClinicalWorkspace = $attributes->has('clinical-workspace');
@@ -23,8 +28,8 @@
 
             <div class="lg:pl-72">
                 @if (isset($header))
-                    <header class="sticky top-16 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm lg:top-0">
-                        <div @class(['mx-auto flex min-h-16 items-center px-4 sm:min-h-20 sm:px-6', 'max-w-[1680px] lg:px-6' => $isClinicalWorkspace, 'max-w-[1440px] lg:px-10' => ! $isClinicalWorkspace])>
+                    <header @class(['top-16 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm lg:top-0', 'sticky' => $isClinicalWorkspace, 'sm:sticky' => ! $isClinicalWorkspace])>
+                        <div @class(['mx-auto flex min-h-16 items-center px-4 sm:min-h-20 sm:px-6', 'py-3 sm:py-2' => ! $isClinicalWorkspace, 'max-w-[1680px] lg:px-6' => $isClinicalWorkspace, 'max-w-[1440px] lg:px-10' => ! $isClinicalWorkspace])>
                             {{ $header }}
                         </div>
                     </header>
@@ -67,7 +72,7 @@
                             <div class="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm font-semibold text-amber-900" role="status">
                                 <span>{{ $subscriptionMessage }}</span>
                                 @if (auth()->user()->isClinicOwner())
-                                    <a href="{{ $subscriptionActionIsPlans ? route('onboarding.plans.index') : route('subscription.payments.index') }}" class="shrink-0 font-extrabold text-amber-950 underline underline-offset-4" wire:navigate>
+                                    <a href="{{ $subscriptionActionIsPlans ? route('onboarding.plans.index') : route('subscription.payments.index') }}" class="clinic-text-link min-w-11 shrink-0 font-extrabold text-amber-950 underline underline-offset-4" wire:navigate>
                                         {{ $subscriptionOverview['status'] === \App\SubscriptionStatus::Expired ? 'Perpanjang' : ($subscriptionActionIsPlans ? 'Lihat paket' : 'Kelola') }}
                                     </a>
                                 @endif
@@ -85,7 +90,7 @@
                     <x-validation-errors :messages="$validationMessages" />
                     <div data-realtime-access-feedback hidden class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="status" aria-live="polite">
                         <p data-realtime-access-message></p>
-                        <button type="button" data-realtime-access-retry class="mt-2 font-bold underline">Periksa akses realtime lagi</button>
+                        <button type="button" data-realtime-access-retry class="mt-2 min-h-11 font-bold underline">Periksa akses realtime lagi</button>
                     </div>
                     {{ $slot }}
                 </main>

@@ -25,8 +25,8 @@
         default => 'Antrean',
     };
     $statusClasses = match ($status) {
-        'CALLED' => 'bg-[#EAF2F0] text-[#287F78]',
-        'WAITING' => 'bg-[#FFF4E8] text-[#A96D34]',
+        'CALLED' => 'bg-[#EAF2F0] text-clinic-600',
+        'WAITING' => 'bg-[#FFF4E8] text-[#8A5427]',
         'IN_PROGRESS' => 'bg-[#EEF3F2] text-[#3D5F5C]',
         default => 'bg-slate-100 text-slate-600',
     };
@@ -43,7 +43,7 @@
     $confidenceClasses = match ($confidence) {
         'high' => 'bg-clinic-50 text-clinic-700',
         'medium' => 'bg-amber-50 text-amber-700',
-        'low' => 'bg-red-50 text-red-700',
+        'low' => 'bg-slate-100 text-slate-700',
         default => 'bg-slate-100 text-slate-600',
     };
 @endphp
@@ -60,7 +60,7 @@
 
     <dl class="mt-6 grid min-w-0 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
         <div class="min-w-0">
-            <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">Poli</dt>
+            <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Poli</dt>
             <dd class="clinic-queue-label mt-1 break-words text-lg font-extrabold text-slate-900" title="{{ $poliLabel }}">
                 {{ $poliLabel ?: 'Poli belum ditentukan' }}
             </dd>
@@ -68,7 +68,7 @@
         @if ($doctorLabel || $sessionLabel)
             <div class="min-w-0 sm:text-right">
                 @if ($doctorLabel)
-                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">Dokter</dt>
+                    <dt class="text-xs font-bold uppercase tracking-wider text-slate-500">Dokter</dt>
                     <dd class="clinic-queue-label mt-1 break-words font-bold text-slate-800" title="{{ $doctorLabel }}">{{ $doctorLabel }}</dd>
                 @endif
                 @if ($sessionLabel)
@@ -78,16 +78,21 @@
         @endif
     </dl>
 
+    @if ($status === 'CALLED')
+        <p class="mt-5 rounded-2xl bg-clinic-50 p-4 font-bold text-clinic-800">Giliran Anda. Silakan menuju ruang pemeriksaan.</p>
+    @elseif ($status === 'IN_PROGRESS')
+        <p class="mt-5 rounded-2xl bg-slate-50 p-4 font-semibold text-slate-700">Pemeriksaan sedang berlangsung.</p>
+    @elseif (! in_array($status, ['COMPLETED', 'CANCELLED', 'NO_SHOW', 'INTERRUPTED'], true))
     <div class="mt-5 rounded-2xl bg-slate-50 p-4">
-        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Perkiraan waktu tunggu</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Perkiraan waktu tunggu</p>
         @if ($hasEta)
             <div class="mt-2 flex flex-wrap items-center gap-2">
-                <p class="text-lg font-extrabold text-slate-900">Perkiraan {{ $etaMinMinutes }}–{{ $etaMaxMinutes }} menit</p>
-                @if ($confidenceLabel)
+                <p class="text-lg font-extrabold text-slate-900">{{ $etaMaxMinutes === 0 ? 'Giliran berikutnya' : 'Perkiraan '.($etaMinMinutes === $etaMaxMinutes ? $etaMaxMinutes : $etaMinMinutes.'–'.$etaMaxMinutes).' menit' }}</p>
+                @if ($confidenceLabel && $etaMaxMinutes > 0)
                     <span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $confidenceClasses }}">{{ $confidenceLabel }}</span>
                 @endif
             </div>
-            @if ($confidence === 'low')
+            @if ($confidence === 'low' && $etaMaxMinutes > 0)
                 <p class="mt-2 text-sm text-slate-600">Perkiraan dapat berubah.</p>
             @endif
         @else
@@ -98,4 +103,5 @@
             <p class="mt-2 text-sm font-semibold text-amber-700">Data estimasi sudah lama. Menampilkan perkiraan terakhir.</p>
         @endif
     </div>
+    @endif
 </article>

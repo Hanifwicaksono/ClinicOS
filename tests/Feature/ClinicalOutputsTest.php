@@ -64,7 +64,7 @@ class ClinicalOutputsTest extends TestCase
         $this->assertSame(2, $second->version_number);
         $this->assertSame('MEDICINE B', $second->snapshot['items'][0]['medicine_name']);
         $this->assertSame(1, IssuedPrescription::query()->where('status', 'ISSUED')->count());
-        $this->actingAs($actor)->post(route('clinical-documents.print', $first), ['request_id' => (string) Str::uuid()])->assertOk()->assertSee('Tidak berlaku - SUPERSEDED');
+        $this->actingAs($actor)->post(route('clinical-documents.print', $first), ['request_id' => (string) Str::uuid()])->assertOk()->assertSee('Tidak berlaku - Sudah diganti');
     }
 
     public function test_an_issued_snapshot_cannot_be_silently_updated_through_the_model(): void

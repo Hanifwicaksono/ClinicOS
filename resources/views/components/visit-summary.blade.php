@@ -21,7 +21,7 @@
             default => filled($status) ? str($status)->replace('_', ' ')->headline()->toString() : 'Belum diketahui',
         };
         $statusClasses = match ($status) {
-            'IN_PROGRESS' => 'bg-[#FFF4E8] text-[#A96D34]',
+            'IN_PROGRESS' => 'bg-[#FFF4E8] text-[#8A5427]',
             'COMPLETED' => 'bg-clinic-100 text-clinic-700',
             'CANCELLED' => 'bg-slate-100 text-slate-500',
             'NO_SHOW' => 'bg-red-100 text-red-700',
@@ -62,7 +62,7 @@
             @foreach ($visitItems as $visit)
                 <li class="grid min-w-0 gap-4 px-5 py-5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_auto] sm:items-center sm:px-6" data-visit-summary-item>
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Tanggal kunjungan</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Tanggal kunjungan</p>
                         @if ($visit['datetime'])
                             <time datetime="{{ $visit['datetime'] }}" class="mt-1 block break-words text-sm font-bold text-slate-900">{{ $visit['date'] }}</time>
                         @else
@@ -73,11 +73,11 @@
                         @endif
                     </div>
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">Dokter</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Dokter</p>
                         <p class="mt-1 break-words text-sm font-semibold text-slate-700">{{ $visit['doctor'] }}</p>
                     </div>
                     <div class="min-w-0 sm:text-right">
-                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-400 sm:sr-only">Status visit</p>
+                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 sm:sr-only">Status visit</p>
                         <span class="mt-1 inline-flex max-w-full rounded-full px-3 py-1.5 text-xs font-bold sm:mt-0 {{ $visit['status_classes'] }}" data-visit-status="{{ $visit['status'] }}">
                             <span class="break-words">{{ $visit['status_label'] }}</span>
                         </span>

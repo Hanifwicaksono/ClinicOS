@@ -4,9 +4,10 @@ use App\Livewire\Actions\Logout;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Verifikasi email')] class extends Component
 {
     /**
      * Send an email verification notification to the user.
@@ -48,7 +49,7 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <div class="mb-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-clinic-600">Satu langkah lagi</p>
-        <h2 class="mt-2 text-2xl font-extrabold text-clinic-950">Verifikasi email Anda</h2>
+        <h1 class="mt-2 text-2xl font-extrabold text-clinic-950">Verifikasi email Anda</h1>
         <p class="mt-2 text-sm leading-6 text-slate-500">Buka tautan verifikasi yang kami kirimkan agar akun Anda dapat mengakses ClinicOS.</p>
     </div>
 

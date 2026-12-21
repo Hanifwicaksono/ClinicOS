@@ -11,7 +11,7 @@
         <dt class="text-slate-500">Tagihan</dt><dd class="break-words">{{ $billNumber }}</dd>
         <dt class="text-slate-500">Pasien</dt><dd class="break-words">{{ $patient }}</dd>
         <dt class="text-slate-500">Metode</dt><dd>{{ $method }}</dd>
-        <dt class="text-slate-500">Tanggal</dt><dd>{{ \Carbon\CarbonImmutable::parse($occurredAt)->setTimezone($timezone)->format('d M Y H:i') }} ({{ $timezone }})</dd>
+        <dt class="text-slate-500">Tanggal</dt><dd>{{ \Carbon\CarbonImmutable::parse($occurredAt)->setTimezone($timezone)->translatedFormat('d M Y H:i') }} ({{ $timezone }})</dd>
     </dl>
     <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl bg-clinic-50 p-4 print:border print:border-slate-300 print:bg-white">
         <span class="text-sm font-semibold">{{ $kind === 'REFUND_RECEIPT' ? 'Uang dikembalikan' : 'Uang diterima' }}</span>

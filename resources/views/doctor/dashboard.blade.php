@@ -43,10 +43,7 @@
                 <div class="divide-y divide-slate-100">@foreach($careAttention as $case)<a class="flex flex-col gap-3 p-5 transition hover:bg-clinic-50/40 focus-visible:ring-2 focus-visible:ring-clinic-500 sm:flex-row sm:items-center sm:justify-between" href="{{ route('care-continuity.show',$case) }}"><div><p class="font-extrabold text-clinic-950">{{ $case->patient->name }}</p><p class="mt-1 text-sm text-slate-500">{{ $case->service_name }}@if($case->resumeReservation?->state==='READY') · Pasien siap kembali @endif</p></div><div class="flex items-center gap-4"><x-status-badge :status="$case->status->value" /><span class="text-sm font-bold text-clinic-700">Tinjau</span></div></a>@endforeach</div>
             </section>
             @endif
-            <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback role="status" aria-live="polite"></div>
-            @if($errors->any())
-                <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700" role="alert">{{ $errors->first() }}</div>
-            @endif
+            <div class="mb-6 hidden rounded-2xl border px-5 py-4 text-sm font-semibold" data-queue-action-feedback tabindex="-1" role="status" aria-live="polite"></div>
 
             @if(! $isToday)
                 <div class="mb-6 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-700" role="status">Mode riwayat · tindakan antrean dinonaktifkan untuk tanggal selain hari ini.</div>
@@ -135,7 +132,7 @@
             <section class="clinic-card mt-7 overflow-hidden rounded-2xl">
                 <div class="flex flex-col gap-2 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div><h3 class="font-extrabold text-clinic-950">{{ $isToday ? 'Antrean berikutnya' : 'Antrean pada tanggal ini' }}</h3><p class="mt-1 text-sm text-slate-500">Menampilkan {{ $queues->count() }} dari {{ max(0, $activeQueueCount - ($activeQueue ? 1 : 0)) }} {{ $isToday ? 'antrean berikutnya' : 'antrean lainnya' }}.</p></div>
-                    <a href="{{ route('doctor.queues.index', ['date' => $date]) }}" class="shrink-0 text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Kelola semua</a>
+                    <a href="{{ route('doctor.queues.index', ['date' => $date]) }}" class="clinic-text-link shrink-0 text-sm font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Kelola semua</a>
                 </div>
                 <div class="divide-y divide-slate-100">
                     @forelse($queues as $queue)

@@ -3,10 +3,11 @@
 use App\Livewire\Forms\LoginForm;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.guest')] #[Title('Masuk')] class extends Component
 {
     public LoginForm $form;
 
@@ -55,7 +56,7 @@ new #[Layout('layouts.guest')] class extends Component
 
     <div class="my-5 flex items-center gap-3" aria-hidden="true">
         <span class="h-px flex-1 bg-slate-200"></span>
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">atau</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">atau</span>
         <span class="h-px flex-1 bg-slate-200"></span>
     </div>
     @endunless
@@ -64,7 +65,7 @@ new #[Layout('layouts.guest')] class extends Component
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input wire:model="form.email" id="email" class="mt-2 block w-full" type="email" name="email" required autofocus autocomplete="username" placeholder="nama@email.com" />
-            <x-input-error :messages="$errors->get('form.email')" class="mt-2" />
+            <x-input-error id="email-error" :messages="$errors->get('form.email')" class="mt-2" />
         </div>
 
         <div>
@@ -86,16 +87,16 @@ new #[Layout('layouts.guest')] class extends Component
                 </button>
             </div>
 
-            <x-input-error :messages="$errors->get('form.password')" class="mt-2" />
+            <x-input-error id="password-error" :messages="$errors->get('form.password')" class="mt-2" />
         </div>
 
         <div class="flex items-center justify-between gap-4">
             <label for="remember" class="inline-flex items-center">
-                <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-slate-300 text-clinic-500 focus:ring-clinic-500" name="remember">
+                <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-clinic-control text-clinic-500 focus:ring-clinic-500" name="remember">
                 <span class="ms-2 text-sm text-slate-600">Ingat saya</span>
             </label>
             @if (Route::has('password.request'))
-                <a class="text-sm font-bold text-clinic-600 hover:text-clinic-700" href="{{ route('password.request', $adminLogin ? ['portal' => 'admin'] : []) }}" wire:navigate>
+                <a class="clinic-text-link text-sm font-bold text-clinic-600 hover:text-clinic-700" href="{{ route('password.request', $adminLogin ? ['portal' => 'admin'] : []) }}" wire:navigate>
                     Lupa kata sandi?
                 </a>
             @endif
