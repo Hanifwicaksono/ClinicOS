@@ -14,6 +14,7 @@ use App\Models\PatientAllergy;
 use App\Models\Queue;
 use App\Models\Visit;
 use App\Services\AddonService;
+use App\Services\Edge\EdgeFileSync;
 use App\Services\VisitWorkflowService;
 use App\VisitStatus;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -126,7 +127,8 @@ class VisitController extends Controller
         $photoData = $photos[$photo] ?? null;
 
         abort_unless(is_array($photoData) && isset($photoData['path']), 404);
-        abort_unless(Storage::disk('local')->exists($photoData['path']), 404);
+        // On an Edge Node a photo taken at another branch is fetched from the cloud on first view.
+        abort_unless(Storage::disk('local')->exists($photoData['path']) || app(EdgeFileSync::class)->fetch($photoData['path']), 404);
 
         return Storage::disk('local')->response($photoData['path'], $photoData['name'] ?? null,
             ['Cache-Control' => 'private, no-store']);

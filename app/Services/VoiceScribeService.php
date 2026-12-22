@@ -9,6 +9,7 @@ use App\Models\Clinic;
 use App\Models\User;
 use App\Models\Visit;
 use App\Models\VoiceSession;
+use App\Services\Edge\EdgeConnectionState;
 use App\VisitStatus;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
@@ -21,6 +22,12 @@ class VoiceScribeService
     public function __construct(private AuditLogger $audit, private VoiceAudioStorage $audio) {}
 
     public function enabledFor(int $clinicId): bool
+    {
+        // The scribe calls an online provider, so an Edge Node that lost the internet offers no button that would fail.
+        return $this->configuredFor($clinicId) && ! (config('edge.enabled') && app(EdgeConnectionState::class)->wanOnline() === false);
+    }
+
+    public function configuredFor(int $clinicId): bool
     {
         if (! config('voice.enabled') || ! in_array((string) $clinicId, array_map('trim', config('voice.clinic_ids')), true)) {
             return false;

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\PatientBillFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,8 @@ class PatientBill extends Model
 {
     /** @use HasFactory<PatientBillFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $attributes = ['lock_version' => 0, 'review_required' => false];
 

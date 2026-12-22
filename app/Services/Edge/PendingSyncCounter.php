@@ -11,7 +11,9 @@ use Carbon\CarbonImmutable;
  */
 class PendingSyncCounter
 {
-    /** @return array{pending: int, conflict: int, failed: int, synced_today: int, oldest_pending_at: ?CarbonImmutable, last_synced_at: ?CarbonImmutable, is_stale: bool, needs_attention: bool} */
+    public function __construct(private EdgeConnectionState $connection) {}
+
+    /** @return array{pending: int, conflict: int, failed: int, oldest_pending_at: ?CarbonImmutable, last_synced_at: ?CarbonImmutable, is_stale: bool, needs_attention: bool} */
     public function forClinic(int $clinicId): array
     {
         $counts = EdgeSyncOperation::query()
@@ -20,20 +22,11 @@ class PendingSyncCounter
             ->groupBy('status')
             ->pluck('total', 'status');
 
-        $oldestPending = EdgeSyncOperation::query()
-            ->where('clinic_id', $clinicId)
-            ->whereIn('status', [EdgeSyncOperation::PENDING, EdgeSyncOperation::SENDING])
-            ->min('created_at');
+        // Only a node has unsent changes; on the cloud every write is already where it belongs.
+        $unsent = config('edge.enabled') ? EdgeSyncAgent::unsent()->where('clinic_id', $clinicId) : null;
+        $pending = $unsent ? $unsent->clone()->distinct()->count('row_uuid') : 0;
+        $oldestPending = $unsent?->min('created_at');
 
-        $lastSynced = EdgeSyncOperation::query()->where('clinic_id', $clinicId)->max('synced_at');
-
-        $syncedToday = EdgeSyncOperation::query()
-            ->where('clinic_id', $clinicId)
-            ->where('status', EdgeSyncOperation::SYNCED)
-            ->where('synced_at', '>=', now()->startOfDay())
-            ->count();
-
-        $pending = (int) ($counts[EdgeSyncOperation::PENDING] ?? 0) + (int) ($counts[EdgeSyncOperation::SENDING] ?? 0);
         $conflict = (int) ($counts[EdgeSyncOperation::CONFLICT] ?? 0);
         $failed = (int) ($counts[EdgeSyncOperation::FAILED] ?? 0);
         $oldestPendingAt = $oldestPending ? CarbonImmutable::parse($oldestPending) : null;
@@ -43,9 +36,8 @@ class PendingSyncCounter
             'pending' => $pending,
             'conflict' => $conflict,
             'failed' => $failed,
-            'synced_today' => $syncedToday,
             'oldest_pending_at' => $oldestPendingAt,
-            'last_synced_at' => $lastSynced ? CarbonImmutable::parse($lastSynced) : null,
+            'last_synced_at' => $this->connection->lastSyncedAt(),
             'is_stale' => $isStale,
             'needs_attention' => $conflict > 0 || $failed > 0 || $isStale,
         ];

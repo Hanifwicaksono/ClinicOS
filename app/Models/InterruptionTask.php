@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\InterruptionTaskFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class InterruptionTask extends Model
 {
     /** @use HasFactory<InterruptionTaskFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['clinical_assessment', 'patient_decision'];
 

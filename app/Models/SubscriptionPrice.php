@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\SubscriptionPriceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,8 @@ class SubscriptionPrice extends Model
 {
     /** @use HasFactory<SubscriptionPriceFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

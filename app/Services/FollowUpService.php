@@ -175,6 +175,7 @@ class FollowUpService
             $task->lock_version++;
             $task->save();
             $task->bookings()->attach($appointment);
+            $task->markSyncChanged();
             $this->event($task, $actor, 'book', $data, ['appointment_id' => $appointment->id]);
 
             return $appointment;
@@ -257,6 +258,7 @@ class FollowUpService
         $task->lock_version++;
         $task->save();
         $task->bookings()->syncWithoutDetaching([$appointment->id]);
+        $task->markSyncChanged();
         $this->event($task, $actor, $action, ['request_id' => (string) Str::uuid()], ['old_appointment_id' => $previous, 'appointment_id' => $appointment->id]);
     }
 

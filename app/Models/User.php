@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use App\Services\Realtime\AccessMutations;
 use App\UserAccountType;
 use Database\Factories\UserFactory;
@@ -34,6 +35,7 @@ class User extends Authenticatable implements MustVerifyEmail
         revokePermissionTo as private revokePermissionWithoutRevocation;
         syncPermissions as private syncPermissionsWithoutRevocation;
     }
+    use Syncable;
 
     protected $attributes = [
         'is_active' => true,
@@ -76,32 +78,43 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function assignRole(...$roles): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->assignRoleWithoutRevocation(...$roles));
+        return $this->changeAccess(fn () => $this->assignRoleWithoutRevocation(...$roles));
     }
 
     public function removeRole(...$roles): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->removeRoleWithoutRevocation(...$roles));
+        return $this->changeAccess(fn () => $this->removeRoleWithoutRevocation(...$roles));
     }
 
     public function syncRoles(...$roles): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->syncRolesWithoutRevocation(...$roles));
+        return $this->changeAccess(fn () => $this->syncRolesWithoutRevocation(...$roles));
     }
 
     public function givePermissionTo(...$permissions): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->givePermissionWithoutRevocation(...$permissions));
+        return $this->changeAccess(fn () => $this->givePermissionWithoutRevocation(...$permissions));
     }
 
     public function revokePermissionTo($permission): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->revokePermissionWithoutRevocation($permission));
+        return $this->changeAccess(fn () => $this->revokePermissionWithoutRevocation($permission));
     }
 
     public function syncPermissions(...$permissions): static
     {
-        return app(AccessMutations::class)->change($this, fn () => $this->syncPermissionsWithoutRevocation(...$permissions));
+        return $this->changeAccess(fn () => $this->syncPermissionsWithoutRevocation(...$permissions));
+    }
+
+    /**
+     * Role and permission links live in pivot tables, so the user row is marked for sync after they change.
+     */
+    private function changeAccess(\Closure $mutation): static
+    {
+        $result = app(AccessMutations::class)->change($this, $mutation);
+        $this->markSyncChanged();
+
+        return $result;
     }
 
     public function dashboardRouteName(): string

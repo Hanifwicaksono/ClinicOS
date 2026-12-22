@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['clinic_id', 'name', 'node_key', 'secret', 'is_active', 'last_seen_at'])]
+#[Fillable(['clinic_id', 'clinic_branch_id', 'name', 'node_key', 'secret', 'is_active', 'last_seen_at'])]
 #[Hidden(['secret'])]
 class EdgeNode extends Model
 {
@@ -23,5 +23,10 @@ class EdgeNode extends Model
     public function clinic(): BelongsTo
     {
         return $this->belongsTo(Clinic::class);
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(ClinicBranch::class, 'clinic_branch_id');
     }
 }

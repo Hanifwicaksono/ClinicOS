@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\Clinic;
 use App\Models\Patient;
 use App\Models\User;
-use App\Services\MedicalRecordNumberGenerator;
+use App\Services\DocumentNumberGenerator;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -78,7 +78,7 @@ class PatientSeeder extends Seeder
 
             if (str_starts_with($patient->medical_record_number, 'TEMP-')) {
                 $patient->update([
-                    'medical_record_number' => app(MedicalRecordNumberGenerator::class)->generate($patient),
+                    'medical_record_number' => app(DocumentNumberGenerator::class)->generate($patient),
                 ]);
             }
         }

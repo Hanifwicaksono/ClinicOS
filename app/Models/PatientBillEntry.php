@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\PatientBillEntryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class PatientBillEntry extends Model
 {
     /** @use HasFactory<PatientBillEntryFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $attributes = ['billed_delta_minor' => 0, 'paid_delta_minor' => 0, 'writeoff_delta_minor' => 0, 'cash_delta_minor' => 0];
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\PatientBillingDocumentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class PatientBillingDocument extends Model
 {
     /** @use HasFactory<PatientBillingDocumentFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $attributes = ['status' => 'ISSUED'];
 

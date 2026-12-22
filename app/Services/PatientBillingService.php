@@ -68,10 +68,11 @@ class PatientBillingService
             abort_unless($origin->clinic_id === $current->clinic_id && $origin->patient_id === $current->patient_id && Patient::withoutGlobalScopes()->where('clinic_id', $current->clinic_id)->whereKey($current->patient_id)->exists(), 409);
             $bill = PatientBill::query()->firstOrCreate(['root_appointment_id' => $origin->id], ['clinic_id' => $origin->clinic_id, 'patient_id' => $origin->patient_id, 'service_name' => $origin->service_name, 'original_basis_minor' => self::money($origin->service_price)]);
             if ($bill->bill_number === null) {
-                $bill->bill_number = 'BILL-'.$bill->clinic_id.'-'.str_pad((string) $bill->id, 8, '0', STR_PAD_LEFT);
+                $bill->bill_number = app(DocumentNumberGenerator::class)->forRow('BILL', $bill->clinic_id, $bill->id);
                 $bill->save();
             }
             $bill->appointments()->syncWithoutDetaching([$origin->id, $current->id]);
+            $bill->markSyncChanged();
 
             return $bill;
         }, 3);
@@ -83,6 +84,7 @@ class PatientBillingService
         if ($bill !== null) {
             abort_unless($new->clinic_id === $bill->clinic_id && $new->patient_id === $bill->patient_id, 409);
             $bill->appointments()->syncWithoutDetaching([$new->id]);
+            $bill->markSyncChanged();
         }
     }
 
@@ -767,7 +769,7 @@ class PatientBillingService
             'service_name' => $bill->service_name, 'lines' => $bill->clinicalReviews()->latest('id')->first()?->lines ?? [], 'kind' => $kind, 'amount_minor' => abs($entry->cash_delta_minor), 'cash_received_now_minor' => $entry->cash_delta_minor,
             'writeoff_now_minor' => $entry->writeoff_delta_minor, 'method' => $entry->cash_method, 'balances' => $balance, 'occurred_at' => $entry->occurred_at->toIso8601String(), 'timezone' => $bill->clinic->settings?->timezone ?? 'Asia/Jakarta'];
         $document = $bill->documents()->create(['clinic_id' => $bill->clinic_id, 'patient_bill_entry_id' => $entry->id, 'kind' => $kind, 'snapshot' => $snapshot, 'issued_at' => now()]);
-        $document->document_number = 'FIN-'.$bill->clinic_id.'-'.str_pad((string) $document->id, 8, '0', STR_PAD_LEFT);
+        $document->document_number = app(DocumentNumberGenerator::class)->forRow('FIN', $bill->clinic_id, $document->id);
         $document->save();
         $this->auditLogger->recordForClinic($bill->clinic, 'patient_bill.document_issued', $document, ['kind' => $kind, 'entry_id' => $entry->id], $actor);
 

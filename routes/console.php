@@ -15,3 +15,4 @@ Schedule::command('patients:queue-reminders')->everyMinute()->withoutOverlapping
 Schedule::command('voice:purge')->hourly()->withoutOverlapping();
 
 Schedule::command('edge:sync')->everyMinute()->withoutOverlapping()->when(fn (): bool => (bool) config('edge.enabled'));
+Schedule::command('edge:backup')->dailyAt('21:30')->withoutOverlapping()->when(fn (): bool => (bool) config('edge.enabled'));

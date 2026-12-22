@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\FollowUpFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,8 @@ class FollowUp extends Model
 {
     /** @use HasFactory<FollowUpFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $attributes = ['status' => 'OPEN', 'lock_version' => 0, 'review_required' => false];
 

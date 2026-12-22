@@ -3,204 +3,172 @@
 namespace App\Services\Edge;
 
 use App\Models\EdgeSyncOperation;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 /**
- * Sync Agent di Edge Node: mengirim backlog transaksi ke cloud secara
- * idempotent. Kiriman yang gagal dicoba ulang dengan jeda bertahap,
- * operasi yang macet di status SENDING dipulihkan otomatis.
+ * Sync Agent di Edge Node: mengirim baris yang diubah di PC cabang (dari sync_changes) ke cloud. Kiriman
+ * berbasis isi baris, jadi aman diulang; penanda `pushed_change_id` baru maju setelah cloud menjawab.
+ * Hasil yang perlu dicek petugas (konflik, ditolak) dicatat di edge_sync_operations untuk halaman Sinkronisasi.
  */
 class EdgeSyncAgent
 {
-    public function __construct(private EdgeConnectionState $connection) {}
+    /**
+     * Changes younger than this wait for the next run: an id is taken at insert but visible at commit, so a
+     * transaction still open may yet commit an id below the watermark.
+     */
+    public const SETTLE_SECONDS = 2;
 
-    /** @return array{recovered: int, sent: int, synced: int, conflicts: int, failed: int, retried: int, wan: bool|null} */
+    private const BATCH_SIZE = 200;
+
+    private const TIME_BUDGET_SECONDS = 20;
+
+    public function __construct(private EdgeConnectionState $connection, private SyncRowCodec $codec, private EdgeCloudClient $cloud, private EdgeFileSync $files) {}
+
+    /** @return array{sent: int, applied: int, conflicts: int, failed: int, files: int, wan: bool|null, error: string|null} */
     public function run(): array
     {
-        $stats = ['recovered' => $this->recoverStuckOperations(), 'sent' => 0, 'synced' => 0, 'conflicts' => 0, 'failed' => 0, 'retried' => 0, 'wan' => null];
-
-        $operations = $this->claimBatch();
-
-        if ($operations->isEmpty()) {
-            $stats['wan'] = $this->ping();
-
-            return $stats;
-        }
-
-        $stats['sent'] = $operations->count();
-        $body = json_encode(['operations' => $operations->map(fn (EdgeSyncOperation $operation) => [
-            'idempotency_key' => $operation->idempotency_key,
-            'entity_type' => $operation->entity_type,
-            'entity_id' => $operation->entity_id,
-            'action' => $operation->action,
-            'base_status' => $operation->base_status,
-            'target_status' => $operation->target_status,
-            'user_id' => $operation->user_id,
-            'payload' => $operation->payload,
-            'occurred_at' => $operation->created_at?->toIso8601String(),
-        ])->values()], JSON_THROW_ON_ERROR);
-
-        try {
-            $timestamp = now()->getTimestamp();
-            $response = Http::timeout(config('edge.http_timeout'))
-                ->withHeaders([
-                    'Accept' => 'application/json',
-                    'X-Edge-Node' => (string) config('edge.node_key'),
-                    'X-Edge-Timestamp' => (string) $timestamp,
-                    'X-Edge-Signature' => EdgeSignature::sign((string) config('edge.node_secret'), $timestamp, $body),
-                ])
-                ->withBody($body, 'application/json')
-                ->post(config('edge.cloud_url').'/edge-sync/push');
-        } catch (ConnectionException $exception) {
-            $this->connection->markWan(false);
-            $stats['retried'] = $this->retryLater($operations, 'WAN tidak tersedia: '.$exception->getMessage());
-            $stats['wan'] = false;
-
-            return $stats;
-        }
-
-        $this->connection->markWan(true);
-        $stats['wan'] = true;
-
-        if (! $response->successful()) {
-            $reason = match ($response->status()) {
-                401, 403 => 'Ditolak cloud: identitas atau tanda tangan Edge Node tidak valid.',
-                default => 'Cloud membalas HTTP '.$response->status().'.',
-            };
-            $stats['retried'] = $this->retryLater($operations, $reason);
-
-            return $stats;
-        }
-
-        $results = collect($response->json('results', []))->keyBy('idempotency_key');
-
-        foreach ($operations as $operation) {
-            $result = $results->get($operation->idempotency_key);
-
-            if ($result === null) {
-                $stats['retried'] += $this->retryLater(collect([$operation]), 'Cloud tidak mengembalikan hasil untuk operasi ini.');
-
-                continue;
-            }
-
-            match ($result['outcome'] ?? null) {
-                'applied', 'duplicate' => $this->markSynced($operation, $result, $stats),
-                'conflict' => $this->markConflict($operation, $result, $stats),
-                default => $this->markFailed($operation, $result, $stats),
-            };
-        }
-
-        $this->connection->markSynced();
+        $stats = $this->runOnce();
+        // Kept for the status page, which shows why a node that is online still does not sync.
+        EdgeState::put('push_error', $stats['error']);
 
         return $stats;
     }
 
-    /** Operasi yang tertahan di SENDING (mis. proses mati di tengah) dikembalikan ke PENDING. */
-    public function recoverStuckOperations(): int
+    /** @return array<string, mixed> */
+    private function runOnce(): array
     {
-        return EdgeSyncOperation::query()
-            ->where('status', EdgeSyncOperation::SENDING)
-            ->where('sending_started_at', '<', now()->subSeconds(config('edge.sending_timeout_seconds')))
-            ->update(['status' => EdgeSyncOperation::PENDING, 'available_at' => now(), 'last_error' => 'Dipulihkan setelah pengiriman terputus.']);
-    }
+        $stats = ['sent' => 0, 'applied' => 0, 'conflicts' => 0, 'failed' => 0, 'files' => 0, 'wan' => null, 'error' => null];
+        $startedAt = microtime(true);
 
-    /** @return Collection<int, EdgeSyncOperation> */
-    private function claimBatch(): Collection
-    {
-        return DB::transaction(function (): Collection {
-            $operations = EdgeSyncOperation::query()
-                ->where('status', EdgeSyncOperation::PENDING)
-                ->where(fn ($query) => $query->whereNull('available_at')->orWhere('available_at', '<=', now()))
-                ->orderBy('id')
-                ->limit(config('edge.batch_size'))
-                ->lockForUpdate()
-                ->get();
+        while (microtime(true) - $startedAt < self::TIME_BUDGET_SECONDS) {
+            $changes = self::unsent()->where('created_at', '<=', now()->subSeconds(self::SETTLE_SECONDS))->orderBy('id')->limit(self::BATCH_SIZE)->get();
 
-            if ($operations->isNotEmpty()) {
-                $claimed = ['status' => EdgeSyncOperation::SENDING, 'sending_started_at' => now()];
-                EdgeSyncOperation::query()->whereKey($operations->modelKeys())->update($claimed);
-
-                // Samakan model di memori dengan database, supaya perubahan
-                // berikutnya (mis. kembali ke PENDING) benar-benar tersimpan.
-                $operations->each(fn (EdgeSyncOperation $operation) => $operation->forceFill($claimed)->syncOriginal());
+            if ($changes->isEmpty()) {
+                break;
             }
 
-            return $operations;
-        });
-    }
+            $rows = $this->rows($changes);
 
-    /** @param Collection<int, EdgeSyncOperation> $operations */
-    private function retryLater(Collection $operations, string $reason): int
-    {
-        foreach ($operations as $operation) {
-            $attempts = $operation->attempts + 1;
-            $giveUp = $attempts >= config('edge.max_attempts');
+            try {
+                $response = $this->cloud->post('/edge-sync/push', ['rows' => $rows]);
+            } catch (ConnectionException) {
+                $this->connection->markWan(false);
+                $stats['wan'] = false;
 
-            $operation->update([
-                'attempts' => $attempts,
-                'status' => $giveUp ? EdgeSyncOperation::FAILED : EdgeSyncOperation::PENDING,
-                'available_at' => now()->addSeconds(min(900, 15 * (2 ** ($attempts - 1)))),
-                'sending_started_at' => null,
-                'last_error' => $reason,
-            ]);
+                return $stats;
+            }
+
+            $this->connection->markWan(true);
+            $stats['wan'] = true;
+
+            if (! $response->successful()) {
+                $stats['error'] = match ($response->status()) {
+                    401, 403 => 'Ditolak cloud: identitas atau tanda tangan Edge Node tidak valid.',
+                    default => $response->json('message') ?? 'Cloud membalas HTTP '.$response->status().'.',
+                };
+
+                return $stats;
+            }
+
+            DB::transaction(function () use ($response, $changes, &$stats): void {
+                foreach ($response->json('results', []) as $result) {
+                    $this->record($result, $changes, $stats);
+                }
+
+                EdgeState::put('pushed_change_id', (int) $changes->last()->id);
+            });
+
+            $stats['sent'] += count($rows);
+            $this->connection->markSynced();
+
+            if ($changes->count() < self::BATCH_SIZE) {
+                break;
+            }
         }
 
-        return $operations->count();
+        // Photos go after the rows naming them, which the cloud checks before it stores a file.
+        $stats['files'] = $this->files->uploadPending();
+
+        return $stats;
     }
 
-    private function markSynced(EdgeSyncOperation $operation, array $result, array &$stats): void
+    /**
+     * Changes of this node not yet accepted by the cloud. Cloud-owned tables never travel up.
+     */
+    public static function unsent(): Builder
     {
-        $operation->update([
-            'status' => EdgeSyncOperation::SYNCED,
-            'attempts' => $operation->attempts + 1,
+        $writable = array_keys(array_filter(SyncRegistry::TABLES, fn (string $owner): bool => $owner !== SyncRegistry::OWNER_CLOUD));
+
+        return DB::table('sync_changes')
+            ->where('id', '>', (int) EdgeState::get('pushed_change_id', 0))
+            ->whereIn('table_name', $writable);
+    }
+
+    /**
+     * One travelling row per changed row, with the values its columns had before the first unsent change.
+     *
+     * @param  Collection<int, object>  $changes
+     * @return list<array<string, mixed>>
+     */
+    private function rows(Collection $changes): array
+    {
+        return $changes->groupBy(fn (object $change): string => $change->table_name.'|'.$change->row_uuid)
+            ->map(function (Collection $rowChanges): array {
+                $first = $rowChanges->first();
+                $row = DB::table($first->table_name)->where('uuid', $first->row_uuid)->first();
+
+                if ($row === null) {
+                    return $this->codec->deletion($first->table_name, $first->row_uuid);
+                }
+
+                // A row created in this batch, or before the watermark but unknown to the cloud, travels whole.
+                $previous = [];
+
+                foreach ($rowChanges as $change) {
+                    if ($change->previous === null) {
+                        $previous = null;
+
+                        break;
+                    }
+
+                    $previous += json_decode($change->previous, true);
+                }
+
+                return [...$this->codec->encode($first->table_name, $row), 'previous' => $previous === null ? null : $this->codec->encodeValues($first->table_name, $previous)];
+            })->values()->all();
+    }
+
+    /**
+     * @param  array{table: string, uuid: string, outcome: string, message: string|null}  $result
+     * @param  Collection<int, object>  $changes
+     * @param  array{applied: int, conflicts: int, failed: int}  $stats
+     */
+    private function record(array $result, Collection $changes, array &$stats): void
+    {
+        if ($result['outcome'] === 'applied') {
+            $stats['applied']++;
+
+            return;
+        }
+
+        $conflict = $result['outcome'] === 'conflict';
+        $stats[$conflict ? 'conflicts' : 'failed']++;
+        $change = $changes->first(fn (object $change): bool => $change->table_name === $result['table'] && $change->row_uuid === $result['uuid']);
+
+        EdgeSyncOperation::query()->create([
+            'clinic_id' => $change?->clinic_id ?? DB::table('clinics')->value('id'),
+            'idempotency_key' => (string) Str::uuid(),
+            'entity_type' => $result['table'],
+            'entity_id' => (int) DB::table($result['table'])->where('uuid', $result['uuid'])->value('id'),
+            'action' => 'sync',
+            'payload' => ['uuid' => $result['uuid'], 'columns' => $result['columns'] ?? []],
+            'status' => $conflict ? EdgeSyncOperation::CONFLICT : EdgeSyncOperation::FAILED,
+            'last_error' => $result['message'],
             'synced_at' => now(),
-            'cloud_status' => $result['cloud_status'] ?? $operation->target_status,
-            'sending_started_at' => null,
-            'last_error' => null,
         ]);
-        $stats['synced']++;
-    }
-
-    private function markConflict(EdgeSyncOperation $operation, array $result, array &$stats): void
-    {
-        $operation->update([
-            'status' => EdgeSyncOperation::CONFLICT,
-            'attempts' => $operation->attempts + 1,
-            'cloud_status' => $result['cloud_status'] ?? null,
-            'sending_started_at' => null,
-            'last_error' => $result['message'] ?? 'Status di cloud berbeda dengan Edge.',
-        ]);
-        $stats['conflicts']++;
-    }
-
-    private function markFailed(EdgeSyncOperation $operation, array $result, array &$stats): void
-    {
-        $operation->update([
-            'status' => EdgeSyncOperation::FAILED,
-            'attempts' => $operation->attempts + 1,
-            'sending_started_at' => null,
-            'last_error' => $result['message'] ?? 'Operasi ditolak cloud.',
-        ]);
-        $stats['failed']++;
-    }
-
-    private function ping(): ?bool
-    {
-        if (config('edge.cloud_url') === '') {
-            return null;
-        }
-
-        try {
-            $online = Http::timeout(config('edge.http_timeout'))->get(config('edge.cloud_url').'/up')->successful();
-        } catch (ConnectionException) {
-            $online = false;
-        }
-
-        $this->connection->markWan($online);
-
-        return $online;
     }
 }

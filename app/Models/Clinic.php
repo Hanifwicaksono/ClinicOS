@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\ClinicFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,8 @@ class Clinic extends Model
 {
     /** @use HasFactory<ClinicFactory> */
     use HasFactory;
+
+    use Syncable;
 
     public const RESERVED_SUBDOMAINS = ['www', 'admin', 'api', 'mail', 'platform'];
 

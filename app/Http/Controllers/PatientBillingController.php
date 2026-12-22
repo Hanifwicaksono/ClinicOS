@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Appointment;
+use App\Models\EdgeNode;
 use App\Models\IssuedPrescription;
 use App\Models\PatientBill;
 use App\Models\PatientBillingDocument;
@@ -206,8 +207,11 @@ class PatientBillingController extends Controller
         abort_unless($actor->is_active && $actor->clinic_id !== null && $actor->hasAnyRole(['Clinic Admin', 'Receptionist']) && $actor->can('appointment.update'), 403);
         $closings = PatientCashClosing::query()->where('clinic_id', $actor->clinic_id)->latest('id')->paginate(20);
         $previous = PatientCashClosing::query()->where('clinic_id', $actor->clinic_id)->where('status', 'APPROVED')->latest('id')->first();
+        // Cash taken at a branch PC counts only once its rows arrive; a quiet PC means a closing may miss it.
+        $staleNodes = config('edge.enabled') ? collect() : EdgeNode::query()->with('branch:id,name')->where('clinic_id', $actor->clinic_id)->where('is_active', true)
+            ->where(fn ($query) => $query->whereNull('last_seen_at')->orWhere('last_seen_at', '<', now()->subMinutes(10)))->get();
 
-        return view('patient-billing.closings', compact('closings', 'previous'));
+        return view('patient-billing.closings', compact('closings', 'previous', 'staleNodes'));
     }
 
     public function close(Request $request, PatientBillingService $service): RedirectResponse|JsonResponse

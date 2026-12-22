@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Clinic;
 use App\Models\Doctor;
 use App\Models\DoctorAbsence;
+use App\Models\DoctorAbsenceContact;
 use App\Models\DoctorSchedule;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -160,7 +161,7 @@ class DoctorAvailabilityService
 
                 return;
             }
-            $id = DB::table('doctor_absence_contacts')->insertGetId(['doctor_absence_id' => $absence->id, 'appointment_id' => $appointment->id, 'actor_user_id' => $actor->id, 'request_id' => $requestId, 'note' => $note, 'created_at' => now(), 'updated_at' => now()]);
+            $id = DoctorAbsenceContact::query()->create(['doctor_absence_id' => $absence->id, 'appointment_id' => $appointment->id, 'actor_user_id' => $actor->id, 'request_id' => $requestId, 'note' => $note])->id;
             $this->auditLogger->recordForClinic($clinic, 'doctor_absence.contacted', $absence, ['contact_id' => $id, 'appointment_id' => $appointment->id], $actor);
         }, 3);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\DoctorAbsenceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class DoctorAbsence extends Model
 {
     /** @use HasFactory<DoctorAbsenceFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['request_id', 'request_fingerprint'];
 

@@ -22,6 +22,7 @@ use App\Models\VisitContinuation;
 use App\Models\VisitResumeReservation;
 use App\Models\VisitWorkflowEvent;
 use App\QueueStatus;
+use App\Services\Edge\EdgeFileSync;
 use App\VisitStatus;
 use Carbon\CarbonImmutable;
 use DomainException;
@@ -339,6 +340,7 @@ class VisitWorkflowService
             }
 
             DB::afterRollBack(fn () => Storage::disk('local')->delete($path));
+            EdgeFileSync::queueUpload($path);
 
             $photos[] = ['path' => $path, 'name' => $photo->getClientOriginalName()];
         }
@@ -409,7 +411,7 @@ class VisitWorkflowService
             $record->prescription()->delete();
         } else {
             $prescription = $record->prescription()->updateOrCreate([], ['notes' => $data['prescription_notes'] ?? null]);
-            $prescription->items()->delete();
+            $prescription->items()->get()->each->delete();
             foreach ($items as $index => $item) {
                 $prescription->items()->create([
                     ...Arr::only($item, ['medicine_name', 'dosage', 'frequency', 'quantity', 'unit', 'instructions']),
@@ -514,11 +516,9 @@ class VisitWorkflowService
                 }
                 if ($queue->doctor_schedule_id !== $schedule->id || ! $queue->queue_date->isSameDay($today)) {
                     app(BookingService::class)->rememberQueueNumber($queue);
-                    $number = app(BookingService::class)->nextQueueNumber($locked->clinic, $schedule, $today);
+                    $queue->fill(app(BookingService::class)->nextQueueNumber($locked->clinic, $schedule, $today));
                     $queue->doctor_schedule_id = $schedule->id;
                     $queue->queue_date = $today;
-                    $queue->queue_number = $number;
-                    $queue->display_number = sprintf('%s-%03d', Str::upper($locked->clinic->settings?->queue_prefix ?? 'A'), $number);
                 }
                 $queue->status = QueueStatus::InProgress;
                 $queue->pause_holds_slot = false;
@@ -710,7 +710,7 @@ class VisitWorkflowService
                 'summary' => [...Arr::only($data['summary'], ['context', 'allergies', 'medications', 'handoff_goal']), 'critical_allergies' => $source->patient->criticalAllergies()->get()->map(fn ($allergy): array => ['substance' => $allergy->substance, 'reaction' => $allergy->reaction, 'severity' => $allergy->severity->label(), 'requires_review' => $allergy->lineage_id === null])->all()], 'allergy_version_snapshot' => $data['allergy_version'], 'source_record_version' => $source->medicalRecord->lock_version,
                 'requested_by_user_id' => $actor->id, 'patient_consented_at' => now(), 'patient_consent_note' => $data['patient_consent_note'], 'expires_at' => $expires->utc(),
                 'request_id' => $data['request_id'], 'request_fingerprint' => $this->careFingerprint($source, $actor, 'handoff.request', $data)]);
-            $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->update(['status' => 'WAITING_DOCTOR']);
+            $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->get()->each->update(['status' => 'WAITING_DOCTOR']);
             $this->recordCareEvent($source, $actor, 'handoff.request', $data, $source->status, ['handoff_id' => $handoff->id]);
             $this->notificationService->careWorkflow($source, $receiver->user, 'handoff_requested', $handoff->id);
 
@@ -744,7 +744,7 @@ class VisitWorkflowService
                 $this->assertHandoffSnapshotCurrent($locked);
                 $locked->accepted_at = now();
                 $locked->status = 'ACCEPTED';
-                $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->update(['status' => 'IN_PROGRESS']);
+                $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->get()->each->update(['status' => 'IN_PROGRESS']);
             } elseif (in_array($action, ['decline', 'cancel'], true)) {
                 if (blank($data['reason'] ?? null)) {
                     throw ValidationException::withMessages(['reason' => 'Alasan klinis keputusan wajib dicatat.']);
@@ -768,7 +768,7 @@ class VisitWorkflowService
                     $locked->cancelled_at = now();
                     $locked->cancellation_reason = $data['reason'];
                 }
-                $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->update(['status' => $action === 'decline' ? 'WAITING_DOCTOR' : 'WAITING_PATIENT']);
+                $source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->get()->each->update(['status' => $action === 'decline' ? 'WAITING_DOCTOR' : 'WAITING_PATIENT']);
             } else {
                 abort(404);
             }

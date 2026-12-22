@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\CaseLeadAssignmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class CaseLeadAssignment extends Model
 {
     /** @use HasFactory<CaseLeadAssignmentFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['verification_evidence', 'revocation_reason', 'request_id', 'request_fingerprint'];
 

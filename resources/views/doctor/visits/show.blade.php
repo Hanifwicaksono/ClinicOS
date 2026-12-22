@@ -3,7 +3,7 @@
     $record = $visit->medicalRecord;
     $isInterrupted = $visit->status === \App\VisitStatus::Interrupted;
     $isFinal = $record->status === \App\MedicalRecordStatus::Final;
-    $ignoredRevisionKeys = ['id', 'medical_record_id', 'prescription_id', 'created_at', 'updated_at', 'sort_order'];
+    $ignoredRevisionKeys = ['id', 'uuid', 'medical_record_id', 'prescription_id', 'created_at', 'updated_at', 'sort_order'];
     $normalizeRevisionSnapshot = function (mixed $value) use (&$normalizeRevisionSnapshot, $ignoredRevisionKeys): mixed {
         if (! is_array($value)) {
             return $value;
@@ -49,11 +49,15 @@
     @if(in_array($visit->status,[\App\VisitStatus::Paused,\App\VisitStatus::Interrupted],true))
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4"><div><p class="font-extrabold text-amber-950">{{ $visit->status->label() }}</p><p class="mt-1 text-sm text-amber-900">{{ $isInterrupted ? 'Finalisasi dokumentasi interupsi tidak menyelesaikan pelayanan.' : 'Buka kelanjutan pelayanan untuk melanjutkan pemeriksaan ini.' }}</p></div><a class="clinic-button-secondary" href="{{ route('care-continuity.show',$visit) }}">{{ $isInterrupted ? 'Kelola kelanjutan' : 'Lanjutkan pemeriksaan' }}</a></div>
     @endif
-    @if(app(\App\Services\VoiceScribeService::class)->enabledFor($visit->clinic_id) && $visit->doctor->user_id === auth()->id())
-        <details class="rme-voice-disclosure clinic-disclosure mb-4" data-rme-voice-disclosure>
-            <summary class="flex flex-wrap items-center justify-between gap-2"><span>Asistensi AI &amp; mikrofon</span><span data-rme-voice-status class="text-xs font-normal text-slate-500" role="status" aria-live="polite">Memuat status…</span></summary>
-            @include('doctor.visits.voice-panel')
-        </details>
+    @if($visit->doctor->user_id === auth()->id())
+        @if(app(\App\Services\VoiceScribeService::class)->enabledFor($visit->clinic_id))
+            <details class="rme-voice-disclosure clinic-disclosure mb-4" data-rme-voice-disclosure>
+                <summary class="flex flex-wrap items-center justify-between gap-2"><span>Asistensi AI &amp; mikrofon</span><span data-rme-voice-status class="text-xs font-normal text-slate-500" role="status" aria-live="polite">Memuat status…</span></summary>
+                @include('doctor.visits.voice-panel')
+            </details>
+        @elseif(app(\App\Services\VoiceScribeService::class)->configuredFor($visit->clinic_id))
+            <p class="mb-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600" data-rme-voice-offline>Asistensi AI &amp; mikrofon butuh internet. Tersedia lagi saat PC cabang tersambung; pencatatan manual tetap bisa dipakai.</p>
+        @endif
     @endif
     <div class="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <form method="POST" enctype="multipart/form-data" action="{{ $isFinal ? route('doctor.visits.correct', $visit) : route('doctor.visits.save', $visit) }}" class="rme-workspace min-w-0 space-y-4" x-data="{

@@ -5,6 +5,8 @@ use App\Http\Middleware\EnsureClinicOwner;
 use App\Http\Middleware\EnsureOnboardingComplete;
 use App\Http\Middleware\EnsureSubscriptionWritable;
 use App\Http\Middleware\RefreshRealtimeSession;
+use App\Http\Middleware\RejectCloudOwnedWritesOnEdge;
+use App\Http\Middleware\RejectEdgeBranchWritesOnCloud;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
@@ -28,7 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
         $middleware->trustHosts();
-        $middleware->validateCsrfTokens(except: ['payments/doku/notification', 'edge-sync/push']);
+        $middleware->validateCsrfTokens(except: ['payments/doku/notification', 'edge-sync/*']);
         $middleware->redirectGuestsTo(fn (Request $request): string => route($request->is(
             'admin/*', 'doctor/*', 'receptionist/*', 'platform/*', 'onboarding/*', 'subscription/*', 'queues/*'
         ) ? 'admin.login' : 'login'));
@@ -38,6 +40,8 @@ return Application::configure(basePath: dirname(__DIR__))
             AuthenticateSession::class,
             RefreshRealtimeSession::class,
             SecurityHeaders::class,
+            RejectCloudOwnedWritesOnEdge::class,
+            RejectEdgeBranchWritesOnCloud::class,
         ]);
 
         $middleware->alias([

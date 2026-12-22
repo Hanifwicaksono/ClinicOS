@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\FollowUpEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class FollowUpEvent extends Model
 {
     /** @use HasFactory<FollowUpEventFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['details', 'reason', 'request_id', 'request_fingerprint'];
 

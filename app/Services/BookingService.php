@@ -8,6 +8,7 @@ use App\Models\AppointmentReplacement;
 use App\Models\Clinic;
 use App\Models\ClinicBranch;
 use App\Models\DoctorSchedule;
+use App\Models\EdgeNode;
 use App\Models\FollowUp;
 use App\Models\Patient;
 use App\Models\Queue;
@@ -29,7 +30,7 @@ use Illuminate\Validation\ValidationException;
 class BookingService
 {
     public function __construct(
-        private MedicalRecordNumberGenerator $medicalRecordNumberGenerator,
+        private DocumentNumberGenerator $documentNumberGenerator,
         private AuditLogger $auditLogger,
         private ClinicNotificationService $notificationService,
         private SubscriptionService $subscriptionService,
@@ -168,22 +169,20 @@ class BookingService
             }
 
             $queueNumber = $this->nextQueueNumber($clinic, $schedule, $appointmentDate);
-            $queuePrefix = Str::upper($clinic->settings?->queue_prefix ?? 'A');
 
             $appointment->queue()->create([
                 'clinic_id' => $clinic->id,
                 'doctor_id' => $schedule->doctor_id,
                 'doctor_schedule_id' => $schedule->id,
                 'queue_date' => $appointmentDate->toDateString(),
-                'queue_number' => $queueNumber,
-                'display_number' => sprintf('%s-%03d', $queuePrefix, $queueNumber),
+                ...$queueNumber,
                 'status' => QueueStatus::Booked,
             ]);
 
             $this->auditLogger->recordForClinic($clinic, 'appointment.created', $appointment, [
                 'source' => $source,
                 'appointment_date' => $appointmentDate->toDateString(),
-                'queue_number' => $queueNumber,
+                'queue_number' => $queueNumber['queue_number'],
             ], $actor);
             $this->notificationService->appointmentStatusChanged($appointment, AppointmentStatus::Booked);
 
@@ -225,21 +224,46 @@ class BookingService
         }, 3);
     }
 
-    /** The caller holds the clinic lock so counters and queues commit together. */
-    public function nextQueueNumber(Clinic $clinic, DoctorSchedule $schedule, CarbonImmutable $date): int
+    /**
+     * The caller holds the clinic lock so counters and queues commit together.
+     *
+     * @return array{queue_number: int, number_series: string, display_number: string}
+     */
+    public function nextQueueNumber(Clinic $clinic, DoctorSchedule $schedule, CarbonImmutable $date): array
     {
-        $scope = ['clinic_id' => $clinic->id, 'doctor_id' => $schedule->doctor_id, 'doctor_schedule_id' => $schedule->id, 'queue_date' => $date->toDateString()];
-        $last = max((int) DB::table('queue_number_counters')->where($scope)->value('last_number'), (int) DB::table('queues')->where(Arr::except($scope, ['queue_date']))->whereDate('queue_date', $scope['queue_date'])->max('queue_number'));
-        DB::table('queue_number_counters')->updateOrInsert($scope, ['last_number' => $last + 1]);
+        [$series, $prefix] = $this->queueSeries($clinic, $schedule);
+        $scope = ['clinic_id' => $clinic->id, 'doctor_id' => $schedule->doctor_id, 'doctor_schedule_id' => $schedule->id, 'queue_date' => $date->toDateString(), 'number_series' => $series];
+        $next = $this->lastQueueNumber($scope) + 1;
+        DB::table('queue_number_counters')->updateOrInsert($scope, ['last_number' => $next]);
 
-        return $last + 1;
+        return ['queue_number' => $next, 'number_series' => $series, 'display_number' => sprintf('%s-%03d', $prefix, $next)];
     }
 
     public function rememberQueueNumber(Queue $queue): void
     {
-        $scope = ['clinic_id' => $queue->clinic_id, 'doctor_id' => $queue->doctor_id, 'doctor_schedule_id' => $queue->doctor_schedule_id, 'queue_date' => $queue->queue_date->toDateString()];
-        $last = max((int) DB::table('queue_number_counters')->where($scope)->value('last_number'), (int) DB::table('queues')->where(Arr::except($scope, ['queue_date']))->whereDate('queue_date', $scope['queue_date'])->max('queue_number'));
-        DB::table('queue_number_counters')->updateOrInsert($scope, ['last_number' => $last]);
+        $scope = ['clinic_id' => $queue->clinic_id, 'doctor_id' => $queue->doctor_id, 'doctor_schedule_id' => $queue->doctor_schedule_id, 'queue_date' => $queue->queue_date->toDateString(), 'number_series' => $queue->number_series ?? ''];
+        DB::table('queue_number_counters')->updateOrInsert($scope, ['last_number' => $this->lastQueueNumber($scope)]);
+    }
+
+    /** @param array{clinic_id: int, doctor_id: int, doctor_schedule_id: int, queue_date: string, number_series: string} $scope */
+    private function lastQueueNumber(array $scope): int
+    {
+        return max((int) DB::table('queue_number_counters')->where($scope)->value('last_number'), (int) Queue::query()->where(Arr::except($scope, ['queue_date']))->whereDate('queue_date', $scope['queue_date'])->max('queue_number'));
+    }
+
+    /**
+     * Queue series and display prefix. While a branch runs an Edge Node, walk-ins are numbered there, so
+     * bookings the cloud takes for that branch get their own series (B-001) and never share a number.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function queueSeries(Clinic $clinic, DoctorSchedule $schedule): array
+    {
+        $prefix = Str::upper($clinic->settings?->queue_prefix ?? 'A');
+        $branchRunsEdge = ! config('edge.enabled') && $schedule->clinic_branch_id !== null
+            && EdgeNode::query()->where('clinic_branch_id', $schedule->clinic_branch_id)->where('is_active', true)->exists();
+
+        return $branchRunsEdge ? ['online', $prefix === 'B' ? 'O' : 'B'] : ['', $prefix];
     }
 
     public function reservedCapacity(Clinic $clinic, DoctorSchedule $schedule, CarbonImmutable $date): int
@@ -472,7 +496,7 @@ class BookingService
         $handoff = VisitContinuation::query()->where('clinic_id', $appointment->clinic_id)->where('target_appointment_id', $appointment->id)->lockForUpdate()->first();
         if ($handoff !== null && $handoff->status === 'BOOKED' && $handoff->to_visit_id === null) {
             $handoff->forceFill(['target_appointment_id' => null, 'status' => 'ACCEPTED', 'lock_version' => $handoff->lock_version + 1])->save();
-            $handoff->source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->update(['status' => 'WAITING_PATIENT']);
+            $handoff->source->interruptionTasks()->where('kind', 'CARE')->whereNotIn('status', ['RESOLVED', 'CANCELLED'])->get()->each->update(['status' => 'WAITING_PATIENT']);
             $this->auditLogger->recordForClinic($appointment->clinic, 'care_continuation.booking_released', $handoff, ['appointment_id' => $appointment->id], $actor);
         }
     }
@@ -556,7 +580,7 @@ class BookingService
             'is_active' => true,
         ]);
         $patient->update([
-            'medical_record_number' => $this->medicalRecordNumberGenerator->generate($patient),
+            'medical_record_number' => $this->documentNumberGenerator->generate($patient),
         ]);
 
         $this->auditLogger->recordForClinic($clinic, 'patient.created', $patient, [

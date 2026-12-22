@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\ClinicBranchFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,6 +18,8 @@ class ClinicBranch extends Model
     /** @use HasFactory<ClinicBranchFactory> */
     use HasFactory;
 
+    use Syncable;
+
     protected function casts(): array
     {
         return [
@@ -30,7 +33,23 @@ class ClinicBranch extends Model
             if (blank($branch->slug)) {
                 $branch->slug = static::availableSlug($branch->clinic_id, $branch->name);
             }
+
+            if (blank($branch->code)) {
+                $branch->code = static::nextCode($branch->clinic_id);
+            }
         });
+    }
+
+    /**
+     * The next unused branch code of a clinic (C1, C2, ...). It goes into numbers printed by the branch's Edge Node, so it never changes.
+     */
+    public static function nextCode(int $clinicId): string
+    {
+        $highest = static::query()->where('clinic_id', $clinicId)->pluck('code')
+            ->map(fn (?string $code): int => (int) substr((string) $code, 1))
+            ->max() ?? 0;
+
+        return 'C'.($highest + 1);
     }
 
     /**
@@ -73,6 +92,11 @@ class ClinicBranch extends Model
     public function clinic(): BelongsTo
     {
         return $this->belongsTo(Clinic::class);
+    }
+
+    public function edgeNodes(): HasMany
+    {
+        return $this->hasMany(EdgeNode::class);
     }
 
     public function doctorSchedules(): HasMany

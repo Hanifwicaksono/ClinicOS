@@ -71,7 +71,7 @@ class PrescriptionIssuanceService
                 'issued_by_user_id' => $actor->id, 'record_version' => $record->lock_version, 'version_number' => ($previous?->version_number ?? 0) + 1, 'supersedes_id' => $previous?->id,
                 'snapshot' => $snapshot, 'snapshot_hash' => $this->snapshotDigest($snapshot), 'revision_reason' => $data['revision_reason'] ?? null, 'issued_at' => now(),
                 'released_at' => $released ? now() : null, 'released_by_user_id' => $released ? $actor->id : null, 'request_id' => $data['request_id'], 'request_fingerprint' => $fingerprint]);
-            $document->document_number = 'RX-'.$source->clinic_id.'-'.str_pad((string) $document->id, 8, '0', STR_PAD_LEFT);
+            $document->document_number = app(DocumentNumberGenerator::class)->forRow('RX', $source->clinic_id, $document->id);
             $document->save();
             $this->auditLogger->recordForClinic($source->clinic, 'prescription.issued', $document, ['visit_id' => $source->id, 'record_version' => $record->lock_version, 'supersedes_id' => $previous?->id, 'released' => $released], $actor);
 

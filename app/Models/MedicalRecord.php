@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\MedicalRecordStatus;
+use App\Models\Concerns\Syncable;
 use Database\Factories\MedicalRecordFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,8 @@ class MedicalRecord extends Model
 {
     /** @use HasFactory<MedicalRecordFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

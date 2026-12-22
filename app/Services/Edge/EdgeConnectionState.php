@@ -28,6 +28,13 @@ class EdgeConnectionState
         return Cache::get('edge.wan_online');
     }
 
+    public function lastSyncedAt(): ?CarbonImmutable
+    {
+        $value = Cache::get('edge.last_sync_at');
+
+        return $value ? CarbonImmutable::parse($value) : null;
+    }
+
     public function lastContactAt(): ?CarbonImmutable
     {
         $value = Cache::get('edge.wan_contact_at');

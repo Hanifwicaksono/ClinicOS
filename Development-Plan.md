@@ -1,141 +1,234 @@
-# ClinicOS — Plan Sprint: Aksesibilitas, Review Final, dan Responsivitas
+# ClinicOS — Plan: Offline-First dengan Edge Node per Cabang
 
-- Tanggal: 15 Desember 2026
-- Status: **Fase 1, 2, dan 3 selesai dan di-merge ke `main` (16 Des 2026).** Bukti: `qa-audit/release-a11y/CHECKLIST.md` dan `REPORT.md`. Sisa: uji pembaca layar (NVDA) dan ponsel sungguhan belum dilakukan.
-- Pelaksana: satu orang. Tidak ada langkah yang menunggu orang lain; review Vioni, hasil audit desain, dan acceptance BA diganti checklist + bukti yang bisa diperiksa ulang (bagian 6).
-- Rencana sebelumnya (komponen Owner Report & Receipt) tersimpan di riwayat git file ini.
+- Tanggal: 22 Desember 2026
+- Status: **Fase 0 dikerjakan di branch `offline/fase-0` (22 Des 2026): 0.1–0.5 selesai (Domi setuju). Fase 1 (1.1–1.4), Fase 2 (2.1–2.4), Fase 3 (3.1–3.3), Fase 4 (4.1–4.2), Fase 5 (5.1–5.3, 5.5; 5.4 sebagian) selesai di branch yang sama. Fase 6: S1–S6 sudah punya test otomatis; checklist uji lapangan dan panduan staf ada di `installer/edge-windows/`. Uji di PC sungguhan belum dilakukan. Tutup kas hanya di cloud (diputuskan 22 Des 2026). Cakupan tarik: seluruh klinik (keputusan 8.2). Outbox aksi Domi sudah diganti kiriman baris.**
+- Acuan: PRD 11.4 (Offline-First), PRD 5 (batasan offline: data medis hanya di server lokal milik klinik, bukan laptop pribadi dokter).
+- Rencana sebelumnya (aksesibilitas dan responsivitas, selesai 16 Des 2026) tersimpan di riwayat git file ini.
 
-## 1. Tujuan dan urutan
+## 1. Tujuan
 
-| Fase | Tugas sprint | Hasil |
+Saat internet klinik mati, cabang tetap bisa melayani pasien dari awal sampai akhir: daftar pasien, booking walk-in, antrean, pemeriksaan dan rekam medis, resep, tagihan, dan pembayaran tunai. Begitu internet kembali, semua data tersinkron ke cloud tanpa duplikat dan tanpa kerja manual.
+
+Pengguna sasarannya bukan orang teknis. Karena itu staf tidak perlu tahu sedang online atau offline, dan pemasangan cukup lewat satu installer.
+
+## 2. Keputusan yang sudah diambil (22 Des 2026)
+
+| No | Keputusan | Alasan |
 | --- | --- | --- |
-| 1 | Implementasi aksesibilitas komponen Blade | Fokus, kontras, label/error, dan loading/disabled beres di komponen inti |
-| 2 | Usability & accessibility review final | Laporan audit semua halaman; temuan prioritas tinggi sudah diperbaiki |
-| 3 | Perbaikan responsivitas Staff & Patient Web | Alur utama nyaman di smartphone/tablet, desktop tidak berubah |
+| K1 | **Modul yang harus jalan offline:** meja depan (pasien, booking walk-in, antrean), rekam medis dokter (RME, resep), tagihan dan pembayaran tunai | Satu kunjungan bisa selesai tanpa internet |
+| K2 | **Satu Edge Node per cabang.** Edge menyimpan data cabangnya ditambah data bersama klinik (pasien, staf, layanan) | Sesuai fitur multi-cabang yang sudah ada |
+| K3 | **Pendekatannya Edge Node, bukan PWA.** PC lokal menjalankan ClinicOS yang sama dengan database lokal. Fondasi dari Domi (`edge-sync`) dilanjutkan | Pilihan termudah untuk pengguna non-teknis: UI tidak ditulis ulang, data medis tidak tersimpan di perangkat pribadi (PRD 5) |
+| K4 | **Staf cabang selalu bekerja lewat Edge** (alamat lokal). Cloud diperbarui di latar. Owner yang mengakses dari luar klinik dan pasien tetap memakai cloud | Internet mati tidak terasa dan tidak ada yang perlu diganti. Data cabang punya satu penulis utama, jadi konflik jarang terjadi |
+| K5 | **Nomor permanen memuat kode cabang.** Contoh: `RM-0001-C2-000123`, `BILL-0001-C2-00000045` | Nomor tidak bentrok dan tidak berubah setelah dicetak |
+| K6 | **Seri nomor antrean dibedakan.** Booking online dari cloud memakai prefiks sendiri (mis. `B-001`), walk-in di Edge memakai prefiks cabang (mis. `A-001`) | Nomor tetap tampil saat booking online (PRD PUBLIC-7) |
+| K7 | **Edge berjalan di PC Windows milik klinik**, dipasang lewat installer/skrip satu langkah | Perangkat yang umum dimiliki klinik |
 
-Urutannya 1 → 2 → 3. Temuan layout dari Fase 2 masuk ke Fase 3. Setelah Fase 3, pemeriksaan otomatis Fase 2 dijalankan ulang.
+## 3. Kondisi saat ini (dicek 22 Des 2026)
 
-**Acuan:** WCAG 2.2 level AA. Kontras teks minimal 4,5:1 (teks besar 3:1), batas kontrol 3:1. Target sentuh proyek 44 px (`min-h-11`, sudah jadi pola); batas minimum WCAG 24 px.
+### Sudah ada dari `edge-sync` (Domi), dipakai ulang
 
-## 2. Kondisi saat ini (dicek 15 Des 2026)
+- `edge_nodes` dengan key/secret, tanda tangan HMAC (`EdgeSignature`, `VerifyEdgeSignature`), dan endpoint cloud `POST /edge-sync/push`.
+- `EdgeSyncAgent`: pengiriman per batch, coba ulang bertahap, pemulihan operasi yang macet, ping WAN. Dijadwalkan `edge:sync` tiap menit.
+- `QueueActionRunner` + `Idempotency-Key` dari browser: klik ulang aksi antrean tidak tercatat dua kali.
+- Halaman `/edge/sync`, indikator koneksi, lencana data pending, dan kartu konflik.
+- `.env.edge.example`, `config/edge.php`, dan test untuk semua bagian di atas.
 
-### Sudah baik, tidak dikerjakan ulang
+### Celah yang menghalangi offline penuh
 
-- Semua field yang terlihat punya label, `aria-label`, atau label pembungkus (pemindaian statis).
-- Tombol `clinic-button`, drawer navigasi, dan modal sudah punya ring fokus, focus trap, dan Escape.
-- Layout staf punya skip link; `prefers-reduced-motion` sudah ditangani.
-- **Tidak ada overflow horizontal pada 375–2560 px.** Sweep browser yang sudah ada dijalankan hari ini: 132 kombinasi role/halaman, 1.512 pemeriksaan, 0 kegagalan, termasuk data dengan nama sangat panjang.
+| ID | Celah | Bukti |
+| --- | --- | --- |
+| G1 | Sinkron hanya satu arah (Edge → cloud). Data baru dari cloud (booking online, staf, layanan, jadwal) tidak pernah sampai ke Edge | `EdgeSyncAgent` hanya `push` dan `ping` |
+| G2 | Operasi dicocokkan dengan **ID database** (`entity_id`). Kalau dua database membuat baris sendiri-sendiri, ID-nya bentrok | `EdgeSyncReceiver::evaluate` |
+| G3 | Yang disinkron hanya 6 aksi status antrean. Pasien baru, booking walk-in, visit, RME, resep, dan tagihan tidak terkirim | `EdgeSyncReceiver::ACTIONS` |
+| G4 | Nomor RM, tagihan, dan dokumen dibentuk dari ID auto-increment | `MedicalRecordNumberGenerator`, `PatientBillingService` baris 71 dan 770 |
+| G5 | Nomor antrean memakai satu counter per klinik/dokter/tanggal, sehingga booking online dan walk-in bisa mendapat nomor sama | `BookingService` baris 171–242 |
+| G6 | Edge Node terikat ke klinik, bukan cabang | `edge_nodes.clinic_id` |
+| G7 | Tidak ada model yang memakai soft delete. Penghapusan baris tidak terlihat kalau sinkron hanya membaca `updated_at` | 0 model `SoftDeletes` |
+| G8 | Beberapa service menulis lewat `DB::table()` sehingga melewati event model | `BookingService`, `DoctorAvailabilityService`, `DoctorAbsenceController`, `DokuPaymentService`, `VoiceScribeService` |
+| G9 | Pemasangan Edge masih manual: `.env` diisi tangan, PHP/MySQL/Reverb/worker/scheduler dipasang sendiri | `.env.edge.example` |
 
-### Temuan
+## 4. Rancangan
 
-| ID | Temuan | Bukti | Prioritas | Fase |
-| --- | --- | --- | --- | --- |
-| A1 | Error tidak terhubung ke field. `aria-invalid` hanya ada di field RME; `x-input-error` di form lain tidak punya `id`, jadi pembaca layar tidak tahu field mana yang salah. | `components/input-error.blade.php`, 20+ view | Tinggi | 1 |
-| A2 | Sebagian form tidak menampilkan error di dekat field, hanya ringkasan di atas. Ringkasan di booking publik tidak punya `role="alert"`. | `public/booking.blade.php`, sebagian field `receptionist/patients/form.blade.php`, form janji temu | Tinggi | 1 |
-| A3 | Pesan validasi bawaan Laravel dan nama bulan/hari berbahasa Inggris di UI Indonesia ("15 December 2026"). `<html lang="en">` pada layout staf dan auth. | `APP_LOCALE=en`, tidak ada folder `lang/`, hanya 1 dari 27 FormRequest punya `messages()` | Tinggi | 1 |
-| A4 | Teks `slate-400` di atas putih hanya 2,67:1. | ±25 view: label kartu, detail booking | Tinggi | 1 |
-| A5 | `slate-500` di atas `slate-50`/`slate-100` 4,32/4,11:1. | Header tabel, teks bantuan | Tinggi | 1 |
-| A6 | Badge "Dipanggil" 4,20:1; badge aksen 3,93:1. | `status-badge.blade.php`, `.clinic-badge-accent` | Tinggi | 1 |
-| A7 | Batas input 1,28:1, nyaris tidak terlihat. | `.clinic-input` | Sedang | 1 |
-| A8 | 61 dari 90 tag form POST tidak punya penanda submit pada form-nya, sehingga berisiko klik ganda tanpa umpan balik. Form auth Livewire juga tanpa status loading. | Tagihan, kontrol, resep, tugas pelayanan, subscription | Tinggi | 1 |
-| A9 | Halaman publik tanpa skip link. Tombol "Keluar", link profil, dan beberapa link teks belum punya gaya fokus proyek. | `public-layout.blade.php`, `layout/navigation.blade.php` | Sedang | 1 |
-| A10 | Semua halaman staf dan auth berjudul tab "ClinicOS". | `layouts/app.blade.php`, `layouts/guest.blade.php` | Sedang | 1 |
-| A11 | Pilihan dokter/layanan (`search-select`) hanya mendukung panah bawah ke opsi pertama; tanpa role combobox/listbox atau status terpilih. Dipakai di alur booking. | `receptionist/search-select.blade.php` | Tinggi | 1 |
-| U1 | Pasien melihat status mentah "BOOKED" di halaman status booking. Pola yang sama ada di 2 view lain. | `public/booking-status.blade.php`, `patient/appointments/index.blade.php`, `clinical-documents/for-visit.blade.php` | Tinggi | 2 |
-| U2 | Estimasi tampil "Perkiraan 0–0 menit" dengan "Keyakinan rendah" merah untuk pasien yang sudah dipanggil. | Layar antrean publik | Sedang | 2 |
-| R1 | Tabel di 375 px hanya menampilkan ±2 kolom. Nama pasien, status, dan aksi baru terlihat setelah digeser. | Daftar booking resepsionis | Tinggi | 3 |
-| R2 | Header halaman di mobile rapat: tombol menempel ke garis bawah, "+ Booking" pecah dua baris. | Dashboard resepsionis, antrean, booking | Sedang | 3 |
-| R3 | Header sticky + top bar memakan ±168 px. Pada ponsel landscape (tinggi ±375 px) itu hampir separuh layar. | `layouts/app.blade.php` | Sedang | 3 |
-| R4 | Lebar 320/360 px, landscape, dan ukuran target sentuh belum pernah diuji. Tombol kondisi gigi (`py-2 text-xs`) di bawah 44 px. | `tests/workspace-presentation.mjs`, `dental-chart.blade.php` | Sedang | 3 |
+### 4.1 Topologi
 
-Daftar ini titik awal. Audit Fase 2 bisa menambah temuan, dan temuan baru dicatat di laporan.
+```text
+                     Cloud (VPS)
+          owner jarak jauh · pasien · booking online
+                          ↕  HTTPS + HMAC, tarik & kirim tiap menit
+      ┌───────────────────┼───────────────────┐
+  Edge Cabang 1       Edge Cabang 2       (cabang tanpa Edge
+  PC Windows          PC Windows           tetap pakai cloud)
+     ↕ LAN               ↕ LAN
+  resepsionis, dokter, kasir, layar antrean TV
+```
 
-## 3. Fase 1 — Aksesibilitas komponen Blade
+### 4.2 Pemilik data (siapa yang boleh menulis)
 
-Prinsip: perbaiki di token, CSS, dan komponen bersama dulu, baru view yang masih tersisa.
-
-| No | Langkah | Berkas utama | Selesai bila |
+| Kelompok | Tabel (garis besar) | Penulis | Arah sinkron |
 | --- | --- | --- | --- |
-| 1.0 | Simpan bukti "before": screenshot halaman inti + hasil sweep | `qa-audit/release-a11y/before/` | Bukti tersimpan sebelum ada perubahan |
-| 1.1 | Kontras. `slate-500` → `#5B6E6B` (5,40 di putih; 4,83 di `slate-100`). Teks `slate-400` di latar terang → `slate-500`. Badge "Dipanggil" → `clinic-600` (5,58), badge aksen → `#8A5427` (5,73). Batas input → `#7D8F8B` (3,40). Hapus `$statusStyles` yang tidak dipakai di halaman antrean. | `tailwind.config.js`, `app.css`, `status-badge`, view terkait | A4–A7 hilang; teks di latar gelap dicek terpisah karena token ikut berubah |
-| 1.2 | Error form. **Berubah dari rencana awal (directive per field):** ringkasan error membawa pesan per field, lalu satu skrip menghubungkannya ke field form yang dikirim (`aria-invalid`, `aria-describedby`, pesan bila belum ada). Alasannya, beberapa halaman punya sampai 9 form dengan field `reason` yang sama. Form Livewire dihubungkan di server lewat `x-text-input`. | `resources/js/form-feedback.js`, `validation-errors`, `text-input`, `input-error` | Field salah punya pesan di dekatnya dan terhubung |
-| 1.3 | Fokus pindah ke ringkasan error setelah submit gagal | `validation-errors.blade.php` | Pengguna keyboard langsung berada di ringkasan error |
-| 1.4 | Bahasa. Buat `lang/id/validation.php` (+ `auth`, `passwords`, `pagination`) termasuk nama atribut; default locale `id`. | `lang/id/`, `config/app.php`, `.env.example` | Pesan error dan tanggal berbahasa Indonesia; `<html lang="id">` |
-| 1.5 | Loading/disabled. Satu handler `submit` global: kunci tombol dan set `aria-busy`. Dilewati bila event sudah dibatalkan (termasuk antrean, RME, dan cek duplikat yang punya penanganan sendiri) atau form `target="_blank"`. Tombol pulih saat kembali lewat tombol Back. Form Livewire memakai `wire:loading`. | `resources/js/form-feedback.js`, view auth/profil | Klik ganda hanya mengirim satu request; `confirm()` yang dibatalkan tidak mengunci tombol |
-| 1.6 | Fokus dan struktur. Skip link di layout publik, gaya `:focus-visible` dasar untuk semua link/tombol, judul tab per halaman. | `app.css`, ketiga layout | A9–A10 hilang |
-| 1.7 | `search-select` mengikuti pola combobox: panah atas/bawah, Enter, Escape, `aria-expanded`, `aria-selected`; fokus berpindah ke opsi | `receptionist/search-select.blade.php` | Booking selesai dari awal sampai akhir dengan keyboard saja |
-| 1.8 | Test + bukti "after" + checklist | `tests/Feature/FormAccessibilityTest.php`, `qa-audit/release-a11y/` | Lihat bagian 6 |
+| Konfigurasi | klinik, pengaturan, cabang, staf + role, dokter, jadwal, absen dokter, layanan + harga, status subscription | Cloud | Cloud → Edge (di Edge hanya baca) |
+| Operasional cabang | appointment, queue, visit, RME + revisi, tanda vital, diagnosis, tindakan, resep, tagihan + entri + transaksi + pembayaran tunai, tutup kas | Edge cabang tersebut | Dua arah. Cloud hanya menambah booking online dan pembatalan dari portal pasien |
+| Bersama klinik | pasien, alergi | Cloud dan semua Edge | Dua arah, aturan konflik per field (4.5) |
+| Hanya tambah | audit log, event alur kunjungan | Siapa saja | Ke cloud |
+| Hanya cloud | pembayaran subscription DOKU, AI/voice scribe, ekspor laporan, admin platform, notifikasi WA/email | Cloud | Tidak disinkron |
 
-**Acceptance:** aksi utama bisa diakses keyboard, error field terbaca jelas, fokus terlihat, checklist terisi dengan bukti.
+Di cloud, halaman operasional untuk cabang yang sudah punya Edge menjadi **hanya baca**, dengan banner "Dikelola dari PC cabang". Dengan begitu data cabang hanya punya satu penulis.
 
-## 4. Fase 2 — Usability & accessibility review final
+### 4.3 Identitas baris dan nomor
+
+- Setiap tabel yang disinkron mendapat kolom `uuid` (ULID, unik). Primary key bigint tetap dipakai secara lokal, jadi route, relasi, dan kode lama tidak berubah.
+- Antar database, baris dikenali lewat `uuid`. Saat diterapkan, foreign key diterjemahkan (`patient_uuid` → `patient_id` lokal) memakai **registry sinkron**: satu daftar tabel beserta kolom FK-nya.
+- Alternatif yang ditolak: rentang auto-increment per node. Cara ini rapuh di MySQL karena memasukkan ID eksplisit menggeser counter, dan tidak bisa dipakai di SQLite untuk test.
+- Nomor bisnis memakai kode cabang (K5) dari counter per cabang, tidak lagi dari ID. Nomor lama tidak diubah.
+- Antrean memakai counter per `(cabang, dokter, tanggal, seri)`: seri `online` di cloud, seri `walkin` di Edge (K6).
+
+### 4.4 Mekanisme sinkron
+
+- **Catatan perubahan.** Trait `Syncable` pada model yang disinkron menulis ke tabel `sync_changes` (nomor urut, tabel, uuid, cabang, jenis `upsert`/`delete`, isi baris) dalam transaksi yang sama. Tulisan lewat `DB::table()` ke tabel yang disinkron diganti ke model, atau dicatat manual (G8).
+- **Tarik (cloud → Edge).** Edge meminta perubahan sejak kursor terakhirnya, difilter untuk klinik dan cabangnya. Saat pertama dipasang, Edge mengambil *snapshot* penuh secara bertahap lalu beralih ke perubahan inkremental.
+- **Kirim (Edge → cloud).** `sync_changes` milik Edge menggantikan outbox aksi Domi dan dikirim lewat pipa `EdgeSyncAgent` yang sudah ada (batch, HMAC, coba ulang, idempotensi per `uuid` + versi).
+- Setiap baris membawa `sync_version` (naik setiap diubah) dan `origin_node` agar perubahan tidak memantul balik ke pengirimnya.
+- **Versi protokol.** Edge dan cloud bertukar versi skema. Kalau berbeda, sinkron berhenti dengan pesan "PC cabang perlu diperbarui", dan data tetap aman di outbox.
+
+### 4.5 Aturan konflik
+
+| Data | Aturan |
+| --- | --- |
+| Konfigurasi | Cloud selalu menang |
+| Status antrean / appointment | Mengikuti urutan alur. Langkah yang lebih maju menang (mis. check-in di Edge mengalahkan pembatalan portal yang datang belakangan). Pasien diberi tahu bila pembatalannya ditolak. Aksi antrean tetap lewat `QueueActionRunner` |
+| Pasien | Per field, yang terakhir diubah menang, dan semua perubahan dicatat di audit. Perubahan bersamaan pada field identitas (nama, NIK, tanggal lahir) masuk antrean tinjau di halaman `/edge/sync`. Calon duplikat diperiksa `PatientDuplicateService` |
+| RME, resep | Satu penulis (Edge cabang visit). Data yang sudah final tidak diubah, koreksi lewat revisi. Kalau tetap terjadi tabrakan, kedua versi disimpan dan ditandai untuk dokter |
+| Tagihan, pembayaran | Satu penulis. Transaksi hanya bertambah dan tidak pernah ditimpa |
+| Hapus | Dikirim sebagai perubahan `delete`. Hapus untuk data klinis dan keuangan ditolak dan masuk antrean tinjau |
+
+### 4.6 Perilaku saat offline
+
+| Fitur | Saat internet mati |
+| --- | --- |
+| Login staf | Memakai password (hash disinkron ke Edge). Login Google dan reset password menunggu online. Akun yang dinonaktifkan di cloud ikut terblokir pada tarikan berikutnya |
+| Realtime antrean dan layar TV | Reverb berjalan di Edge, jadi tetap realtime di LAN |
+| Subscription | Edge memakai status terakhir dari cloud. Pelayanan pasien tidak pernah diblokir hanya karena offline |
+| Booking online dan portal pasien | Tetap di cloud. Booking baru masuk ke Edge setelah online. Status antrean di portal pasien tertinggal sampai sinkron |
+| Notifikasi WA/email, AI scribe, pembayaran DOKU | Tidak tersedia. Tombolnya disembunyikan dengan keterangan "butuh internet". Notifikasi dikirim cloud setelah data tersinkron |
+
+### 4.7 Keamanan
+
+- Data medis di Edge: installer memeriksa dan menyarankan BitLocker. Akses database hanya dari localhost.
+- Node bisa dicabut dari cloud. Setelah dicabut, kirim dan tarik ditolak dan Edge berhenti melayani login.
+- Setiap Edge hanya menerima data klinik dan cabangnya (filter di server cloud, bukan di Edge).
+- Pencadangan: dump lokal tiap malam (7 hari terakhir). Cloud menjadi cadangan utama.
+
+## 5. Fase
+
+Setiap fase dikerjakan di branch sendiri dengan satu PR. **Push ke `main` memicu deploy**, jadi semua perubahan cloud harus aman selama `EDGE_MODE` mati dan merge dilakukan hanya setelah checklist (bagian 6) lengkap.
+
+### Fase 0 — Fondasi identitas dan cabang
 
 | No | Langkah | Selesai bila |
 | --- | --- | --- |
-| 2.1 | Tambah pemeriksaan a11y ke sweep browser yang sudah ada (`tests/workspace-presentation.mjs`): `axe-core` di setiap halaman dan role, hasil ke JSON. Harness, data demo, dan login per role dipakai ulang. | Semua halaman yang disapu punya hasil axe |
-| 2.2 | Uji keyboard untuk 5 alur: (1) login; (2) pasien booking → status → batal; (3) resepsionis daftar pasien → check-in → panggil; (4) dokter periksa → finalisasi; (5) kasir catat pembayaran. Catat urutan fokus, jebakan fokus, dan fokus yang tertutup header sticky. | Tiap alur lulus, atau punya temuan bernomor |
-| 2.3 | Uji error form: kirim data kosong/salah di tiap form inti | Pesan jelas, data yang sudah diketik tidak hilang |
-| 2.4 | Uji kejelasan status layanan: antrean, booking, tagihan, subscription, realtime terputus. Perbaiki U1 dan U2. | Tidak ada enum mentah; status tidak dibedakan oleh warna saja |
-| 2.5 | Uji zoom 200% dan 400%, serta pembaca layar (NVDA) untuk alur 1 dan 2 | Hasil dicatat; yang tidak diuji ditulis "belum diuji" |
-| 2.6 | Tulis laporan: ID, halaman, langkah, dampak, kriteria WCAG, prioritas, perbaikan, bukti. Perbarui `DESIGN.md` dengan token dan aturan state baru (corrected design spec). | `qa-audit/release-a11y/REPORT.md` |
-| 2.7 | Perbaiki semua temuan Tinggi, lalu uji ulang. Temuan layout dipindah ke Fase 3; temuan Sedang/Rendah boleh ditunda dengan alasan. | 0 temuan Tinggi terbuka, selain yang dipindah ke Fase 3 |
+| 0.1 | Sepakati dengan Domi: branch `edge-sync` menjadi dasar, dan pembagian kerja selanjutnya | Tertulis di PR pertama |
+| 0.2 | Tambah kolom `uuid` ke semua tabel di 4.2, isi baris lama secara bertahap (chunk), lalu jadikan unik | Migrasi aman di data produksi; semua baris punya `uuid` |
+| 0.3 | `edge_nodes` mendapat `clinic_branch_id` dan kode cabang (`C2`). Satu cabang hanya boleh punya satu node aktif | G6 hilang |
+| 0.4 | Nomor RM, tagihan, dan dokumen memakai counter per cabang dengan kode cabang. Antrean memakai counter per seri | G4 dan G5 hilang; nomor lama tetap |
+| 0.5 | Trait `Syncable` + `sync_changes` + registry sinkron. Ganti `DB::table()` pada tabel yang disinkron | Setiap insert/update/delete tercatat (diuji per tabel) |
 
-**Prioritas.** Tinggi: alur inti terhenti, informasi salah dipahami, atau melanggar WCAG A/AA di alur inti. Sedang: ada jalan lain tetapi menyulitkan. Rendah: kosmetik.
+### Fase 1 — Tarik data cloud → Edge
 
-**Acceptance:** setiap masalah prioritas tinggi punya perbaikan dan bukti uji ulang.
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 1.1 | Endpoint cloud `GET /edge-sync/pull?cursor=` (HMAC) yang mengembalikan perubahan sesuai klinik dan cabang node | Node cabang lain tidak bisa menarik data yang bukan miliknya (diuji) |
+| 1.2 | Snapshot awal bertahap dengan status "Menyiapkan data cabang… 63%" | Edge kosong terisi penuh dan siap dipakai |
+| 1.3 | Penerapan perubahan di Edge: terjemahan FK via `uuid`, urutan induk sebelum anak, hapus | Data Edge identik dengan cloud untuk cakupannya |
+| 1.4 | Login di Edge memakai salinan akun. Halaman konfigurasi di Edge hanya baca | Staf bisa login dan bekerja tanpa internet |
 
-## 5. Fase 3 — Responsivitas Staff dan Patient Web
+### Fase 2 — Meja depan offline
 
-Viewport: 320, 360, 375, 768, 1024, 1440 px, ditambah landscape 812×375. Overflow pada 375 px ke atas sudah bersih, jadi fokusnya kemudahan pakai dan ukuran yang belum diuji.
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 2.1 | Ganti outbox aksi Domi dengan kiriman baris dari `sync_changes`. Receiver cloud menerapkan per `uuid` dengan aturan 4.5 | G2 dan G3 hilang untuk pasien, appointment, dan queue |
+| 2.2 | Daftar pasien, booking walk-in, check-in, panggil, dan batal berjalan offline dan tersinkron | Skenario uji S1 lulus |
+| 2.3 | Booking online dari cloud masuk ke antrean Edge dengan seri `B-` | Skenario uji S2 lulus |
+| 2.4 | Halaman cloud untuk cabang ber-Edge menjadi hanya baca | Tidak ada jalur tulis ganda |
 
-| No | Langkah | Berkas utama | Selesai bila |
-| --- | --- | --- | --- |
-| 3.1 | Tambah 320, 360, dan landscape ke sweep, plus cek target sentuh: gagal di bawah 24 px, dilaporkan di bawah 44 px. Simpan hasil "before". | `tests/workspace-presentation.mjs` | Baseline baru tersimpan |
-| 3.2 | Tabel jadi kartu bertumpuk di bawah 640 px lewat CSS + `data-label` pada `<td>`, tanpa markup ganda. Untuk daftar harian: booking, pasien, rekam medis, staf, layanan, jadwal. Tabel keuangan, audit, dan report tetap digeser karena perlu dibandingkan per kolom. | `app.css` (`.clinic-table`), 6 view index | Nama, status, dan aksi terlihat di 360 px tanpa geser; semantik tabel tetap terbaca |
-| 3.3 | Header halaman: jarak vertikal, tombol tidak pecah baris, dan tidak sticky pada layar pendek | `layouts/app.blade.php`, header view terkait | R2–R3 hilang; offset tab RME (`--rme-sticky-top`) tetap benar |
-| 3.4 | Target sentuh: kondisi gigi, link aksi di tabel dan kartu, checkbox, tombol hapus pilihan | `dental-chart`, `search-select`, view terkait | Aksi utama ≥ 44 px |
-| 3.5 | Periksa manual halaman padat di 360 dan 768 px: RME, odontogram, detail tagihan, tugas pelayanan, booking pasien, antrean publik | View terkait | Aksi utama terjangkau, tidak tertutup elemen sticky |
-| 3.6 | Regresi desktop: bandingkan screenshot 1024 dan 1440 px before-after | `qa-audit/release-a11y/` | Perubahan hanya yang disengaja (warna, fokus) |
-| 3.7 | Jalankan ulang sweep penuh + axe | — | 0 kegagalan |
+### Fase 3 — Rekam medis offline
 
-**Acceptance:** tidak ada overflow horizontal kritis, tombol utama bisa dipakai di smartphone/tablet, desktop tidak rusak.
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 3.1 | Visit, RME (autosave, versi, finalisasi, revisi), tanda vital, diagnosis, tindakan, resep, dan resep terbit masuk ke sinkron | Riwayat klinis di cloud sama persis dengan Edge |
+| 3.2 | Riwayat medis pasien dari cabang lain tersedia di Edge (tarik untuk pasien yang punya jadwal di cabang ini, plus ambil saat dibuka bila online) | Dokter melihat riwayat lengkap; batas akses dokter tetap berlaku |
+| 3.3 | Fitur AI/voice scribe disembunyikan saat offline | Tidak ada tombol yang gagal diam-diam |
 
-## 6. Verifikasi dan bukti
+### Fase 4 — Tagihan dan pembayaran offline
 
-Setiap fase dikerjakan di branch sendiri (`a11y/fase-1`, `a11y/fase-2`, `responsive/fase-3`) dengan satu PR. **Push ke `main` memicu deploy**, jadi merge hanya setelah checklist fase itu lengkap.
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 4.1 | Tagihan, entri, transaksi, pembayaran tunai, tutup kas, dan dokumen keuangan masuk ke sinkron | Total pendapatan di dashboard cloud sama dengan Edge setelah sinkron |
+| 4.2 | Pembayaran non-tunai online ditandai "butuh internet" | — |
 
-Checklist pengganti review orang lain, dikerjakan per PR:
+Keputusan 22 Des 2026: tutup kas tetap per klinik dan hanya dilakukan di cloud. PC cabang mencatat pembayaran (tunai, QRIS, transfer dicatat manual) saat offline; halaman tutup kas di cloud memperingatkan bila ada PC cabang yang belum sinkron lebih dari 10 menit. Modul tagihan pasien tidak memakai payment gateway, jadi 4.2 tidak perlu menyembunyikan tombol.
 
-- [ ] Test terkait lulus, lalu seluruh test suite lulus sebelum merge
+### Fase 5 — Installer Windows dan operasional
+
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 5.1 | Halaman cloud "Pasang PC cabang" yang membuat **kode aktivasi** sekali pakai. Edge menukar kode ini dengan key/secret, jadi tidak ada `.env` yang diisi tangan | G9 hilang untuk konfigurasi |
+| 5.2 | Installer: PHP, MySQL/MariaDB, web server, serta layanan Windows untuk web, queue worker, scheduler, dan Reverb. Semua berjalan otomatis saat PC menyala | PC Windows bersih siap dalam satu kali jalan |
+| 5.3 | Halaman status Edge untuk orang awam: lampu hijau/kuning/merah, jumlah data menunggu, alamat dan QR code untuk tablet dokter | Staf tahu kondisi tanpa membaca log |
+| 5.4 | Pembaruan otomatis Edge mengikuti versi cloud (paket bertanda tangan), dengan pencadangan sebelum update | Versi protokol tidak pernah tertinggal lama |
+| 5.5 | Dump harian lokal dan peringatan disk penuh | — |
+
+Keputusan 22 Des 2026:
+- Komponen installer disetujui: PHP, MariaDB, Caddy, dan NSSM. Ketiganya diunduh dari situs resmi dan dicek SHA-256 lewat `installer/edge-windows/versions.psd1`.
+- Pembaruan otomatis (5.4) ditunda sampai setelah pilot. Untuk sekarang, pembaruan dilakukan dengan menjalankan ulang installer; database dicadangkan otomatis lebih dulu. Cloud menolak PC cabang yang versi protokolnya berbeda (`EdgeCloudClient::PROTOCOL`) dengan pesan "perlu diperbarui".
+- QR code tidak dipakai dulu, supaya tidak menambah dependensi. Halaman status menampilkan alamat LAN dalam huruf besar.
+
+### Fase 6 — Uji lapangan
+
+| No | Langkah | Selesai bila |
+| --- | --- | --- |
+| 6.1 | Uji "cabut kabel" end-to-end di satu cabang percontohan | Skenario S1–S6 lulus di PC sungguhan |
+| 6.2 | Dokumentasi untuk staf (1 halaman bergambar) dan untuk teknisi | — |
+
+## 6. Verifikasi
+
+**Skenario uji** (feature test dengan dua koneksi database, "cloud" dan "edge", dalam satu proses PHPUnit, ditambah uji manual di Fase 6):
+
+| ID | Skenario |
+| --- | --- |
+| S1 | Internet mati 4 jam: 20 pasien (sebagian baru) didaftarkan, diperiksa, ditagih, dan dibayar. Setelah online, cloud memiliki semuanya tanpa duplikat dan dengan nomor yang sama |
+| S2 | Booking online masuk saat Edge online dan saat Edge offline. Nomor `B-` tidak bentrok dengan walk-in |
+| S3 | Pasien yang sama diubah di dua cabang saat offline: field non-identitas digabung, field identitas masuk antrean tinjau |
+| S4 | Kiriman terputus di tengah batch lalu diulang: tidak ada data ganda (idempotensi) |
+| S5 | Staf dinonaktifkan di cloud: setelah tarikan berikutnya, tidak bisa login di Edge |
+| S6 | Node cabang lain dan node yang dicabut tidak bisa menarik atau mengirim data |
+
+Checklist per PR:
+
+- [ ] Test terkait lulus, lalu seluruh test suite lulus
 - [ ] `vendor/bin/pint --dirty --format agent` dan `npm run build`
-- [ ] Sweep browser lulus (baseline hari ini ±9 menit)
-- [ ] Alur inti dicoba dengan keyboard saja
+- [ ] Migrasi diuji pada salinan data seukuran produksi (backfill `uuid`)
+- [ ] Cloud dengan `EDGE_MODE=false` berperilaku sama seperti sebelumnya
 - [ ] Diff dibaca ulang dari awal, terpisah dari sesi coding
-- [ ] Screenshot before-after dan hasil test ditautkan di PR dan kolom "Bukti"
-
-Perintah sweep:
-
-```powershell
-$env:CLINICOS_BROWSER_TEST='1'; $env:CLINICOS_PRESENTATION_SWEEP='1'; node --test tests/browser-partial-workflows.test.mjs
-```
-
-Test PHP yang ditambah hanya untuk perilaku: error terhubung ke field, pesan validasi berbahasa Indonesia, dan status booking tidak menampilkan enum. Perubahan warna dan layout diperiksa lewat sweep. Handler submit global diuji di browser: klik ganda, `confirm()` dibatalkan, form cetak tab baru, dan tombol Back.
 
 ## 7. Risiko
 
-- **Form klinis dan keuangan.** Handler submit global (1.5) menyentuh semua form. Autosave RME, cek duplikat pasien, dan aksi antrean punya penanganan submit sendiri dan harus tetap berjalan; karena itu ketiganya dikecualikan dan diuji khusus.
-- **Locale produksi.** `.env` server bisa berisi `APP_LOCALE=en`, yang menimpa default baru. Nilainya perlu diubah di server saat merge Fase 1.
-- **Token warna berdampak global.** `slate-500` juga dipakai di latar gelap (footer panel auth, saat ini 2,86:1). Pemakaian itu diganti ke warna terang.
-- **Keterbatasan alat.** axe hanya menemukan sebagian masalah aksesibilitas. Karena itu uji keyboard dan pembaca layar tetap dikerjakan manual.
+- **Skala perubahan.** Sekitar 30 tabel masuk sinkron. Setiap tabel butuh test catatan perubahan. Tabel yang terlewat berarti data hilang diam-diam. Mitigasi: registry tunggal ditambah test yang gagal bila ada tabel operasional yang tidak terdaftar atau sengaja dikecualikan.
+- **Tulisan di luar model** (`DB::table()`, update massal) tidak tercatat. Mitigasi: audit di 0.5 dan test S1 membandingkan isi tabel cloud dengan Edge.
+- **Migrasi `uuid` di produksi** pada tabel besar. Mitigasi: kolom nullable, backfill bertahap, lalu baru dibuat unik. Deploy tidak boleh mengunci tabel lama.
+- **Jam PC Edge melenceng** membuat HMAC ditolak dan urutan "terakhir menang" keliru. Mitigasi: installer menyalakan sinkronisasi waktu Windows; urutan memakai `sync_version`, bukan jam.
+- **PC Edge rusak atau hilang** sebelum data terkirim. Mitigasi: dump harian lokal, peringatan bila data pending lebih dari 1 jam saat online, dan BitLocker.
+- **Pekerjaan paralel dengan Domi** di area yang sama. Mitigasi: langkah 0.1.
 
-## 8. Perlu keputusan sebelum Fase 2
+## 8. Perlu keputusan
 
-**`axe-core` sebagai devDependency baru.** Rekomendasi: ya. Hanya dipakai test, tidak ikut ke bundle produksi, dan lebih andal daripada menulis pemeriksa kontras/ARIA sendiri. Bila tidak disetujui, langkah 2.1 memakai pemeriksa sederhana buatan sendiri (kontras, nama kontrol, ID ganda) dengan cakupan lebih sempit.
+1. **HTTPS di LAN.** PRD mewajibkan HTTPS di produksi, tetapi sertifikat untuk alamat lokal sulit bagi orang awam (CA sendiri harus dipasang di setiap perangkat; domain publik yang mengarah ke IP lokal butuh DNS internet). Rekomendasi: HTTP di LAN tertutup (Wi-Fi WPA2, tanpa akses tamu) untuk pilot, dan HTTPS lokal diputuskan setelah pilot.
+2. **Cakupan riwayat medis di Edge (3.2).** *Diputuskan 22 Des 2026: seluruh riwayat semua pasien klinik disalin ke setiap PC cabang.* Catatan awal: Rekomendasi: seluruh riwayat pasien yang punya jadwal di cabang ini dalam 14 hari ke depan, ditambah semua pasien yang pernah berkunjung ke cabang ini. Opsi lain: seluruh riwayat semua pasien klinik (lebih lengkap, tetapi lebih banyak data medis berada di PC lokal).
+3. **Komponen installer.** Rekomendasi: PHP + MariaDB portabel + Caddy, dijalankan sebagai layanan Windows. Ini menambah paket pihak ketiga ke distribusi Edge, jadi perlu persetujuan sesuai aturan dependensi proyek.
 
 ## 9. Tidak dikerjakan
 
-- Redesain visual, dark mode, atau komponen UI baru di luar kebutuhan di atas.
-- Aplikasi mobile native atau PWA.
-- Terjemahan multi-bahasa; hanya bahasa Indonesia.
-- Perubahan aturan bisnis, perhitungan tagihan, atau alur antrean.
-- Komponen yang tidak dipakai view mana pun (`dropdown`, `nav-link`, `responsive-nav-link`, `secondary-button`, `danger-button`) tidak diperbaiki; penghapusannya bisa dilakukan terpisah.
+- PWA atau mode offline di browser tanpa PC Edge.
+- Aplikasi mobile (Flutter).
+- Edge untuk owner atau pasien. Mereka tetap memakai cloud.
+- Pembayaran non-tunai, notifikasi WA/email, dan AI scribe saat offline.
+- Edit konfigurasi (layanan, harga, staf, jadwal) dari Edge.

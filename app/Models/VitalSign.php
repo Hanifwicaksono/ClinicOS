@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\VitalSignFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class VitalSign extends Model
 {
     /** @use HasFactory<VitalSignFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

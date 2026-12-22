@@ -20,6 +20,8 @@ new class extends Component
      */
     public function deleteUser(Logout $logout): void
     {
+        abort_if(config('edge.enabled'), 409, \App\Http\Middleware\RejectCloudOwnedWritesOnEdge::message());
+
         $this->validate([
             'password' => ['required', 'string', 'current_password'],
         ]);

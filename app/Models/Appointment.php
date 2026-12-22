@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\AppointmentStatus;
+use App\Models\Concerns\Syncable;
 use Database\Factories\AppointmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,8 @@ class Appointment extends Model
 {
     /** @use HasFactory<AppointmentFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['access_token_hash', 'idempotency_key'];
 

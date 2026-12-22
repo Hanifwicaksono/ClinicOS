@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\DoctorScheduleFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,8 @@ class DoctorSchedule extends Model
 {
     /** @use HasFactory<DoctorScheduleFactory> */
     use HasFactory;
+
+    use Syncable;
 
     public const DAYS = [
         0 => 'Minggu',

@@ -21,6 +21,7 @@ class ClinicBranchController extends Controller
 
         $branches = ClinicBranch::query()
             ->where('clinic_id', request()->user()->clinic_id)
+            ->with(['edgeNodes' => fn ($query) => $query->where('is_active', true)])
             ->withCount([
                 'doctorSchedules' => fn ($query) => $query->where('is_active', true),
                 'doctorSchedules as all_doctor_schedules_count',

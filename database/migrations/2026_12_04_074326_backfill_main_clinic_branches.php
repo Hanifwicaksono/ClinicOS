@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 return new class extends Migration
 {
@@ -22,6 +23,8 @@ return new class extends Migration
                     'name' => 'Cabang Utama',
                     // The slug column arrives in a later migration; include it only when re-run after that one.
                     ...(Schema::hasColumn('clinic_branches', 'slug') ? ['slug' => 'cabang-utama'] : []),
+                    ...(Schema::hasColumn('clinic_branches', 'code') ? ['code' => 'C1'] : []),
+                    ...(Schema::hasColumn('clinic_branches', 'uuid') ? ['uuid' => (string) Str::uuid7()] : []),
                     'address' => $clinic->address,
                     'phone' => $clinic->phone,
                     'is_active' => true,

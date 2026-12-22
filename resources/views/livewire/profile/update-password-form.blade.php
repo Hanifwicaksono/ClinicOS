@@ -17,6 +17,8 @@ new class extends Component
      */
     public function updatePassword(): void
     {
+        abort_if(config('edge.enabled'), 409, \App\Http\Middleware\RejectCloudOwnedWritesOnEdge::message());
+
         try {
             $validated = $this->validate([
                 'current_password' => ['required', 'string', 'current_password'],

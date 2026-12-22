@@ -4,14 +4,14 @@ namespace App\Http\Controllers\Edge;
 
 use App\Http\Controllers\Controller;
 use App\Models\EdgeSyncOperation;
-use App\Services\Edge\EdgeConflictResolver;
 use App\Services\Edge\EdgeConnectionState;
+use App\Services\Edge\EdgeHealth;
+use App\Services\Edge\EdgePullAgent;
 use App\Services\Edge\EdgeSyncAgent;
 use App\Services\Edge\PendingSyncCounter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** Halaman Sinkronisasi Edge di Staff Web + endpoint status untuk polling. */
@@ -40,6 +40,7 @@ class EdgeSyncController extends Controller
             'nodeName' => config('edge.node_name'),
             'wanOnline' => $connection->wanOnline(),
             'lastContactAt' => $connection->lastContactAt(),
+            'health' => config('edge.enabled') ? app(EdgeHealth::class)->forClinic($clinicId) : null,
         ]);
     }
 
@@ -60,27 +61,28 @@ class EdgeSyncController extends Controller
         ])->header('Cache-Control', 'no-store');
     }
 
-    public function run(EdgeSyncAgent $agent): RedirectResponse
+    public function run(EdgeSyncAgent $agent, EdgePullAgent $pullAgent): RedirectResponse
     {
         abort_unless(config('edge.enabled'), 404);
-        $stats = $agent->run();
+        $push = $agent->run();
+        $pull = $push['wan'] === false ? null : $pullAgent->run();
 
-        $message = $stats['wan'] === false
-            ? 'WAN belum tersedia. '.$stats['retried'].' transaksi tetap tersimpan di Edge dan akan dicoba lagi.'
-            : "Sinkronisasi selesai: {$stats['synced']} terkirim, {$stats['conflicts']} konflik, {$stats['failed']} gagal.";
+        $message = match (true) {
+            $push['wan'] === false || $pull['wan'] === false => 'Internet belum tersedia. Perubahan tetap tersimpan di PC cabang dan dikirim otomatis saat tersambung.',
+            ($push['error'] ?? $pull['error']) !== null => 'Sinkronisasi terhenti: '.($push['error'] ?? $pull['error']),
+            default => "Sinkronisasi selesai: {$push['sent']} data terkirim, {$pull['applied']} data diterima, {$push['conflicts']} perlu dicek.",
+        };
 
         return back()->with('status', $message);
     }
 
-    public function resolve(Request $request, EdgeSyncOperation $operation, EdgeConflictResolver $resolver): RedirectResponse
+    /** The row itself already follows the cloud; marking it checked only clears the notice. */
+    public function resolve(Request $request, EdgeSyncOperation $operation): RedirectResponse
     {
         abort_unless($operation->clinic_id === $request->user()->clinic_id, 404);
-        $validated = $request->validate(['choice' => ['required', Rule::in(['cloud', 'retry'])]]);
 
-        $resolver->resolve($operation, $validated['choice'], $request->user());
+        $operation->update(['status' => EdgeSyncOperation::RESOLVED, 'resolution' => 'checked', 'resolved_at' => now(), 'resolved_by' => $request->user()->id]);
 
-        return back()->with('status', $validated['choice'] === 'cloud'
-            ? 'Antrean lokal disamakan dengan data cloud.'
-            : 'Transaksi dijadwalkan untuk dikirim ulang.');
+        return back()->with('status', 'Catatan sinkron ditandai sudah dicek.');
     }
 }

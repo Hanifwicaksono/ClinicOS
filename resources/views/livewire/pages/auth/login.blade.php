@@ -47,6 +47,7 @@ new #[Layout('layouts.guest')] #[Title('Masuk')] class extends Component
     </div>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-edge.snapshot-progress class="mb-4" />
     @unless ($adminLogin)
         <x-input-error :messages="$errors->get('google')" class="mb-4" />
 

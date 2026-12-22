@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\IssuedPrescriptionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class IssuedPrescription extends Model
 {
     /** @use HasFactory<IssuedPrescriptionFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $attributes = ['status' => 'ISSUED'];
 

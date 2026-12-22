@@ -42,6 +42,7 @@ class ServiceController extends Controller
                 'clinic_id' => $request->user()->clinic_id,
             ]);
             $service->branches()->sync($request->validated('branch_ids', []));
+            $service->markSyncChanged();
             $auditLogger->record($request->user(), 'service.created', $service, ['branch_ids' => $request->validated('branch_ids', [])]);
         });
 
@@ -64,6 +65,7 @@ class ServiceController extends Controller
         DB::transaction(function () use ($request, $service, $auditLogger): void {
             $service->update($request->safe()->except('branch_ids'));
             $service->branches()->sync($request->validated('branch_ids', []));
+            $service->markSyncChanged();
             $auditLogger->record($request->user(), 'service.updated', $service, ['branch_ids' => $request->validated('branch_ids', [])]);
         });
 

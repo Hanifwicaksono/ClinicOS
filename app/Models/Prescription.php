@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\PrescriptionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,8 @@ class Prescription extends Model
 {
     /** @use HasFactory<PrescriptionFactory> */
     use HasFactory;
+
+    use Syncable;
 
     public function medicalRecord(): BelongsTo
     {

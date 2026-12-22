@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BranchEdgeNodeController;
 use App\Http\Controllers\Admin\ClinicBranchController;
 use App\Http\Controllers\Admin\ClinicController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -18,7 +19,10 @@ use App\Http\Controllers\Doctor\VisitController as DoctorVisitController;
 use App\Http\Controllers\Doctor\VoiceSessionController;
 use App\Http\Controllers\DoctorAbsenceController;
 use App\Http\Controllers\DokuNotificationController;
+use App\Http\Controllers\Edge\EdgeActivationController;
 use App\Http\Controllers\Edge\EdgeSyncController;
+use App\Http\Controllers\Edge\EdgeSyncFileController;
+use App\Http\Controllers\Edge\EdgeSyncPullController;
 use App\Http\Controllers\Edge\EdgeSyncPushController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\NotificationController;
@@ -176,6 +180,8 @@ Route::domain($baseDomain)->group(function (): void {
         Route::post('realtime-revocations/{revocation}/retry', [RealtimeRevocationController::class, 'retry'])
             ->withoutMiddleware('subscription.writable')->name('realtime-revocations.retry');
         Route::resource('branches', ClinicBranchController::class)->except(['show']);
+        Route::post('branches/{branch}/edge-code', [BranchEdgeNodeController::class, 'issueCode'])->name('branches.edge-code');
+        Route::post('branches/{branch}/edge-revoke', [BranchEdgeNodeController::class, 'revoke'])->name('branches.edge-revoke');
         Route::resource('services', ServiceController::class)->except(['show', 'destroy']);
         Route::resource('doctor-schedules', DoctorScheduleController::class)
             ->parameters(['doctor-schedules' => 'doctor_schedule'])
@@ -312,9 +318,24 @@ Route::domain($baseDomain)->group(function (): void {
     });
 
     // Cloud menerima backlog transaksi dari Edge Node (diamankan HMAC, bukan sesi).
+    Route::post('edge-sync/activate', EdgeActivationController::class)
+        ->middleware('throttle:10,1')
+        ->name('edge.activate');
     Route::post('edge-sync/push', EdgeSyncPushController::class)
         ->middleware([VerifyEdgeSignature::class, 'throttle:60,1'])
         ->name('edge.push');
+    Route::post('edge-sync/snapshot', [EdgeSyncPullController::class, 'snapshot'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:600,1'])
+        ->name('edge.snapshot');
+    Route::post('edge-sync/pull', [EdgeSyncPullController::class, 'changes'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->name('edge.pull');
+    Route::post('edge-sync/files/upload', [EdgeSyncFileController::class, 'upload'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->name('edge.files.upload');
+    Route::post('edge-sync/files/download', [EdgeSyncFileController::class, 'download'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->name('edge.files.download');
 
     Route::prefix('patient')->name('patient.')->middleware(['auth', 'verified', 'onboarding.complete', 'role:Patient', 'subscription.writable'])->group(function () {
         Route::resource('appointments', PatientAppointmentController::class)->only(['index', 'create', 'show']);

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use App\VisitStatus;
 use Database\Factories\VisitFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,6 +17,8 @@ class Visit extends Model
 {
     /** @use HasFactory<VisitFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

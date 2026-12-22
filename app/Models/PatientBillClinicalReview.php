@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\PatientBillClinicalReviewFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class PatientBillClinicalReview extends Model
 {
     /** @use HasFactory<PatientBillClinicalReviewFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['clinical_evidence', 'request_id', 'request_fingerprint'];
 

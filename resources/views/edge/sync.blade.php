@@ -19,18 +19,34 @@
         <x-edge.pending-sync-badge :pending="$summary['pending']" :conflict="$summary['conflict']" :stale="$summary['is_stale']" />
     </div>
 
+    <x-edge.snapshot-progress class="mb-6" />
+
     @unless($edgeEnabled)
         <div class="mb-6 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600">
             Server ini berjalan dalam mode cloud. Riwayat di bawah hanya terisi pada mesin Edge Node di LAN klinik.
         </div>
     @endunless
 
-    <div class="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
+    @if ($health)
+        @php($light = ['green' => ['bg-emerald-50 border-emerald-300 text-emerald-950', 'bg-emerald-500'], 'yellow' => ['bg-amber-50 border-amber-300 text-amber-950', 'bg-amber-400'], 'red' => ['bg-red-50 border-red-300 text-red-950', 'bg-red-600']][$health['level']])
+        <section class="mb-6 rounded-2xl border p-5 {{ $light[0] }}" role="status" data-edge-health="{{ $health['level'] }}">
+            <div class="flex items-center gap-3"><span class="h-5 w-5 shrink-0 rounded-full {{ $light[1] }}" aria-hidden="true"></span><h2 class="text-lg font-extrabold">{{ $health['headline'] }}</h2></div>
+            @if ($health['reasons'])
+                <ul class="mt-3 list-disc space-y-1 pl-6 text-sm">@foreach ($health['reasons'] as $reason)<li>{{ $reason }}</li>@endforeach</ul>
+            @endif
+            <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+                <div><dt class="font-bold">Alamat untuk tablet & komputer lain</dt><dd class="mt-1 font-mono text-base">{{ implode(' / ', $health['lan_urls']) ?: '-' }}</dd></div>
+                <div><dt class="font-bold">Cadangan terakhir</dt><dd class="mt-1">{{ $health['last_backup_at']?->diffForHumans() ?? 'Belum ada' }}</dd></div>
+                <div><dt class="font-bold">Sisa disk</dt><dd class="mt-1">{{ $health['disk_free_percent'] === null ? '-' : $health['disk_free_percent'].'%' }}</dd></div>
+            </dl>
+        </section>
+    @endif
+
+    <div class="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         @foreach([
             ['Menunggu sinkron', $summary['pending']],
             ['Konflik', $summary['conflict']],
             ['Gagal', $summary['failed']],
-            ['Tersinkron hari ini', $summary['synced_today']],
             ['Sinkron terakhir', $summary['last_synced_at']?->diffForHumans() ?? '—'],
         ] as [$label, $value])
             <div class="clinic-card p-4">

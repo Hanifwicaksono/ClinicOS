@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\AllergySeverity;
+use App\Models\Concerns\Syncable;
 use App\Models\Scopes\ClinicScope;
 use App\Rules\PhoneNumber;
 use Database\Factories\PatientFactory;
@@ -20,6 +21,8 @@ class Patient extends Model
 {
     /** @use HasFactory<PatientFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function phone(): Attribute
     {

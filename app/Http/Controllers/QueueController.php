@@ -119,7 +119,7 @@ class QueueController extends Controller
         $reason = $validated['reason'] ?? null;
 
         return $this->runAction($request, $queue, $runner, 'cancel', "Antrean {$queue->display_number} dibatalkan.",
-            fn (): Queue => $workflow->cancel($queue, $request->user(), $reason), ['reason' => $reason]);
+            fn (): Queue => $workflow->cancel($queue, $request->user(), $reason));
     }
 
     public function markNoShow(Request $request, Queue $queue, QueueWorkflowService $workflow, QueueActionRunner $runner): RedirectResponse|JsonResponse
@@ -135,12 +135,12 @@ class QueueController extends Controller
      * tersembunyi _idempotency_key (form biasa). Request ulang dengan key
      * yang sama mengembalikan hasil pertama tanpa mengubah status lagi.
      */
-    private function runAction(Request $request, Queue $queue, QueueActionRunner $runner, string $action, string $message, \Closure $apply, array $payload = []): RedirectResponse|JsonResponse
+    private function runAction(Request $request, Queue $queue, QueueActionRunner $runner, string $action, string $message, \Closure $apply): RedirectResponse|JsonResponse
     {
         $key = $request->header('Idempotency-Key') ?? $request->input('_idempotency_key');
         $key = is_string($key) && preg_match('/^[A-Za-z0-9_-]{8,100}$/', $key) ? $key : null;
 
-        $result = $runner->run($queue, $request->user(), $action, $key, $message, $apply, $payload);
+        $result = $runner->run($queue, $request->user(), $action, $key, $message, $apply);
 
         $response = $this->actionResponse($request, $result['message']);
 

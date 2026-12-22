@@ -25,6 +25,8 @@ new class extends Component
      */
     public function updateProfileInformation(): void
     {
+        abort_if(config('edge.enabled'), 409, \App\Http\Middleware\RejectCloudOwnedWritesOnEdge::message());
+
         $user = Auth::user();
 
         $validated = $this->validate([

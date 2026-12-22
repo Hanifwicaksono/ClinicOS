@@ -52,9 +52,11 @@ class StaffAccountService
                 ]);
 
                 $doctor->services()->sync($data['service_ids'] ?? []);
+                $doctor->markSyncChanged();
             }
 
             $user->branches()->sync($data['branch_ids']);
+            $user->markSyncChanged();
 
             $this->auditLogger->record($actor, 'staff.created', $user, [
                 'role' => $data['role'],
@@ -124,6 +126,7 @@ class StaffAccountService
 
                 if (! $deactivationOnly) {
                     $doctor->services()->sync($data['service_ids'] ?? []);
+                    $doctor->markSyncChanged();
                 }
             }
 
@@ -159,6 +162,7 @@ class StaffAccountService
         }
 
         $staff->branches()->sync($branchIds);
+        $staff->markSyncChanged();
         app(AccessMutations::class)->bump($staff->id);
         $this->auditLogger->record($actor, 'staff.branches_updated', $staff, ['from' => $before, 'to' => $branchIds]);
     }

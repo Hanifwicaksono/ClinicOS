@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\VisitWorkflowEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,8 @@ class VisitWorkflowEvent extends Model
 {
     /** @use HasFactory<VisitWorkflowEventFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected $hidden = ['reason', 'details', 'request_id', 'request_fingerprint'];
 

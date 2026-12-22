@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\AllergySeverity;
+use App\Models\Concerns\Syncable;
 use Database\Factories\PatientAllergyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,8 @@ class PatientAllergy extends Model
 {
     /** @use HasFactory<PatientAllergyFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

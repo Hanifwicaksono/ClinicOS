@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Syncable;
 use Database\Factories\DoctorFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,8 @@ class Doctor extends Model
 {
     /** @use HasFactory<DoctorFactory> */
     use HasFactory;
+
+    use Syncable;
 
     protected function casts(): array
     {

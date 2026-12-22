@@ -8,7 +8,7 @@ use App\Http\Requests\Receptionist\UpdatePatientRequest;
 use App\Models\Patient;
 use App\Rules\PhoneNumber;
 use App\Services\AuditLogger;
-use App\Services\MedicalRecordNumberGenerator;
+use App\Services\DocumentNumberGenerator;
 use App\Services\PatientDuplicateService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -100,7 +100,7 @@ class PatientController extends Controller
 
     public function store(
         StorePatientRequest $request,
-        MedicalRecordNumberGenerator $numberGenerator,
+        DocumentNumberGenerator $numberGenerator,
         AuditLogger $auditLogger,
         PatientDuplicateService $duplicates,
     ): RedirectResponse {
