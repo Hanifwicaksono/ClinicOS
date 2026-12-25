@@ -1,0 +1,12 @@
+{
+    "name": "ClinicOS Cabang",
+    "short_name": "ClinicOS",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0f766e",
+    "icons": [
+        { "src": "/assets/logo/clinic-symbol-96.png", "sizes": "96x96", "type": "image/png" },
+        { "src": "/assets/logo/ClinicOS%20green%20ribbon%20C%20symbol.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" }
+    ]
+}

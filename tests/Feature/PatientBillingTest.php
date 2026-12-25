@@ -359,8 +359,8 @@ class PatientBillingTest extends TestCase
 
         DB::enableQueryLog();
         $this->actingAs($staff)->get(route('patient-billing.index'))->assertOk()->assertSeeText('Dibayar sebagian');
-        // balances() costs about six queries per bill; this bound catches an accidental N+1 on top of it.
-        $this->assertLessThanOrEqual(14, count(DB::getQueryLog()));
+        // balances() costs about six queries per bill, plus one per page for the branch-PC notice; this bound catches an accidental N+1 on top of it.
+        $this->assertLessThanOrEqual(15, count(DB::getQueryLog()));
     }
 
     private function context(string $amount = '100000', bool $start = true, bool $complete = true): array

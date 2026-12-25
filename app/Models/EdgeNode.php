@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['clinic_id', 'clinic_branch_id', 'name', 'node_key', 'secret', 'is_active', 'last_seen_at'])]
+#[Fillable(['clinic_id', 'clinic_branch_id', 'name', 'node_key', 'secret', 'is_active', 'last_seen_at', 'status', 'public_ip'])]
 #[Hidden(['secret'])]
 class EdgeNode extends Model
 {
@@ -17,6 +17,7 @@ class EdgeNode extends Model
             'secret' => 'encrypted',
             'is_active' => 'boolean',
             'last_seen_at' => 'datetime',
+            'status' => 'array',
         ];
     }
 

@@ -6,7 +6,7 @@ Versi otomatis dari skenario ini ada di `tests/Feature/EdgeRowSyncTest.php`. Uji
 
 ## Persiapan
 
-- [ ] Halaman `/edge/sync` di PC cabang menunjukkan lampu **hijau**, dan salinan awal sudah 100%.
+- [ ] Halaman `/edge/sync` di PC cabang menunjukkan lampu **hijau**, salinan awal sudah 100%, dan halaman **Mode offline** di cloud menunjukkan cabang ini **Siap**.
 - [ ] Tablet dokter dan komputer kasir membuka alamat LAN PC cabang, bukan alamat cloud.
 - [ ] Catat jumlah pasien, kunjungan, dan tagihan cabang di cloud sebelum mulai.
 
@@ -52,7 +52,7 @@ Versi otomatis dari skenario ini ada di `tests/Feature/EdgeRowSyncTest.php`. Uji
 
 ## S6. PC dicabut
 
-1. Di cloud **Cabang**, klik **Cabut PC**.
+1. Di cloud **Mode offline**, klik **Cabut PC**.
 - [ ] Lampu PC cabang jadi **merah**, dan sinkron ditolak.
 - [ ] Buat kode baru, lalu pasang ulang PC: PC berfungsi lagi.
 

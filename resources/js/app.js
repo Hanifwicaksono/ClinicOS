@@ -9,6 +9,8 @@
 import './echo';
 import './realtime';
 import './edge-status';
+import './offline-mode';
+import './home-screen-tip';
 import './rme-autosave';
 import './rme-workspace';
 import './voice-scribe';

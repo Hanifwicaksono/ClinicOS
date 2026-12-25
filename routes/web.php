@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ClinicBranchController;
 use App\Http\Controllers\Admin\ClinicController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DoctorScheduleController;
+use App\Http\Controllers\Admin\OfflineModeController;
 use App\Http\Controllers\Admin\RealtimeRevocationController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\StaffController;
@@ -20,6 +21,9 @@ use App\Http\Controllers\Doctor\VoiceSessionController;
 use App\Http\Controllers\DoctorAbsenceController;
 use App\Http\Controllers\DokuNotificationController;
 use App\Http\Controllers\Edge\EdgeActivationController;
+use App\Http\Controllers\Edge\EdgeConnectController;
+use App\Http\Controllers\Edge\EdgeConnectPageController;
+use App\Http\Controllers\Edge\EdgeHeartbeatController;
 use App\Http\Controllers\Edge\EdgeSyncController;
 use App\Http\Controllers\Edge\EdgeSyncFileController;
 use App\Http\Controllers\Edge\EdgeSyncPullController;
@@ -180,6 +184,8 @@ Route::domain($baseDomain)->group(function (): void {
         Route::post('realtime-revocations/{revocation}/retry', [RealtimeRevocationController::class, 'retry'])
             ->withoutMiddleware('subscription.writable')->name('realtime-revocations.retry');
         Route::resource('branches', ClinicBranchController::class)->except(['show']);
+        Route::get('offline', [OfflineModeController::class, 'index'])->name('offline.index');
+        Route::get('offline/cards', [OfflineModeController::class, 'cards'])->name('offline.cards');
         Route::post('branches/{branch}/edge-code', [BranchEdgeNodeController::class, 'issueCode'])->name('branches.edge-code');
         Route::post('branches/{branch}/edge-revoke', [BranchEdgeNodeController::class, 'revoke'])->name('branches.edge-revoke');
         Route::resource('services', ServiceController::class)->except(['show', 'destroy']);
@@ -311,6 +317,13 @@ Route::domain($baseDomain)->group(function (): void {
     Route::get('edge/status', [EdgeSyncController::class, 'status'])
         ->middleware(['auth', 'verified', 'onboarding.complete', 'role:Clinic Admin|Receptionist|Doctor', 'throttle:120,1'])
         ->name('edge.status');
+    Route::prefix('edge/connect')->name('edge.connect.')->middleware(['guest', 'throttle:20,1,edge-connect-page'])->group(function (): void {
+        Route::get('/', [EdgeConnectPageController::class, 'show'])->name('show');
+        Route::post('login', [EdgeConnectPageController::class, 'login'])->name('login');
+        Route::post('/', [EdgeConnectPageController::class, 'connect'])->name('register');
+        Route::post('cancel', [EdgeConnectPageController::class, 'cancel'])->name('cancel');
+    });
+
     Route::prefix('edge')->name('edge.')->middleware(['auth', 'verified', 'onboarding.complete', 'role:Clinic Admin|Receptionist'])->group(function () {
         Route::get('sync', [EdgeSyncController::class, 'index'])->name('sync.index');
         Route::post('sync/run', [EdgeSyncController::class, 'run'])->middleware('throttle:10,1')->name('sync.run');
@@ -318,23 +331,33 @@ Route::domain($baseDomain)->group(function (): void {
     });
 
     // Cloud menerima backlog transaksi dari Edge Node (diamankan HMAC, bukan sesi).
+    // Each route counts on its own: without a prefix, Laravel shares one counter per IP across routes, and a snapshot would use up the push allowance.
     Route::post('edge-sync/activate', EdgeActivationController::class)
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,edge-activate')
         ->name('edge.activate');
+    Route::post('edge-sync/connect/branches', [EdgeConnectController::class, 'branches'])
+        ->middleware('throttle:20,1,edge-connect')
+        ->name('edge.cloud-connect.branches');
+    Route::post('edge-sync/connect', [EdgeConnectController::class, 'connect'])
+        ->middleware('throttle:20,1,edge-connect')
+        ->name('edge.cloud-connect.register');
     Route::post('edge-sync/push', EdgeSyncPushController::class)
-        ->middleware([VerifyEdgeSignature::class, 'throttle:60,1'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:60,1,edge-push'])
         ->name('edge.push');
     Route::post('edge-sync/snapshot', [EdgeSyncPullController::class, 'snapshot'])
-        ->middleware([VerifyEdgeSignature::class, 'throttle:600,1'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:600,1,edge-snapshot'])
         ->name('edge.snapshot');
     Route::post('edge-sync/pull', [EdgeSyncPullController::class, 'changes'])
-        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1,edge-pull'])
         ->name('edge.pull');
+    Route::post('edge-sync/heartbeat', EdgeHeartbeatController::class)
+        ->middleware([VerifyEdgeSignature::class, 'throttle:30,1,edge-heartbeat'])
+        ->name('edge.heartbeat');
     Route::post('edge-sync/files/upload', [EdgeSyncFileController::class, 'upload'])
-        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1,edge-upload'])
         ->name('edge.files.upload');
     Route::post('edge-sync/files/download', [EdgeSyncFileController::class, 'download'])
-        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1'])
+        ->middleware([VerifyEdgeSignature::class, 'throttle:120,1,edge-download'])
         ->name('edge.files.download');
 
     Route::prefix('patient')->name('patient.')->middleware(['auth', 'verified', 'onboarding.complete', 'role:Patient', 'subscription.writable'])->group(function () {

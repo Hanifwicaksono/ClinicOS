@@ -18,6 +18,9 @@ return [
     // Kode cabang tempat node ini dipasang (mis. C2); masuk ke nomor RM, tagihan, dan dokumen yang dibuat di Edge.
     'branch_code' => env('EDGE_BRANCH_CODE'),
 
+    // Cloud: tautan unduh installer PC cabang di halaman Mode offline; kosong = installer belum tersedia.
+    'installer_url' => env('EDGE_INSTALLER_URL'),
+
     // Alamat cloud tujuan sinkronisasi.
     'cloud_url' => rtrim((string) env('EDGE_CLOUD_URL', ''), '/'),
     'http_timeout' => (int) env('EDGE_HTTP_TIMEOUT', 10),

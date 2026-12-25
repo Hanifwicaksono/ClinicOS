@@ -40,6 +40,17 @@
             @endforeach
         </ol>
 
+        @unless (config('edge.enabled'))
+            <section class="clinic-card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center" data-setup-offline>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-500" aria-hidden="true">+</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-bold text-slate-900">Mode offline <span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">Opsional</span></p>
+                    <p class="mt-1 text-sm text-slate-500">Pasang PC cabang supaya pendaftaran, pemeriksaan, dan pembayaran tetap jalan saat internet mati.</p>
+                </div>
+                <x-clinic-button href="{{ route('admin.offline.index') }}" variant="secondary" wire:navigate>Atur</x-clinic-button>
+            </section>
+        @endunless
+
         @if ($nextStep !== null)
             <p class="mt-6 text-sm text-slate-500">Belum sempat sekarang? <a href="{{ route('admin.dashboard') }}" class="font-bold text-clinic-600 hover:text-clinic-700" wire:navigate>Lewati, lanjutkan nanti dari dashboard</a>.</p>
         @endif

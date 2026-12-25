@@ -18,8 +18,10 @@ use App\Models\User;
 use App\Models\Visit;
 use App\QueueStatus;
 use App\Services\BookingService;
+use App\Services\Edge\BranchOfflineStatus;
 use App\Services\Edge\EdgeCloudClient;
 use App\Services\Edge\EdgeConnectionState;
+use App\Services\Edge\EdgeHeartbeat;
 use App\Services\Edge\EdgeNodeRegistrar;
 use App\Services\Edge\EdgePullAgent;
 use App\Services\Edge\EdgePullSource;
@@ -427,6 +429,43 @@ class EdgeRowSyncTest extends TestCase
 
         $this->postJson(route('edge.activate'), ['code' => $code, 'name' => 'PC Depan'])->assertStatus(422);
         $this->assertSame(0, EdgeNode::query()->count());
+    }
+
+    public function test_branch_pc_reports_its_condition_to_the_offline_mode_page(): void
+    {
+        ['clinic' => $clinic] = $this->edgeQueueContext();
+        $admin = User::factory()->forClinic($clinic)->create();
+        $admin->assignRole('Clinic Admin');
+        $this->actingAs($admin)->get(route('admin.offline.index'))->assertOk()->assertSee('data-offline-state="none"', false)->assertSee('data-offline-installer-pending', false);
+
+        $this->registerNodeFor($clinic);
+        $this->get(route('admin.offline.cards'))->assertSee('data-offline-state="waiting"', false);
+        $this->pullUntilIdle();
+
+        $this->onEdge(fn () => $this->assertTrue(app(EdgeHeartbeat::class)->send(), 'Salinan awal tidak boleh menghabiskan jatah heartbeat.'));
+
+        $status = $this->node->refresh()->status;
+        $this->assertSame(100, $status['snapshot_progress']);
+        $this->assertSame(EdgeCloudClient::PROTOCOL, $status['protocol']);
+        $this->assertSame('yellow', $status['level'], 'PC baru belum punya cadangan malam.');
+        $this->actingAs($admin)->get(route('admin.offline.cards'))
+            ->assertSee('data-offline-state="yellow"', false)
+            ->assertSee('Belum ada cadangan database dalam 36 jam terakhir.');
+
+        $this->travel(BranchOfflineStatus::QUIET_MINUTES + 1)->minutes();
+        $this->get(route('admin.offline.cards'))->assertSee('data-offline-state="quiet"', false);
+    }
+
+    public function test_heartbeat_rejects_addresses_that_are_not_plain_lan_links(): void
+    {
+        ['clinic' => $clinic] = $this->edgeQueueContext();
+        $node = $this->registerNodeFor($clinic);
+
+        $payload = ['level' => 'green', 'headline' => 'Semua baik', 'reasons' => [], 'lan_urls' => ['javascript:alert(1)'], 'snapshot_progress' => 100, 'pending' => 0, 'protocol' => EdgeCloudClient::PROTOCOL];
+        $this->signedPost(route('edge.heartbeat'), $payload, $node, 'rahasia-edge-test')->assertStatus(422);
+        $this->signedPost(route('edge.heartbeat'), [...$payload, 'lan_urls' => ['http://192.168.1.10']], $node, 'rahasia-edge-test')->assertOk();
+
+        $this->assertSame(['http://192.168.1.10'], $node->refresh()->status['lan_urls']);
     }
 
     /** S1 + S4: a whole offline session reaches the cloud once, even when the PC repeats a push the cloud already applied. */

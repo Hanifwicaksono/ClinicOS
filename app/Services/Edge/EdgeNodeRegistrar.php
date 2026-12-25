@@ -88,6 +88,26 @@ class EdgeNodeRegistrar
         });
     }
 
+    /**
+     * What the cloud hands a newly registered PC; the secret is shown this once.
+     *
+     * @param  array{node: EdgeNode, secret: string}  $registered
+     * @return array{node_key: string, node_secret: string, node_name: string, branch_code: string, branch_name: string, cloud_url: string}
+     */
+    public static function identity(array $registered): array
+    {
+        $node = $registered['node']->load('branch');
+
+        return [
+            'node_key' => $node->node_key,
+            'node_secret' => $registered['secret'],
+            'node_name' => $node->name,
+            'branch_code' => $node->branch->code,
+            'branch_name' => $node->branch->name,
+            'cloud_url' => config('app.url'),
+        ];
+    }
+
     /** The PC can no longer push or pull; its local data stays on the PC until someone wipes it. */
     public function revoke(ClinicBranch $branch): int
     {

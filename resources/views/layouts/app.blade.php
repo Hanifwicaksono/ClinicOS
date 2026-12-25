@@ -15,6 +15,11 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&family=plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet" />
 
+        @if (config('edge.enabled'))
+            <link rel="manifest" href="/manifest-edge.webmanifest">
+            <link rel="apple-touch-icon" href="/assets/logo/ClinicOS%20green%20ribbon%20C%20symbol.png">
+            <meta name="apple-mobile-web-app-title" content="ClinicOS">
+        @endif
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
@@ -27,6 +32,8 @@
             <livewire:layout.navigation />
 
             <div class="lg:pl-72">
+                <x-edge.branch-pc-notice />
+                <x-edge.home-screen-tip />
                 @if (isset($header))
                     <header @class(['top-16 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm lg:top-0', 'sticky' => $isClinicalWorkspace, 'sm:sticky' => ! $isClinicalWorkspace])>
                         <div @class(['mx-auto flex min-h-16 items-center px-4 sm:min-h-20 sm:px-6', 'py-3 sm:py-2' => ! $isClinicalWorkspace, 'max-w-[1680px] lg:px-6' => $isClinicalWorkspace, 'max-w-[1440px] lg:px-10' => ! $isClinicalWorkspace])>

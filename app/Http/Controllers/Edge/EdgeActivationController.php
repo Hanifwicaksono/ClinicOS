@@ -23,15 +23,6 @@ class EdgeActivationController extends Controller
             return response()->json(['message' => 'Kode aktivasi salah, sudah dipakai, atau kedaluwarsa. Minta kode baru dari admin klinik.'], 422);
         }
 
-        $node = $registered['node']->load('branch');
-
-        return response()->json([
-            'node_key' => $node->node_key,
-            'node_secret' => $registered['secret'],
-            'node_name' => $node->name,
-            'branch_code' => $node->branch->code,
-            'branch_name' => $node->branch->name,
-            'cloud_url' => config('app.url'),
-        ]);
+        return response()->json(EdgeNodeRegistrar::identity($registered));
     }
 }

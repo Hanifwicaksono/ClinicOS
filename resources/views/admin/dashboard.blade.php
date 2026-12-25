@@ -77,6 +77,12 @@
                             <span class="min-w-0 flex-1 text-sm font-semibold text-slate-700">{{ $item['label'] }}</span>
                         </a>
                     @endforeach
+                    @unless (config('edge.enabled'))
+                        <a href="{{ route('admin.offline.index') }}" wire:navigate class="flex items-center gap-3 rounded-2xl border border-dashed border-slate-200 p-4 transition hover:border-clinic-200 hover:bg-clinic-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-500" data-dashboard-offline>
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-500" aria-hidden="true">+</span>
+                            <span class="min-w-0 flex-1 text-sm font-semibold text-slate-700">Mode offline <span class="font-normal text-slate-500">(opsional)</span></span>
+                        </a>
+                    @endunless
                 </div>
                 @if ($branches)<p class="mt-6 border-t border-slate-100 pt-6 text-xs font-bold uppercase tracking-wider text-slate-500">Seluruh klinik</p>@endif
                 <dl @class(['grid grid-cols-2 gap-3 sm:grid-cols-4', 'mt-3' => $branches, 'mt-6 border-t border-slate-100 pt-6' => ! $branches])>

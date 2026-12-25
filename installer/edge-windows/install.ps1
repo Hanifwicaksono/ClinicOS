@@ -5,11 +5,15 @@
 
 .DESCRIPTION
     Pemasangan pertama: unduh PHP, MariaDB, Caddy, dan NSSM (dicek SHA-256 dari versions.psd1), pasang
-    aplikasi dari paket rilis, buat database lokal, hubungkan ke cloud dengan kode aktivasi, lalu daftarkan
-    layanan Windows yang menyala otomatis saat PC hidup.
+    aplikasi dari paket rilis, buat database lokal, lalu daftarkan layanan Windows yang menyala otomatis saat
+    PC hidup. Tanpa -ActivationCode, installer membuka halaman "Hubungkan PC ini" agar owner login dan memilih
+    cabang. Dengan -ActivationCode (kode dari halaman Mode offline), PC langsung terhubung tanpa login.
 
     Menjalankan ulang dengan paket rilis baru = pembaruan: database dicadangkan dulu, .env dan storage
     dipertahankan, lalu migrasi dijalankan.
+
+.EXAMPLE
+    .\install.ps1 -AppZip .\clinicos-edge.zip -CloudUrl https://clinicos.id
 
 .EXAMPLE
     .\install.ps1 -AppZip .\clinicos-edge.zip -CloudUrl https://clinicos.id -ActivationCode ABCD-2345
@@ -22,7 +26,9 @@ param(
     [string]$CloudUrl,
     [string]$ActivationCode,
     [string]$InstallDir = 'C:\ClinicOS',
-    [ValidateRange(1, 16)][int]$PhpWorkers = 4
+    [ValidateRange(1, 16)][int]$PhpWorkers = 4,
+    # Rename this PC to CLINICOS so other Windows computers on the LAN can open http://clinicos (needs a restart; tablets often cannot use it).
+    [switch]$NameClinicos
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,14 +58,16 @@ function Get-Package([string]$name) {
         throw "Url/Sha256 untuk $name belum diisi di versions.psd1."
     }
 
-    $zip = Join-Path $downloads "$name.zip"
+    # The one-file installer brings the packages along; only a bare script run downloads them.
+    $bundled = Join-Path $PSScriptRoot "packages\$name.zip"
+    $zip = if (Test-Path $bundled) { $bundled } else { Join-Path $downloads "$name.zip" }
     if (-not (Test-Path $zip) -or (Get-FileHash $zip -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) {
         Write-Host "Mengunduh $name ..."
         Invoke-WebRequest -Uri $package.Url -OutFile $zip -UseBasicParsing
     }
 
     if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) {
-        Remove-Item $zip -Force
+        if ($zip -ne $bundled) { Remove-Item $zip -Force }
         throw "Hash $name tidak cocok dengan versions.psd1. Unduhan ditolak."
     }
 
@@ -110,13 +118,14 @@ function Get-LanAddress {
     if ($address) { $address.IPAddress } else { 'localhost' }
 }
 
-if (-not $isUpdate -and (-not $CloudUrl -or -not $ActivationCode)) {
-    throw 'Pemasangan pertama butuh -CloudUrl dan -ActivationCode (kode dari halaman Cabang di cloud).'
+if (-not $isUpdate -and -not $CloudUrl) {
+    throw 'Pemasangan pertama butuh -CloudUrl (alamat ClinicOS cloud klinik).'
 }
 if (-not (Test-Path $AppZip)) { throw "Paket rilis $AppZip tidak ditemukan." }
 
 $versions = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'versions.psd1')
 New-Item -ItemType Directory -Force -Path $runtime, $configDir, $logDir, $downloads | Out-Null
+Start-Transcript -Path (Join-Path $logDir 'install.log') -Append | Out-Null
 
 if ($isUpdate) {
     Write-Step 'Mencadangkan database sebelum pembaruan'
@@ -191,6 +200,7 @@ if (-not $isUpdate) {
     Set-EnvValue 'REVERB_SERVER_HOST' '127.0.0.1'
     Set-EnvValue 'REVERB_ALLOWED_ORIGINS' '*'
     Set-EnvValue 'EDGE_MYSQLDUMP' (Find-Exe $mariaDir 'mariadb-dump.exe')
+    Set-EnvValue 'EDGE_CLOUD_URL' $CloudUrl.TrimEnd('/')
     Invoke-Artisan @('key:generate', '--force')
 }
 
@@ -198,7 +208,7 @@ Write-Step 'Memperbarui struktur database'
 Invoke-Artisan @('migrate', '--force')
 if (-not (Test-Path (Join-Path $appDir 'public\storage'))) { Invoke-Artisan @('storage:link') }
 
-if (-not $isUpdate) {
+if (-not $isUpdate -and $ActivationCode) {
     Write-Step 'Menghubungkan PC ini ke cloud'
     Invoke-Artisan @('edge:activate', $ActivationCode, "--cloud=$CloudUrl", "--name=$env:COMPUTERNAME")
 }
@@ -245,6 +255,15 @@ if (-not $bitlocker -or $bitlocker.ProtectionStatus -ne 'On') {
     Write-Warning "BitLocker belum aktif di $env:SystemDrive. PC ini menyimpan data medis; aktifkan BitLocker agar data aman bila PC hilang."
 }
 
+if ($NameClinicos -and $env:COMPUTERNAME -ne 'CLINICOS') {
+    Rename-Computer -NewName 'CLINICOS' -Force
+    Write-Warning 'Nama PC diganti menjadi CLINICOS. Restart PC ini agar komputer lain bisa membuka http://clinicos.'
+}
+
 $lan = Get-LanAddress
 Write-Host "`nSelesai. Buka ClinicOS di tablet atau komputer lain lewat: http://$lan" -ForegroundColor Green
 Write-Host "Status PC cabang: http://$lan/edge/sync"
+if (-not $isUpdate -and -not $ActivationCode) {
+    Write-Host 'Langkah terakhir: masuk dengan akun admin klinik di browser yang terbuka, lalu pilih cabang PC ini.' -ForegroundColor Yellow
+    Start-Process 'http://localhost/edge/connect'
+}

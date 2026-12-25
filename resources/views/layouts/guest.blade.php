@@ -7,6 +7,11 @@
         <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name', 'ClinicOS') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&family=plus-jakarta-sans:600,700,800&display=swap" rel="stylesheet" />
+        @if (config('edge.enabled'))
+            <link rel="manifest" href="/manifest-edge.webmanifest">
+            <link rel="apple-touch-icon" href="/assets/logo/ClinicOS%20green%20ribbon%20C%20symbol.png">
+            <meta name="apple-mobile-web-app-title" content="ClinicOS">
+        @endif
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">

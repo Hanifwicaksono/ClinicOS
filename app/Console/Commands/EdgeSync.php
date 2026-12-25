@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\Edge\EdgeHeartbeat;
 use App\Services\Edge\EdgePullAgent;
 use App\Services\Edge\EdgeSyncAgent;
 use Illuminate\Console\Attributes\Description;
@@ -12,7 +13,7 @@ use Illuminate\Console\Command;
 #[Description('Kirim perubahan Edge Node ke cloud lalu tarik data klinik dari cloud (dijalankan scheduler tiap menit).')]
 class EdgeSync extends Command
 {
-    public function handle(EdgeSyncAgent $agent, EdgePullAgent $pullAgent): int
+    public function handle(EdgeSyncAgent $agent, EdgePullAgent $pullAgent, EdgeHeartbeat $heartbeat): int
     {
         if (! config('edge.enabled')) {
             $this->warn('EDGE_MODE tidak aktif di mesin ini.');
@@ -42,6 +43,10 @@ class EdgeSync extends Command
 
         if ($pull['error'] !== null) {
             $this->error($pull['error']);
+        }
+
+        if (! $heartbeat->send()) {
+            $this->warn('Laporan kondisi PC ke cloud belum terkirim; dicoba lagi di putaran berikutnya.');
         }
 
         return self::SUCCESS;
