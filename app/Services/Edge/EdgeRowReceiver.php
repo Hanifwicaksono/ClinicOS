@@ -33,6 +33,8 @@ class EdgeRowReceiver
         'patient_cash_closings', 'patient_billing_documents', 'audit_logs',
     ];
 
+    private const DRAFT_RECORD_CHILDREN = ['vital_signs', 'diagnoses', 'treatments', 'prescriptions', 'prescription_items'];
+
     public function __construct(private EdgePullApplier $applier, private SyncRowCodec $codec) {}
 
     /**
@@ -143,7 +145,7 @@ class EdgeRowReceiver
      */
     private function delete(EdgeNode $node, array $item, ?object $existing, \Closure $result): array
     {
-        if (in_array($item['table'], self::UNDELETABLE, true)) {
+        if (in_array($item['table'], self::UNDELETABLE, true) && ! $this->isDraftRecordChild($item['table'], $existing)) {
             return $result('rejected', 'Data klinis dan keuangan tidak dihapus lewat sinkron; koreksi lewat revisi.');
         }
 
@@ -155,6 +157,26 @@ class EdgeRowReceiver
         }
 
         return $result('applied');
+    }
+
+    /**
+     * A doctor saving a draft rewrites its vitals, diagnoses, treatments and prescription, so those deletes
+     * are allowed until the medical record is finalized; after that corrections go through revisions.
+     */
+    private function isDraftRecordChild(string $table, ?object $existing): bool
+    {
+        if ($existing === null) {
+            return in_array($table, self::DRAFT_RECORD_CHILDREN, true);
+        }
+
+        $recordId = match ($table) {
+            'vital_signs', 'diagnoses', 'treatments', 'prescriptions' => $existing->medical_record_id,
+            'prescription_items' => DB::table('prescriptions')->where('id', $existing->prescription_id)->value('medical_record_id'),
+            default => null,
+        };
+
+        return $recordId !== null
+            && DB::table('medical_records')->where('id', $recordId)->whereNull('finalized_at')->exists();
     }
 
     /** Raw writes skip model events, so the change is logged here for the portal and other nodes to see. */

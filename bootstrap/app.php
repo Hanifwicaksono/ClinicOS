@@ -38,7 +38,10 @@ return Application::configure(basePath: dirname(__DIR__))
             '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
             '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
         ]);
-        $middleware->trustHosts();
+        // A branch PC is opened as localhost, by its LAN IP (which DHCP may change) or as http://clinicos; the cloud keeps APP_URL only.
+        $middleware->trustHosts(at: fn (): array => config('edge.enabled')
+            ? ['^localhost$', '^clinicos$', '^(\d{1,3}\.){3}\d{1,3}$']
+            : []);
         $middleware->validateCsrfTokens(except: ['payments/doku/notification', 'edge-sync/*']);
         $middleware->redirectGuestsTo(fn (Request $request): string => route($request->is(
             'admin/*', 'doctor/*', 'receptionist/*', 'platform/*', 'onboarding/*', 'subscription/*', 'queues/*'

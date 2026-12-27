@@ -311,6 +311,44 @@ class EdgeRowSyncTest extends TestCase
         $this->onEdge(fn () => $this->assertSame(0, DB::table('edge_file_uploads')->count()));
     }
 
+    public function test_draft_saved_again_on_edge_replaces_its_diagnoses_and_prescription_on_cloud(): void
+    {
+        ['clinic' => $clinic, 'receptionist' => $receptionist, 'queues' => [$queue]] = $this->edgeQueueContext();
+        $this->registerNodeFor($clinic);
+        $this->pullUntilIdle();
+        $draft = fn (string $medicine): array => [
+            'subjective' => 'Batuk.',
+            'diagnoses' => [['name' => 'ISPA', 'is_primary' => true]],
+            'prescription_items' => [['medicine_name' => $medicine, 'dosage' => '500 mg', 'frequency' => '3x1', 'quantity' => 10]],
+        ];
+
+        $visitUuid = $this->onEdge(function () use ($queue, $receptionist, $draft): string {
+            $edgeQueue = Queue::query()->where('uuid', $queue->uuid)->sole();
+            $doctorUser = Doctor::query()->sole()->user;
+            app(QueueWorkflowService::class)->checkIn($edgeQueue, User::query()->where('uuid', $receptionist->uuid)->sole());
+            app(QueueWorkflowService::class)->call($edgeQueue->refresh(), $doctorUser);
+            $this->actingAs($doctorUser)->postJson(route('doctor.visits.start', $edgeQueue))->assertOk();
+            $visit = Visit::query()->sole();
+            $this->putJson(route('doctor.visits.save', $visit), [...$this->recordVersions($visit), ...$draft('Amoksisilin')])->assertOk();
+
+            return $visit->uuid;
+        });
+        $this->pushFromEdge();
+
+        $this->onEdge(function () use ($visitUuid, $draft): void {
+            $visit = Visit::query()->where('uuid', $visitUuid)->sole();
+            $this->actingAs(Doctor::query()->sole()->user)
+                ->putJson(route('doctor.visits.save', $visit), [...$this->recordVersions($visit), ...$draft('Parasetamol')])
+                ->assertOk();
+        });
+        $stats = $this->pushFromEdge();
+
+        $this->assertSame(0, $stats['failed'] + $stats['conflicts']);
+        $record = Visit::query()->where('uuid', $visitUuid)->sole()->medicalRecord;
+        $this->assertCount(1, $record->diagnoses);
+        $this->assertSame(['Parasetamol'], $record->prescription->items->pluck('medicine_name')->all());
+    }
+
     public function test_cloud_moves_only_photos_of_the_node_clinic(): void
     {
         Storage::fake('local');

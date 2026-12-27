@@ -3,6 +3,7 @@
 namespace App\Services\Edge;
 
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Process;
 
 /**
  * Edge side: stores the node identity the cloud handed out in this PC's .env.
@@ -25,6 +26,12 @@ class EdgeEnvironment
             'EDGE_CLOUD_URL' => rtrim($cloudUrl, '/'),
         ]);
         Artisan::call('config:clear');
+
+        // The scheduler, queue and Reverb keep the environment they started with and hand it to every command
+        // they spawn (dotenv never overrides it), so they would keep signing with the old, empty node identity.
+        if (PHP_OS_FAMILY === 'Windows') {
+            Process::timeout(60)->run(['powershell', '-NoProfile', '-Command', 'Restart-Service ClinicOS-Scheduler, ClinicOS-Queue, ClinicOS-Reverb']);
+        }
     }
 
     /**

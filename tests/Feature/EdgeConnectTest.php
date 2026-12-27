@@ -71,6 +71,19 @@ class EdgeConnectTest extends TestCase
         $this->postJson(route('edge.cloud-connect.register'), ['token' => str_repeat('x', 48), 'branch_id' => 1, 'name' => 'PC'])->assertStatus(422);
     }
 
+    public function test_unverified_email_and_repeated_wrong_passwords_are_refused(): void
+    {
+        ['admin' => $admin] = $this->edgeQueueContext();
+        $admin->forceFill(['email_verified_at' => null])->save();
+        $this->postJson(route('edge.cloud-connect.branches'), ['email' => $admin->email, 'password' => 'password'])->assertForbidden();
+
+        $admin->forceFill(['email_verified_at' => now()])->save();
+        foreach (range(1, 5) as $attempt) {
+            $this->postJson(route('edge.cloud-connect.branches'), ['email' => $admin->email, 'password' => 'salah'])->assertStatus(422);
+        }
+        $this->postJson(route('edge.cloud-connect.branches'), ['email' => $admin->email, 'password' => 'password'])->assertStatus(429);
+    }
+
     public function test_branch_of_another_clinic_or_a_lapsed_subscription_is_refused(): void
     {
         ['admin' => $admin] = $this->edgeQueueContext();

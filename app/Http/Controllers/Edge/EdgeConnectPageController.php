@@ -83,7 +83,9 @@ class EdgeConnectPageController extends Controller
 
         try {
             $response = Http::timeout(30)->acceptJson()->post($cloud.$path, $payload);
-        } catch (ConnectionException) {
+        } catch (ConnectionException $exception) {
+            report($exception);
+
             throw ValidationException::withMessages([$errorField => 'Tidak bisa menghubungi cloud. Pastikan PC ini tersambung ke internet lalu coba lagi.']);
         }
 

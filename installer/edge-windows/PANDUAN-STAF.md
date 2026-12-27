@@ -1,7 +1,8 @@
 # ClinicOS di cabang: panduan singkat untuk staf
 
-**Buka ClinicOS lewat alamat cabang:** `http://___.___.___.___` (ditulis oleh teknisi saat pemasangan).
-Jangan pakai alamat cloud di komputer dan tablet cabang.
+**Buka ClinicOS lewat PC cabang**, bukan lewat alamat cloud:
+- **Tablet:** ketuk ikon **ClinicOS** di layar utama. Belum ada ikonnya? Buka alamat cloud seperti biasa saat internet menyala, login, ketuk **Buka PC cabang**, lalu ikuti petunjuk **Pasang ikon ClinicOS di layar utama**.
+- **Komputer:** buka `http://clinicos`, atau alamat ini: `http://___.___.___.___`
 
 ## Kalau internet mati
 
@@ -30,4 +31,4 @@ Yang butuh internet:
 
 1. Pastikan PC cabang menyala dan terhubung ke WiFi/LAN klinik.
 2. Nyalakan ulang PC cabang, lalu tunggu 2 menit.
-3. Kalau masih tidak bisa, hubungi teknisi: `______________`
+3. Kalau masih tidak bisa, hubungi owner atau teknisi: `______________`. Owner bisa melihat kondisi PC cabang dari mana saja di cloud, menu **Mode offline**.

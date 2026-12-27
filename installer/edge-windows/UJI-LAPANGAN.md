@@ -4,10 +4,23 @@ Jalankan di cabang percontohan setelah PC cabang terpasang (lihat README.md). Du
 
 Versi otomatis dari skenario ini ada di `tests/Feature/EdgeRowSyncTest.php`. Uji lapangan memeriksa apa yang tidak bisa dicek test: jaringan, PC, dan cara staf bekerja.
 
+## S0. Owner memasang sendiri (target: kurang dari 30 menit, tanpa teknisi)
+
+Owner yang memasang; pendamping hanya mencatat dan tidak membantu kecuali owner menyerah. Mulai stopwatch saat owner membuka cloud.
+
+1. Di PC Windows cabang, owner membuka cloud → **Mode offline** → **Unduh installer**.
+2. Owner menjalankan installer, melewati peringatan biru Windows (**More info → Run anyway**), lalu mengikuti layar installer.
+3. Di halaman **Hubungkan PC ini**, owner masuk dengan akun admin klinik dan memilih cabang.
+4. Owner membuka cloud di tablet lewat WiFi cabang, mengetuk **Buka PC cabang**, lalu memasang ikon ClinicOS di layar utama tablet.
+
+- [ ] Selesai dalam kurang dari 30 menit. Catat waktunya: ____ menit.
+- [ ] Catat setiap titik owner ragu atau bertanya, beserta foto layarnya. Foto ini dipakai untuk panduan bergambar.
+- [ ] Halaman **Mode offline** di cloud berubah dari "Menyalin data N%" menjadi **Siap** tanpa dimuat ulang.
+
 ## Persiapan
 
 - [ ] Halaman `/edge/sync` di PC cabang menunjukkan lampu **hijau**, salinan awal sudah 100%, dan halaman **Mode offline** di cloud menunjukkan cabang ini **Siap**.
-- [ ] Tablet dokter dan komputer kasir membuka alamat LAN PC cabang, bukan alamat cloud.
+- [ ] Tablet dokter dan komputer kasir membuka PC cabang (lewat ikon di layar utama atau `http://clinicos`), bukan alamat cloud.
 - [ ] Catat jumlah pasien, kunjungan, dan tagihan cabang di cloud sebelum mulai.
 
 ## S1. Internet mati beberapa jam
@@ -61,6 +74,6 @@ Versi otomatis dari skenario ini ada di `tests/Feature/EdgeRowSyncTest.php`. Uji
 - [ ] PC dimatikan lalu dinyalakan lagi (atau mati listrik): ClinicOS kembali bisa dibuka tanpa ada yang perlu dijalankan.
 - [ ] Antrean di layar TV ruang tunggu dan di tablet ikut berubah secara langsung saat pasien dipanggil (realtime LAN).
 - [ ] Besok paginya, `/edge/sync` menunjukkan cadangan terakhir pukul 21:30.
-- [ ] Jalankan ulang installer dengan paket rilis baru: data dan foto tetap ada.
+- [ ] Jalankan installer `.exe` versi baru di PC yang sama: data dan foto tetap ada, dan PC tidak meminta login owner lagi.
 
 Catat setiap langkah yang gagal, beserta jam dan foto layarnya, sebelum mengulang.

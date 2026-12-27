@@ -359,13 +359,13 @@ class VisitWorkflowService
         ]);
         $hasVitalSign = collect($vitalSignData)->contains(fn ($value): bool => $value !== null && $value !== '');
         if (! $hasVitalSign) {
-            $record->vitalSign()->delete();
+            $record->vitalSign()->get()->each->delete();
         } else {
             $record->vitalSign()->updateOrCreate([], $vitalSignData);
         }
 
         if (array_key_exists('diagnoses', $data)) {
-            $record->diagnoses()->delete();
+            $record->diagnoses()->get()->each->delete();
             $diagnoses = array_values(array_filter(
                 $data['diagnoses'] ?? [],
                 fn (array $item): bool => filled($item['name'] ?? null),
@@ -385,7 +385,7 @@ class VisitWorkflowService
         }
 
         if (array_key_exists('treatments', $data)) {
-            $record->treatments()->delete();
+            $record->treatments()->get()->each->delete();
             foreach (array_values(array_filter($data['treatments'] ?? [], fn (array $item): bool => filled($item['name'] ?? null))) as $index => $treatment) {
                 $record->treatments()->create([
                     ...Arr::only($treatment, ['name', 'description']),
@@ -408,7 +408,8 @@ class VisitWorkflowService
         }
 
         if ($items === [] && blank($data['prescription_notes'] ?? null)) {
-            $record->prescription()->delete();
+            $record->prescription?->items()->get()->each->delete();
+            $record->prescription?->delete();
         } else {
             $prescription = $record->prescription()->updateOrCreate([], ['notes' => $data['prescription_notes'] ?? null]);
             $prescription->items()->get()->each->delete();

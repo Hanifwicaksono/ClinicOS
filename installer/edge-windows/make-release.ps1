@@ -73,7 +73,7 @@ try {
         foreach ($name in $versions.Keys) {
             $package = $versions[$name]
             if (-not $package.Url -or -not $package.Sha256) { throw "Url/Sha256 untuk $name belum diisi di versions.psd1." }
-            $zip = Join-Path $packages "$name.zip"
+            $zip = Join-Path $packages "$name$([IO.Path]::GetExtension($package.Url))"
             Write-Host "Mengunduh $name ..."
             Invoke-WebRequest -Uri $package.Url -OutFile $zip -UseBasicParsing
             if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) { throw "Hash $name tidak cocok dengan versions.psd1." }

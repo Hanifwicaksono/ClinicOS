@@ -52,15 +52,17 @@ function New-Secret([int]$length = 40) {
     -join ($bytes | ForEach-Object { $alphabet[$_ % $alphabet.Length] })
 }
 
-function Get-Package([string]$name) {
+# Path of a verified package file: bundled with the one-file installer, or downloaded for a bare script run.
+function Get-PackageFile([string]$name) {
     $package = $versions[$name]
     if (-not $package.Url -or -not $package.Sha256) {
         throw "Url/Sha256 untuk $name belum diisi di versions.psd1."
     }
 
     # The one-file installer brings the packages along; only a bare script run downloads them.
-    $bundled = Join-Path $PSScriptRoot "packages\$name.zip"
-    $zip = if (Test-Path $bundled) { $bundled } else { Join-Path $downloads "$name.zip" }
+    $file = "$name$([IO.Path]::GetExtension($package.Url))"
+    $bundled = Join-Path $PSScriptRoot "packages\$file"
+    $zip = if (Test-Path $bundled) { $bundled } else { Join-Path $downloads $file }
     if (-not (Test-Path $zip) -or (Get-FileHash $zip -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) {
         Write-Host "Mengunduh $name ..."
         Invoke-WebRequest -Uri $package.Url -OutFile $zip -UseBasicParsing
@@ -71,6 +73,11 @@ function Get-Package([string]$name) {
         throw "Hash $name tidak cocok dengan versions.psd1. Unduhan ditolak."
     }
 
+    $zip
+}
+
+function Get-Package([string]$name) {
+    $zip = Get-PackageFile $name
     $target = Join-Path $runtime $name
     if (Test-Path $target) { Remove-Item $target -Recurse -Force }
     Expand-Archive -Path $zip -DestinationPath $target
@@ -136,6 +143,11 @@ if ($isUpdate) {
     }
 }
 
+Write-Step 'Memasang Microsoft Visual C++ Runtime (dibutuhkan PHP)'
+$vcRedist = Start-Process (Get-PackageFile 'VcRedist') -ArgumentList '/install', '/quiet', '/norestart' -Wait -PassThru
+# 1638: a newer runtime is already installed; 3010: installed, restart pending (PHP still runs).
+if ($vcRedist.ExitCode -notin 0, 1638, 3010) { throw "Visual C++ Runtime gagal dipasang (kode $($vcRedist.ExitCode))." }
+
 Write-Step 'Memasang PHP, Caddy, dan NSSM'
 $phpDir = Get-Package 'Php'
 $php = Join-Path $phpDir 'php.exe'
@@ -150,6 +162,8 @@ $ini = $ini -replace '(?m)^post_max_size = .*$', 'post_max_size = 12M'
 $ini = $ini -replace '(?m)^memory_limit = .*$', 'memory_limit = 512M'
 $ini = $ini -replace '(?m)^;opcache.enable=.*$', 'opcache.enable=1'
 [IO.File]::WriteAllText((Join-Path $phpDir 'php.ini'), $ini)
+& $php -v | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'PHP tidak bisa dijalankan di PC ini (php -v gagal).' }
 $caddy = Find-Exe (Get-Package 'Caddy') 'caddy.exe'
 $nssm = Find-Exe (Get-Package 'Nssm') 'nssm.exe'
 
@@ -173,6 +187,8 @@ if (-not $isUpdate) {
     Write-Step 'Membuat database lokal (MariaDB, hanya bisa diakses dari PC ini)'
     $mariaDir = Get-Package 'MariaDb'
     $dataDir = Join-Path $InstallDir 'data\mariadb'
+    # mariadb-install-db creates only the last folder itself.
+    New-Item -ItemType Directory -Force -Path (Split-Path $dataDir) | Out-Null
     $rootPassword = New-Secret
     $dbPassword = New-Secret
     & (Find-Exe $mariaDir 'mariadb-install-db.exe') "--datadir=$dataDir" "--password=$rootPassword" '--service=ClinicOS-DB' '--port=3306'
@@ -201,11 +217,15 @@ if (-not $isUpdate) {
     Set-EnvValue 'REVERB_ALLOWED_ORIGINS' '*'
     Set-EnvValue 'EDGE_MYSQLDUMP' (Find-Exe $mariaDir 'mariadb-dump.exe')
     Set-EnvValue 'EDGE_CLOUD_URL' $CloudUrl.TrimEnd('/')
+    # key:generate only replaces an existing APP_KEY line.
+    Set-EnvValue 'APP_KEY' ''
     Invoke-Artisan @('key:generate', '--force')
 }
 
 Write-Step 'Memperbarui struktur database'
 Invoke-Artisan @('migrate', '--force')
+# Roles and permissions are matched by name when staff arrive from the cloud, so they must exist locally first.
+Invoke-Artisan @('db:seed', '--class=RoleAndPermissionSeeder', '--force')
 if (-not (Test-Path (Join-Path $appDir 'public\storage'))) { Invoke-Artisan @('storage:link') }
 
 if (-not $isUpdate -and $ActivationCode) {

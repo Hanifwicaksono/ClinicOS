@@ -1,187 +1,53 @@
-# Development Plan: Setup PC cabang yang mudah
+# Development Plan: Perbaikan bug dari uji PC cabang di VM
 
-- Dibuat: 25 Des 2026
-- Status: **Fase A–C selesai; Fase D.1–D.2 ditulis (25 Des 2026, belum di-commit).** D.3 (uji PC Windows bersih) dan Fase E belum. `.exe` pertama (testing, 160 MB) berhasil dibangun 25 Des 2026 dari snapshot perubahan yang belum di-commit; belum pernah dijalankan. Installer disimpan di GitHub Releases (8.2). B.3 dan C.3 belum dicoba di PC Windows sungguhan; ikon layar utama belum dicoba di tablet. IP asli pengunjung kini dibaca dari Cloudflare (`bootstrap/app.php`). Tombol unduh menunggu `EDGE_INSTALLER_URL` (keputusan 8.2). `public_ip` masih alamat Cloudflare sampai real IP disetel (sebelum Fase C).
-- Dasar kerja: branch `staging` (berisi offline-first Fase 0–6, commit `8a0d1bd`, dan workflow deploy staging). Plan offline-first yang lama ada di riwayat git commit itu.
-- Tempat uji: https://testing.clinicos.my.id (deploy otomatis dari branch `staging`).
+- Dibuat: 27 Des 2026
+- Status: **8 dari 8 bug sudah diperbaiki di kode. Sisa: commit, bangun ulang installer, lalu uji ulang di VM bersih.**
+- Dasar kerja: branch `staging` (commit `c5b5813`, Fase A–D "Setup PC cabang yang mudah"). Plan sebelumnya ada di riwayat git commit itu.
+- Tempat uji: VM Hyper-V `PC-Cabang-Uji` (Windows 11 Pro, checkpoint `bersih`), cloud https://testing.clinicos.my.id, installer prerelease `cabang-testing-c5b5813`.
 
-## 1. Tujuan
+## 1. Ringkasan uji
 
-Owner klinik non-teknis bisa memasang PC cabang sendiri, tanpa terminal, kode, atau alamat IP:
+Uji 27 Des 2026 dengan installer `cabang-testing-c5b5813` di VM bersih. Hasil akhir setelah perbaikan manual di VM:
 
-> **Klik "Unduh" di cloud → jalankan installer di PC cabang → login dengan akun owner → pilih cabang → selesai.**
-> Tablet dan komputer lain di klinik menemukan PC cabang sendiri.
+- PC terhubung lewat "Hubungkan PC ini", salinan awal 100% (337 baris).
+- Login staf di PC cabang berhasil, lampu status hijau, dan sinkron otomatis tiap menit berjalan.
+- Cloud menampilkan kartu cabang dan banner "Buka PC cabang".
 
-Ukuran berhasil: di cabang percontohan, owner memasang PC dalam **kurang dari 30 menit tanpa bantuan teknisi**. Waktu menunggu salinan data tidak dihitung.
+Pemasangan **belum** lulus tanpa langkah manual: dibutuhkan 7 perbaikan tangan di VM.
 
-## 2. Keputusan
+## 2. Daftar bug
 
-| No | Keputusan | Tanggal |
-| --- | --- | --- |
-| K1 | **Sertifikat code-signing tidak dipakai dulu.** Installer tidak bertanda tangan, dan panduan menjelaskan peringatan Windows SmartScreen ("More info → Run anyway") | 25 Des 2026 |
-| K2 | Kode pasang PC (`edge:activate`) **tetap ada** sebagai jalan cadangan untuk owner yang login dengan Google (tidak punya password) dan untuk teknisi | 25 Des 2026 |
-| K3 | Pembaruan otomatis PC cabang tetap ditunda sampai setelah pilot (keputusan 22 Des 2026) | 22 Des 2026 |
+| No | Bug | Gejala di VM | Penyebab | Perbaikan | Status |
+| --- | --- | --- | --- | --- | --- |
+| B1 | Folder data belum ada | `mariadb-install-db gagal`: *Can't create data directory* | MariaDB hanya membuat folder terakhir, `C:\ClinicOS\data` belum ada | `install.ps1` membuat folder induk dulu | Diperbaiki, belum diuji ulang |
+| B2 | Visual C++ Redistributable tidak ikut | `php artisan key:generate gagal` pada pemasangan kedua | **Dugaan:** PHP untuk Windows butuh VC++ yang tidak ada di Windows baru. Belum dikonfirmasi | Sertakan `vc_redist.x64.exe` (14.44.35211, hash dikunci di `versions.psd1`) di installer, pasang senyap sebelum PHP dipakai, lalu cek `php -v` | Diperbaiki, belum diuji ulang |
+| B3 | Halaman ditolak 400 | `localhost/edge/connect` → *400 Bad Request* | Laravel hanya menerima host sama dengan `APP_URL` (IP LAN), sedangkan browser membuka `localhost` | `bootstrap/app.php`: di PC cabang, `localhost`, `clinicos`, dan alamat IP dipercaya | Diperbaiki, belum diuji ulang |
+| B4 | `APP_KEY` kosong | 500: *No application encryption key* | `.env.edge.example` tidak punya baris `APP_KEY=`; `key:generate` hanya mengganti baris yang ada dan diam-diam tidak menulis | Baris `APP_KEY=` ditambahkan di contoh, dan `install.ps1` membuatnya sebelum `key:generate` | Diperbaiki, belum diuji ulang |
+| B5 | Sertifikat HTTPS tidak dipercaya | "Tidak bisa menghubungi cloud"; curl: *unable to get local issuer certificate* | PHP untuk Windows tidak membawa daftar sertifikat | `AppServiceProvider`: di PC cabang Windows, HTTP keluar memakai daftar sertifikat Windows (`CURLSSLOPT_NATIVE_CA`). Kegagalan koneksi kini dicatat ke `laravel.log` | Diperbaiki, belum diuji ulang |
+| B6 | Staf tidak punya role | Login ditolak; `role: []` | Role dicocokkan berdasarkan nama, tetapi installer tidak pernah membuat daftar role di PC cabang, jadi penetapan role dilewati diam-diam | `install.ps1` menjalankan `RoleAndPermissionSeeder` setelah migrasi | Diperbaiki, belum diuji ulang |
+| B7 | Sinkron otomatis ditolak 401 | Salinan tertahan 0%, lampu merah "tanda tangan tidak valid"; sinkron manual berhasil | Scheduler, queue, dan Reverb membaca `.env` saat menyala (sebelum PC terhubung) dan mewariskannya ke perintah yang mereka jalankan | `EdgeEnvironment::connect` me-restart ketiga layanan setelah menulis `.env` | Diperbaiki, belum diuji ulang |
+| B8 | Data RME berlipat di cloud | Riwayat sinkron: `prescription_items` **Ditolak** | Simpan draft menghapus lalu membuat ulang diagnosis, tindakan, tanda vital, dan resep. Hapus item resep ditolak cloud; hapus lainnya lewat query dan tidak tercatat untuk sinkron | `VisitWorkflowService` menghapus lewat model; cloud menerima hapus data tersebut selama RME masih draft | Diperbaiki, test baru lulus |
 
-## 3. Alur sekarang vs target
+Catatan lain:
+- `Restart-Service ClinicOS-*` di VM ditolak "Cannot open service". Penyebabnya belum diketahui (kemungkinan PowerShell tidak benar-benar Administrator). Ini berpengaruh pada B7: kalau proses web tidak boleh me-restart layanan, perbaikan B7 tidak jalan.
+- Data uji di cloud testing untuk kunjungan yang dicoba di VM kemungkinan memuat item resep ganda akibat B8.
 
-| Langkah | Sekarang | Target |
-| --- | --- | --- |
-| Menyiapkan installer | Mengisi hash di `versions.psd1`, `make-release.ps1`, menyalin folder | Unduh satu file dari cloud |
-| Memasang | PowerShell sebagai Administrator, perintah panjang | Double-click `ClinicOS-Cabang-Setup.exe`, Next → Selesai |
-| Menghubungkan ke cloud | Buat kode di halaman Cabang, ketik kode di perintah | Browser di PC terbuka sendiri: login akun owner, pilih cabang |
-| Memantau | Halaman login PC atau `/edge/sync` di PC | Halaman "Mode offline" di cloud: status tiap cabang langsung terlihat |
-| Tablet terhubung | Teknisi mengetik IP, router diatur IP tetap | Tablet membuka ClinicOS seperti biasa, lalu diarahkan ke PC cabang dan dibuatkan ikon |
+## 3. Plan perbaikan
 
-## 4. Rancangan
+| No | Langkah | Selesai bila | Status |
+| --- | --- | --- | --- |
+| P1 | Perbaiki B1, B3–B8 di kode, dengan test untuk B8 | Test terkait lulus | Selesai (51 test terkait lulus) |
+| P2 | Konfirmasi penyebab B2 di VM bersih, lalu sertakan dan pasang `vc_redist.x64.exe` di installer | `php -v` jalan di Windows baru tanpa langkah manual | Kode selesai; konfirmasi di VM ikut P5 |
+| P3 | Jalankan full suite, lalu commit semua perbaikan ke `staging`, termasuk teks Fase E yang belum di-commit | Full suite lulus, staging ter-deploy | Belum |
+| P4 | Bangun ulang installer dari commit P3, unggah prerelease baru, ganti `EDGE_INSTALLER_URL` di `.env` staging | Tombol Unduh memberi installer baru | Belum |
+| P5 | Uji ulang di VM dari checkpoint `bersih`: pasang, hubungkan, salinan awal, login staf, lampu hijau | Lulus **tanpa satu pun langkah manual** | Belum |
+| P6 | Pastikan restart layanan dari proses web berhasil (B7), atau ganti caranya bila ditolak | Sinkron otomatis jalan langsung setelah terhubung, tanpa restart VM | Belum |
+| P7 | Uji lanjutan di VM: internet mati lalu tersambung lagi, simpan draft RME berulang, restart PC, pembaruan installer, port 80 terpakai (IIS) | Data sampai ke cloud sekali saja dan tanpa ganda | Belum |
+| P8 | Bersihkan data uji rusak di cloud testing (opsional) | Kunjungan uji tidak memuat item ganda | Belum |
 
-### 4.1 Laporan rutin PC cabang ke cloud (dasar fase A dan C)
+Urutan: **P2 → P3 → P4 → P5 → P6 → P7**. P8 kapan saja.
 
-Setiap sinkron, PC cabang mengirim ringkasan kondisinya lewat endpoint bertanda tangan `POST /edge-sync/heartbeat`. Isinya:
-- progres salinan awal (%);
-- jumlah data menunggu terkirim;
-- lampu status (hijau, kuning, merah) dan alasannya, diambil dari `EdgeHealth`;
-- alamat LAN, versi protokol, dan versi aplikasi.
+## 4. Pelajaran
 
-Cloud menyimpannya di kolom baru `edge_nodes.status` (JSON), bersama `edge_nodes.public_ip`: IP publik yang terlihat cloud saat PC itu sinkron.
-
-### 4.2 Aktivasi lewat login (fase B)
-
-1. Installer memasang tanpa kode. PC cabang yang belum terhubung mengarahkan semua halaman ke halaman lokal **"Hubungkan PC ini"** (`/edge/connect`).
-2. Owner mengisi email dan password akun cloud-nya. PC cabang meneruskannya **langsung ke cloud lewat HTTPS** (`POST /edge-sync/connect`). Password tidak pernah disimpan di PC.
-3. Cloud memeriksa:
-   - akun aktif, email terverifikasi, dan berperan Clinic Admin dengan izin `clinic.update`;
-   - langganan klinik aktif.
-
-   Kalau lolos, cloud membalas daftar cabang klinik itu.
-4. Owner memilih cabang. Cloud mendaftarkan node lewat `EdgeNodeRegistrar::register`, sama seperti kode pasang, lalu membalas key dan secret. PC menulis `.env` dengan logika yang sama seperti `edge:activate`, kemudian salinan awal dimulai.
-5. Kalau cabang itu sudah punya PC aktif, ditampilkan pilihan **"Ganti PC lama"**. Pilihan ini mencabut node lama, lalu mendaftarkan yang baru, dengan konfirmasi jelas.
-6. Keamanan:
-   - batas percobaan (throttle per IP dan per email);
-   - audit log `edge.node.connected`;
-   - cloud wajib `https://`, kecuali mode lokal untuk pengembangan;
-   - halaman connect hanya muncul selama PC belum terhubung.
-
-### 4.3 Halaman "Mode offline" di cloud (fase A)
-
-- Langkah ke-5 di `/onboarding/setup` bertanda **opsional**, jadi tidak menghalangi onboarding selesai. Langkah ini juga bisa dibuka dari menu admin.
-- Satu kartu per cabang. Statusnya diperbarui otomatis lewat polling, seperti indikator Edge yang sudah ada:
-  - belum ada PC;
-  - menyalin data N%;
-  - siap;
-  - perlu perhatian (dengan alasannya);
-  - tidak sinkron sejak X.
-- Isi halaman:
-  - tombol **Unduh installer** dan petunjuk 3 langkah bergambar;
-  - tombol **Cabut PC**;
-  - kode pasang sebagai cadangan, disembunyikan di "Cara lain".
-- Kolom PC cabang di halaman Cabang (Fase 5 lama) dipindah ke halaman ini, supaya semua urusan PC cabang ada di satu tempat.
-
-### 4.4 Tablet menemukan PC cabang (fase C)
-
-1. **Cloud mengarahkan.** Staf membuka ClinicOS di cloud dan login. Kalau semua syarat ini terpenuhi, cloud menampilkan layar **"Cabang ini memakai PC lokal"** dengan tombol **Buka PC cabang**, yang membuka alamat LAN dari heartbeat:
-   - IP publik browser sama dengan `public_ip` PC cabang aktif klinik itu;
-   - staf terdaftar di cabang tersebut.
-2. **Ikon di layar utama.** PC cabang punya manifest web (nama "ClinicOS Cabang", ikon, `start_url` `/`). Setelah login di PC cabang pertama kali, muncul petunjuk "Tambahkan ke layar utama" untuk Android dan iPad. Ikon itu selalu membuka PC cabang, termasuk saat internet mati.
-3. **Nama tetap untuk komputer Windows.** Installer menawarkan mengganti nama komputer menjadi `CLINICOS`, sehingga komputer lain cukup membuka `http://clinicos`. Ini butuh restart, dan tidak diandalkan untuk tablet.
-4. Batasan yang diterima:
-   - **IP publik bersama (CGNAT):** layar ini bisa muncul untuk staf klinik yang sama di jaringan lain. Dampaknya kecil, karena tombolnya hanya membuka alamat LAN yang tidak bisa dijangkau dari luar.
-   - **Login ulang:** staf login satu kali di PC cabang karena alamatnya berbeda.
-
-### 4.5 Installer satu file (fase D)
-
-- `ClinicOS-Cabang-Setup.exe` dibuat dengan **Inno Setup** di mesin pembuat rilis. Ini alat build, bukan dependensi aplikasi; lihat 8.1.
-- Isinya: PHP, MariaDB, Caddy, NSSM, dan paket aplikasi. Versi dan hash-nya dikunci sekali saat build oleh pengelola rilis (`versions.psd1`), jadi pemasangan tidak mengunduh apa pun dari situs pihak ketiga.
-- Cara kerjanya:
-  - menjalankan `install.ps1` yang sudah ada secara senyap, dengan progres "Memasang… 3/6";
-  - selesai dengan membuka browser ke `http://localhost/edge/connect`;
-  - menjalankan ulang `.exe` versi baru berarti memperbarui (perilaku Fase 5 lama tetap).
-- Tanpa sertifikat (K1): panduan menampilkan foto layar SmartScreen dan cara melanjutkannya.
-- Cek lisensi sebelum dibagikan:
-  - PHP License;
-  - MariaDB GPLv2 (wajib menyertakan tautan source);
-  - Caddy Apache-2.0;
-  - NSSM public domain.
-
-## 5. Fase
-
-### Fase A — Laporan PC cabang dan halaman "Mode offline"
-
-| No | Langkah | Selesai bila |
-| --- | --- | --- |
-| A.1 | Migrasi `edge_nodes.status` (JSON) dan `public_ip`, endpoint `/edge-sync/heartbeat`, dipanggil `edge:sync` setiap putaran | Cloud tahu progres, lampu, dan alamat LAN tiap PC |
-| A.2 | Halaman "Mode offline" per cabang dengan status otomatis, unduh, cabut, dan kode cadangan | Owner melihat "Menyalin data 60%" berubah jadi "Siap" tanpa membuka PC |
-| A.3 | Langkah opsional ke-5 di `/onboarding/setup` dan tautan dari dashboard admin | Owner baru menemukan fitur ini tanpa diberi tahu |
-
-### Fase B — Aktivasi lewat login
-
-| No | Langkah | Selesai bila |
-| --- | --- | --- |
-| B.1 | Endpoint cloud `/edge-sync/connect`: periksa akun, daftar cabang, daftarkan node, ganti PC lama | Test: akun bukan admin, salah password, klinik lain, dan langganan mati ditolak |
-| B.2 | Halaman lokal `/edge/connect` dan pengalihan saat PC belum terhubung | PC baru langsung menampilkan halaman login owner |
-| B.3 | `install.ps1` tidak lagi mewajibkan `-ActivationCode`; tanpa kode, aktivasi lewat halaman connect | Pemasangan tanpa kode lulus di PC uji |
-
-### Fase C — Tablet menemukan PC cabang
-
-| No | Langkah | Selesai bila |
-| --- | --- | --- |
-| C.1 | Layar "Cabang ini memakai PC lokal" di cloud | Tablet di WiFi cabang yang membuka alamat cloud diarahkan ke PC cabang |
-| C.2 | Manifest web dan petunjuk "Tambahkan ke layar utama" di PC cabang | Ikon di tablet membuka PC cabang saat internet mati |
-| C.3 | Opsi nama komputer `CLINICOS` di installer | Laptop Windows di LAN bisa membuka `http://clinicos` |
-
-### Fase D — Installer satu file
-
-| No | Langkah | Selesai bila |
-| --- | --- | --- |
-| D.1 | Isi versi dan hash di `versions.psd1`, skrip Inno Setup, build `.exe` dari `make-release.ps1` | Satu file `.exe` dihasilkan dari satu perintah |
-| D.2 | Cara mengunduh dari halaman "Mode offline" (lihat 8.2) | Tombol Unduh memberi `.exe` versi terbaru |
-| D.3 | Uji di PC Windows 10 dan 11 bersih, termasuk port 80 yang sudah terpakai dan pembaruan | Lulus tanpa langkah manual |
-
-### Fase E — Panduan dan pilot
-
-| No | Langkah | Selesai bila |
-| --- | --- | --- |
-| E.1 | Perbarui `PANDUAN-STAF.md`, README installer, dan `UJI-LAPANGAN.md` mengikuti alur baru, dengan foto layar (termasuk SmartScreen) | — |
-| E.2 | Owner percontohan memasang sendiri dengan testing.clinicos.my.id sebagai cloud, lalu menjalankan skenario S1–S6 | Kurang dari 30 menit tanpa teknisi (bagian 1) |
-
-Urutan pengerjaan: **A → B → C → D → E**. A dan B bisa diuji tanpa installer, memakai laptop sebagai PC cabang seperti uji manual sekarang.
-
-## 6. Verifikasi
-
-Test baru (feature test cloud + Edge dalam satu proses, seperti `EdgeRowSyncTest`):
-- Heartbeat tersimpan dan halaman "Mode offline" menampilkan progres serta lampu yang benar.
-- Connect ditolak untuk:
-  - akun Receptionist atau Doctor;
-  - salah password;
-  - email belum terverifikasi;
-  - akun nonaktif;
-  - langganan tidak aktif;
-  - percobaan berulang (throttle).
-- Connect berhasil, salinan awal berjalan, dan `/edge/connect` tidak bisa dibuka lagi setelah PC terhubung.
-- "Ganti PC lama" mencabut node lama: kiriman node lama ditolak.
-- Layar pengarah hanya muncul untuk staf klinik dan cabang yang benar dengan IP publik yang sama.
-
-Checklist per PR:
-- [ ] Test terkait lulus, lalu full suite lulus sebelum commit.
-- [ ] `vendor/bin/pint --dirty --format agent` dan `npm run build`.
-- [ ] Dicoba di testing.clinicos.my.id (push ke `staging`).
-- [ ] Cloud tanpa PC cabang berperilaku sama seperti sebelumnya.
-
-## 7. Risiko
-
-- **Password owner melewati PC cabang.** Mitigasi:
-  - diteruskan langsung lewat HTTPS dan tidak disimpan maupun ditulis ke log;
-  - throttle dan audit log.
-
-  Kode pasang tetap tersedia untuk yang tidak nyaman.
-- **SmartScreen membuat owner ragu** tanpa sertifikat (K1). Mitigasi: foto layar di panduan dan di halaman unduh. Dievaluasi lagi setelah pilot.
-- **Antivirus memblokir installer tanpa tanda tangan.** Mitigasi: uji dengan Windows Defender di D.3, dan catat langkah pengecualian bila perlu.
-- **IP LAN PC berubah** (DHCP). Mitigasi: heartbeat selalu mengirim alamat terbaru. Ikon di tablet yang memakai IP lama perlu dibuat ulang; petunjuk ada di halaman PC cabang. Nama `CLINICOS` membantu untuk komputer Windows.
-- **Ukuran unduhan besar** (PHP, MariaDB, dan aplikasi). Mitigasi: unduh sekali, dan pembaruan memakai file yang sama.
-
-## 8. Perlu keputusan
-
-1. **Inno Setup** sebagai alat build installer (gratis, dipasang di mesin pembuat rilis, bukan dependensi aplikasi). Setuju? ya
-2. **Tempat menyimpan file installer:**
-   - GitHub Releases (repo publik, tanpa beban VPS); atau
-   - file di VPS yang disajikan cloud (bisa dibatasi untuk owner yang login). (sarankan)
-3. **Nama komputer `CLINICOS`:** ditawarkan sebagai pilihan di installer (ya), atau dilakukan otomatis?
+- Test otomatis tidak menangkap B1–B7. Test berjalan di satu mesin dengan role yang sudah dibuat, tanpa HTTPS sungguhan, tanpa layanan Windows, dan dengan pengecekan host dimatikan. Uji di Windows bersih wajib sebelum setiap rilis installer.
+- Beberapa kegagalan "diam" (B4, B6) lebih berbahaya daripada error yang jelas. Installer sebaiknya memeriksa hasilnya sendiri di akhir: `APP_KEY` terisi, role ada, dan sinkron pertama berhasil.

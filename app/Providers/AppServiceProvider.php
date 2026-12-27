@@ -9,6 +9,7 @@ use App\Services\TranscriptionProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -34,6 +35,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // PHP for Windows ships no CA bundle; a branch PC trusts the certificates Windows already has.
+        if (config('edge.enabled') && PHP_OS_FAMILY === 'Windows') {
+            Http::globalOptions(['curl' => [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA]]);
+        }
+
         RateLimiter::for('voice', fn (Request $request): Limit => Limit::perMinute(120)
             ->by((string) ($request->user()?->clinic_id ?? $request->ip())));
         RateLimiter::for('checkout', fn (Request $request): Limit => Limit::perMinute(5)
