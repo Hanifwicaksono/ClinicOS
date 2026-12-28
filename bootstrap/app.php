@@ -43,7 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ? ['^localhost$', '^clinicos$', '^(\d{1,3}\.){3}\d{1,3}$']
             : []);
         $middleware->validateCsrfTokens(except: ['payments/doku/notification', 'edge-sync/*']);
-        $middleware->redirectGuestsTo(fn (Request $request): string => route($request->is(
+        $middleware->redirectGuestsTo(fn (Request $request): string => route(config('edge.enabled') || $request->is(
             'admin/*', 'doctor/*', 'receptionist/*', 'platform/*', 'onboarding/*', 'subscription/*', 'queues/*'
         ) ? 'admin.login' : 'login'));
 

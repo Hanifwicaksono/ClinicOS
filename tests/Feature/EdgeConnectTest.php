@@ -9,7 +9,9 @@ use App\Services\SubscriptionService;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Route;
 use Tests\Feature\Concerns\BuildsEdgeQueueContext;
 use Tests\TestCase;
 
@@ -112,7 +114,7 @@ class EdgeConnectTest extends TestCase
         $this->get(route('login'))->assertRedirect(route('edge.connect.show'));
         $this->post(route('edge.connect.login'), ['email' => 'owner@klinik.test', 'password' => 'rahasia'])->assertRedirect(route('edge.connect.show'));
         $this->get(route('edge.connect.show'))->assertOk()->assertSee('Cabang Utama')->assertDontSee('rahasia');
-        $this->post(route('edge.connect.register'), ['branch_id' => 7])->assertRedirect(route('login'));
+        $this->post(route('edge.connect.register'), ['branch_id' => 7])->assertRedirect(route('admin.login'));
 
         Http::assertSent(fn (Request $request): bool => $request->url() === 'https://cloud.clinicos.test/edge-sync/connect' && $request['token'] === str_repeat('t', 48) && $request['branch_id'] === 7);
         $env = file_get_contents($envDirectory.'/.env');
@@ -120,6 +122,21 @@ class EdgeConnectTest extends TestCase
         $this->assertStringContainsString('EDGE_NODE_SECRET="rahasia baru"', $env);
         $this->assertStringContainsString('EDGE_BRANCH_CODE=C1', $env);
         $this->assertStringNotContainsString('owner@klinik.test', $env, 'Login owner tidak disimpan di PC.');
+    }
+
+    public function test_branch_pc_pages_open_on_localhost_when_app_url_is_its_lan_ip(): void
+    {
+        config(['app.url' => 'http://172.27.75.45', 'edge.enabled' => true, 'edge.node_key' => null]);
+        Route::setRoutes(new RouteCollection);
+        Route::middleware('web')->group(base_path('routes/web.php'));
+        Route::getRoutes()->refreshNameLookups();
+
+        $this->get('http://localhost/edge/connect')->assertOk()->assertSee('Hubungkan PC ini');
+        $this->get('http://172.27.75.45/edge/connect')->assertOk();
+
+        config(['edge.node_key' => 'edge_terhubung']);
+        $this->get('http://localhost/')->assertRedirect(route('admin.login'));
+        $this->get('http://localhost/receptionist/dashboard')->assertRedirect(route('admin.login'));
     }
 
     public function test_connect_page_does_not_exist_on_the_cloud_or_a_connected_pc(): void

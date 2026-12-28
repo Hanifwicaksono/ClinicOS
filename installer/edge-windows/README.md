@@ -29,7 +29,7 @@ Lisensi paket yang ikut: PHP License, MariaDB GPLv2 (source: https://mariadb.org
 
 1. Di PC Windows cabang, buka cloud → **Mode offline** → **Unduh installer**.
 2. Jalankan `ClinicOS-Cabang-Setup.exe`. Windows menampilkan layar biru "Windows protected your PC" karena installer belum bertanda tangan: klik **More info → Run anyway**, lalu **Yes** saat diminta izin administrator.
-3. Ikuti layar installer (5–15 menit). Jendela biru PowerShell menampilkan langkahnya; jangan ditutup.
+3. Ikuti layar installer (5–15 menit). Progress bar menunjukkan langkah yang sedang berjalan; PC jangan dimatikan.
 4. Browser membuka **Hubungkan PC ini**: masuk dengan akun admin klinik, lalu pilih cabang.
 
 Menjalankan installer versi baru di PC yang sama = memperbarui; database dicadangkan dulu. Kalau gagal, catatannya ada di `C:\ClinicOS\logs\install.log`.

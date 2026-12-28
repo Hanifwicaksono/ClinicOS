@@ -485,7 +485,10 @@ class EdgeRowSyncTest extends TestCase
         $status = $this->node->refresh()->status;
         $this->assertSame(100, $status['snapshot_progress']);
         $this->assertSame(EdgeCloudClient::PROTOCOL, $status['protocol']);
-        $this->assertSame('yellow', $status['level'], 'PC baru belum punya cadangan malam.');
+        $this->assertNotContains('Belum ada cadangan database dalam 36 jam terakhir.', $status['reasons'], 'PC baru belum sempat membuat cadangan malam; itu bukan masalah.');
+
+        $this->travel(37)->hours();
+        $this->onEdge(fn () => app(EdgeHeartbeat::class)->send());
         $this->actingAs($admin)->get(route('admin.offline.cards'))
             ->assertSee('data-offline-state="yellow"', false)
             ->assertSee('Belum ada cadangan database dalam 36 jam terakhir.');

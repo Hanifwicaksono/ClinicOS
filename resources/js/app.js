@@ -17,3 +17,8 @@ import './voice-scribe';
 import './booking-form';
 import './patient-duplicates';
 import './form-feedback';
+
+// The branch PC copies its data in the background; reload until the copy is done so staff see the progress move.
+if (document.querySelector('[data-edge-snapshot-progress]')) {
+    setTimeout(() => window.location.reload(), 10000);
+}

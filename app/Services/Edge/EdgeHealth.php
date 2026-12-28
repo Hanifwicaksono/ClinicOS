@@ -37,7 +37,7 @@ class EdgeHealth
 
         if ($error = EdgeState::get('backup_error')) {
             $red[] = 'Cadangan malam gagal: '.$error;
-        } elseif ($lastBackupAt === null || $lastBackupAt->lt(now()->subHours(36))) {
+        } elseif (($lastBackupAt ?? $this->workingSince())->lt(now()->subHours(36))) {
             $yellow[] = 'Belum ada cadangan database dalam 36 jam terakhir.';
         }
 
@@ -64,6 +64,18 @@ class EdgeHealth
         };
 
         return ['level' => $level, 'headline' => $headline, 'reasons' => [...$red, ...$yellow], 'lan_urls' => $this->lanUrls(), 'disk_free_percent' => $diskFree, 'last_backup_at' => $lastBackupAt];
+    }
+
+    /** A new PC has had no night yet to make its first backup, so its age counts as the last backup. */
+    private function workingSince(): CarbonImmutable
+    {
+        if ($since = EdgeState::get('working_since')) {
+            return CarbonImmutable::parse($since);
+        }
+
+        EdgeState::put('working_since', now()->toIso8601String());
+
+        return CarbonImmutable::now();
     }
 
     private function diskFreePercent(): ?int

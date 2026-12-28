@@ -54,7 +54,7 @@ class EdgeConnectPageController extends Controller
         EdgeEnvironment::connect($response->json(), config('edge.cloud_url'));
         $request->session()->forget(self::SESSION_KEY);
 
-        return redirect()->route('login')->with('status', 'PC ini terhubung sebagai PC cabang '.$response->json('branch_name').'. Data klinik mulai disalin; biarkan PC menyala.');
+        return redirect()->route('admin.login')->with('status', 'PC ini terhubung sebagai PC cabang '.$response->json('branch_name').'. Data klinik mulai disalin; biarkan PC menyala.');
     }
 
     public function cancel(Request $request): RedirectResponse

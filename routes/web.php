@@ -58,7 +58,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
-$baseDomain = parse_url(config('app.url'), PHP_URL_HOST);
+// A branch PC answers on whatever host staff use (localhost, its LAN IP, clinicos), so its routes are not tied to APP_URL.
+$baseDomain = config('edge.enabled') ? null : parse_url(config('app.url'), PHP_URL_HOST);
 $clinicDomain = filter_var($baseDomain, FILTER_VALIDATE_IP) ? 'localhost' : $baseDomain;
 
 Route::domain('{clinic:slug}.'.$clinicDomain)->group(function (): void {
@@ -84,6 +85,11 @@ Route::domain($baseDomain)->group(function (): void {
     }
 
     Route::get('/', function () {
+        // A branch PC serves staff only; its home is the staff login, not the marketing page.
+        if (config('edge.enabled')) {
+            return redirect()->route('admin.login');
+        }
+
         $monthlyPrices = SubscriptionPlan::query()
             ->whereIn('code', ['individual', 'team'])
             ->where('is_active', true)

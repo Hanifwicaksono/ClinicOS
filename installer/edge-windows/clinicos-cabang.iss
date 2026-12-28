@@ -1,4 +1,4 @@
-; Installer satu file PC cabang. Dibangun oleh make-release.ps1 -Installer; jangan dikompilasi langsung.
+﻿; Installer satu file PC cabang. Dibangun oleh make-release.ps1 -Installer; jangan dikompilasi langsung.
 ; Isinya install.ps1, paket pihak ketiga yang hash-nya sudah dicek, dan paket aplikasi; tidak ada yang diunduh saat pemasangan.
 #ifndef CloudUrl
   #error Jalankan lewat make-release.ps1 -Installer -CloudUrl ...
@@ -20,9 +20,34 @@ OutputBaseFilename=ClinicOS-Cabang-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+WizardImageFile=assets\wizard.bmp
+WizardSmallImageFile=assets\wizard-small.bmp
+SetupIconFile=assets\clinicos.ico
 SetupLogging=yes
 
 [Messages]
+; No Indonesian translation ships with Inno Setup, so the texts staff see are set here.
+SetupWindowTitle=Pemasangan %1
+ButtonBack=< &Kembali
+ButtonNext=&Lanjut >
+ButtonInstall=&Pasang
+ButtonCancel=Batal
+ButtonFinish=&Selesai
+ExitSetupTitle=Batalkan pemasangan
+ExitSetupMessage=Pemasangan belum selesai. Keluar sekarang? Installer ini bisa dijalankan lagi kapan saja.
+ClickNext=Klik Lanjut untuk mulai, atau Batal untuk keluar.
+WizardSelectTasks=Pilihan tambahan
+SelectTasksDesc=Pilihan untuk PC ini
+SelectTasksLabel2=Centang yang diinginkan, lalu klik Lanjut.
+WizardReady=Siap memasang
+ReadyLabel1=ClinicOS siap dipasang di PC ini.
+ReadyLabel2a=Klik Pasang untuk mulai, atau Kembali untuk mengubah pilihan.
+ReadyLabel2b=Klik Pasang untuk mulai.
+ReadyMemoTasks=Pilihan tambahan:
+WizardInstalling=Sedang memasang
+InstallingLabel=Tunggu sampai selesai, biasanya 5–15 menit. PC jangan dimatikan.
+StatusExtractFiles=Menyiapkan file...
+ClickFinish=Klik Selesai untuk menutup installer.
 WelcomeLabel1=Pasang ClinicOS di PC cabang
 WelcomeLabel2=PC ini akan menjadi PC cabang: staf cabang membuka ClinicOS lewat PC ini, dan pelayanan tetap jalan saat internet mati.%n%nPastikan PC tersambung ke internet dan selalu menyala selama jam praktik. Pemasangan butuh 5–15 menit.
 FinishedHeadingLabel=ClinicOS sudah terpasang
@@ -35,6 +60,27 @@ Name: "nameclinicos"; Description: "Ganti nama PC menjadi CLINICOS, supaya kompu
 Source: "{#Payload}\*"; DestDir: "{tmp}\clinicos"; Flags: recursesubdirs ignoreversion
 
 [Code]
+{ install.ps1 prints "==> [NN%] step" before each step; move the bar and show the step, and the latest output line below it. }
+procedure OnInstallOutput(const S: String; const Error, FirstLine: Boolean);
+var
+  Line: String;
+  Close: Integer;
+begin
+  Log('install.ps1: ' + S);
+  Line := Trim(S);
+  if Line = '' then
+    Exit;
+  Close := Pos('%]', Line);
+  if (Copy(Line, 1, 5) = '==> [') and (Close > 0) then
+  begin
+    WizardForm.ProgressGauge.Position := StrToIntDef(Copy(Line, 6, Close - 6), WizardForm.ProgressGauge.Position);
+    WizardForm.StatusLabel.Caption := Trim(Copy(Line, Close + 2, Length(Line))) + '...';
+    WizardForm.FilenameLabel.Caption := '';
+  end
+  else
+    WizardForm.FilenameLabel.Caption := Line;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
@@ -48,10 +94,17 @@ begin
   if WizardIsTaskSelected('nameclinicos') then
     Params := Params + ' -NameClinicos';
 
-  WizardForm.StatusLabel.Caption := 'Memasang ClinicOS di PC ini. Jendela biru menampilkan langkahnya; jangan ditutup.';
-  if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_SHOW, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+  WizardForm.ProgressGauge.Style := npbstNormal;
+  WizardForm.ProgressGauge.Min := 0;
+  WizardForm.ProgressGauge.Max := 100;
+  WizardForm.ProgressGauge.Position := 0;
+  WizardForm.StatusLabel.Caption := 'Memulai pemasangan...';
+  WizardForm.FilenameLabel.Caption := '';
+  if not ExecAndLogOutput(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode, @OnInstallOutput) or (ResultCode <> 0) then
   begin
     MsgBox('Pemasangan belum berhasil. Catatan lengkapnya ada di C:\ClinicOS\logs\install.log; kirim file itu ke tim ClinicOS. Menjalankan installer ini lagi aman.', mbError, MB_OK);
     Abort;
   end;
+  WizardForm.ProgressGauge.Position := 100;
+  WizardForm.StatusLabel.Caption := 'Selesai.';
 end;

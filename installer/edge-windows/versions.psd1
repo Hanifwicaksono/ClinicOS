@@ -17,5 +17,8 @@
     # PHP for Windows (vs17) needs the Visual C++ 2015-2022 runtime, which a fresh Windows lacks.
     # Url is the versioned target of https://aka.ms/vs/17/release/vc_redist.x64.exe (14.44.35211, signed by Microsoft, Des 2026).
     VcRedist = @{ Url = 'https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe'; Sha256 = 'cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b' }
+    # PHP for Windows ships no CA bundle, and a fresh Windows root store lacks the cloud's root until a browser fetches it.
+    # Mozilla's bundle as published by curl.se (dated file; sha256 matches https://curl.se/ca/cacert.pem.sha256 on 28 Des 2026).
+    CaCert   = @{ Url = 'https://curl.se/ca/cacert-2026-12-03.pem'; Sha256 = 'e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12' }
     Nssm    = @{ Url = 'https://nssm.cc/release/nssm-2.24.zip'; Sha256 = '727d1e42275c605e0f04aba98095c38a8e1e46def453cdffce42869428aa6743' }
 }

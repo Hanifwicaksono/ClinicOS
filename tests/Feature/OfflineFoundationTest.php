@@ -95,6 +95,9 @@ class OfflineFoundationTest extends TestCase
         $this->assertSame(sprintf('RM-%04d-C2-000002', $clinicId), $numbers->generate($patient));
         $this->assertSame("BILL-{$clinicId}-C2-00000001", $numbers->forRow('BILL', $clinicId, 999));
 
+        $patient->forceFill(['medical_record_number' => sprintf('RM-%04d-C2-000041', $clinicId)])->save();
+        $this->assertSame(sprintf('RM-%04d-C2-000042', $clinicId), $numbers->generate($patient), 'PC pengganti melanjutkan setelah nomor dari PC lama.');
+
         config(['edge.enabled' => false]);
         $this->assertSame("BILL-{$clinicId}-00000999", $numbers->forRow('BILL', $clinicId, 999), 'Cloud tetap memakai nomor dari ID.');
     }

@@ -43,7 +43,8 @@ $envFile = Join-Path $appDir '.env'
 $isUpdate = Test-Path $envFile
 $appServices = @('ClinicOS-Web', 'ClinicOS-Queue', 'ClinicOS-Scheduler', 'ClinicOS-Reverb') + (0..($PhpWorkers - 1) | ForEach-Object { "ClinicOS-PHP-$_" })
 
-function Write-Step([string]$message) { Write-Host "`n==> $message" -ForegroundColor Cyan }
+# The one-file installer reads "==> [NN%]" lines to move its progress bar.
+function Write-Step([string]$message, [int]$percent) { Write-Host "`n==> [$percent%] $message" -ForegroundColor Cyan }
 
 function New-Secret([int]$length = 40) {
     $alphabet = [char[]]'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -135,7 +136,7 @@ New-Item -ItemType Directory -Force -Path $runtime, $configDir, $logDir, $downlo
 Start-Transcript -Path (Join-Path $logDir 'install.log') -Append | Out-Null
 
 if ($isUpdate) {
-    Write-Step 'Mencadangkan database sebelum pembaruan'
+    Write-Step 'Mencadangkan database sebelum pembaruan' 3
     $php = Join-Path $runtime 'Php\php.exe'
     Invoke-Artisan @('edge:backup')
     foreach ($service in $appServices) {
@@ -143,12 +144,12 @@ if ($isUpdate) {
     }
 }
 
-Write-Step 'Memasang Microsoft Visual C++ Runtime (dibutuhkan PHP)'
+Write-Step 'Memasang Microsoft Visual C++ Runtime (dibutuhkan PHP)' 8
 $vcRedist = Start-Process (Get-PackageFile 'VcRedist') -ArgumentList '/install', '/quiet', '/norestart' -Wait -PassThru
 # 1638: a newer runtime is already installed; 3010: installed, restart pending (PHP still runs).
 if ($vcRedist.ExitCode -notin 0, 1638, 3010) { throw "Visual C++ Runtime gagal dipasang (kode $($vcRedist.ExitCode))." }
 
-Write-Step 'Memasang PHP, Caddy, dan NSSM'
+Write-Step 'Memasang PHP, Caddy, dan NSSM' 18
 $phpDir = Get-Package 'Php'
 $php = Join-Path $phpDir 'php.exe'
 $phpCgi = Join-Path $phpDir 'php-cgi.exe'
@@ -161,13 +162,16 @@ $ini = $ini -replace '(?m)^upload_max_filesize = .*$', 'upload_max_filesize = 8M
 $ini = $ini -replace '(?m)^post_max_size = .*$', 'post_max_size = 12M'
 $ini = $ini -replace '(?m)^memory_limit = .*$', 'memory_limit = 512M'
 $ini = $ini -replace '(?m)^;opcache.enable=.*$', 'opcache.enable=1'
+$caBundle = Join-Path $phpDir 'cacert.pem'
+Copy-Item (Get-PackageFile 'CaCert') $caBundle -Force
+$ini += "`ncurl.cainfo = `"$caBundle`"`nopenssl.cafile = `"$caBundle`"`n"
 [IO.File]::WriteAllText((Join-Path $phpDir 'php.ini'), $ini)
 & $php -v | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'PHP tidak bisa dijalankan di PC ini (php -v gagal).' }
 $caddy = Find-Exe (Get-Package 'Caddy') 'caddy.exe'
 $nssm = Find-Exe (Get-Package 'Nssm') 'nssm.exe'
 
-Write-Step 'Memasang aplikasi ClinicOS'
+Write-Step 'Memasang aplikasi ClinicOS' 30
 $staging = Join-Path $env:TEMP "clinicos-release-$(Get-Random)"
 Expand-Archive -Path $AppZip -DestinationPath $staging
 if ($isUpdate) {
@@ -184,7 +188,7 @@ if ($isUpdate) { Move-Item $keep (Join-Path $appDir 'storage') }
 Remove-Item $staging -Recurse -Force
 
 if (-not $isUpdate) {
-    Write-Step 'Membuat database lokal (MariaDB, hanya bisa diakses dari PC ini)'
+    Write-Step 'Membuat database lokal (MariaDB, hanya bisa diakses dari PC ini)' 45
     $mariaDir = Get-Package 'MariaDb'
     $dataDir = Join-Path $InstallDir 'data\mariadb'
     # mariadb-install-db creates only the last folder itself.
@@ -203,7 +207,7 @@ if (-not $isUpdate) {
     Set-Content $rootFile $rootPassword
     icacls $rootFile /inheritance:r /grant:r 'Administrators:F' 'SYSTEM:F' | Out-Null
 
-    Write-Step 'Menyiapkan konfigurasi aplikasi'
+    Write-Step 'Menyiapkan konfigurasi aplikasi' 55
     Copy-Item (Join-Path $appDir '.env.edge.example') $envFile
     $lan = Get-LanAddress
     Set-EnvValue 'APP_URL' "http://$lan"
@@ -222,18 +226,18 @@ if (-not $isUpdate) {
     Invoke-Artisan @('key:generate', '--force')
 }
 
-Write-Step 'Memperbarui struktur database'
+Write-Step 'Memperbarui struktur database' 62
 Invoke-Artisan @('migrate', '--force')
 # Roles and permissions are matched by name when staff arrive from the cloud, so they must exist locally first.
 Invoke-Artisan @('db:seed', '--class=RoleAndPermissionSeeder', '--force')
 if (-not (Test-Path (Join-Path $appDir 'public\storage'))) { Invoke-Artisan @('storage:link') }
 
 if (-not $isUpdate -and $ActivationCode) {
-    Write-Step 'Menghubungkan PC ini ke cloud'
+    Write-Step 'Menghubungkan PC ini ke cloud' 75
     Invoke-Artisan @('edge:activate', $ActivationCode, "--cloud=$CloudUrl", "--name=$env:COMPUTERNAME")
 }
 
-Write-Step 'Mendaftarkan layanan Windows'
+Write-Step 'Mendaftarkan layanan Windows' 82
 $upstreams = (0..($PhpWorkers - 1) | ForEach-Object { "127.0.0.1:$(9000 + $_)" }) -join ' '
 $public = (Join-Path $appDir 'public') -replace '\\', '/'
 @"
@@ -261,6 +265,7 @@ Install-ClinicService 'ClinicOS-Scheduler' $php 'artisan schedule:work'
 Install-ClinicService 'ClinicOS-Reverb' $php 'artisan reverb:start --host=127.0.0.1 --port=8080'
 foreach ($service in $appServices) { Start-Service $service }
 
+Write-Step 'Menyelesaikan pengaturan PC' 94
 if (-not (Get-NetFirewallRule -DisplayName 'ClinicOS Web' -ErrorAction SilentlyContinue)) {
     New-NetFirewallRule -DisplayName 'ClinicOS Web' -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow -Profile Private, Domain | Out-Null
 }
