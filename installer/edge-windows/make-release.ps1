@@ -70,13 +70,24 @@ try {
         $packages = Join-Path $payload 'packages'
         New-Item -ItemType Directory -Force -Path $packages | Out-Null
         $versions = Import-PowerShellDataFile (Join-Path $scripts 'versions.psd1')
+        $cache = Join-Path $env:LOCALAPPDATA 'ClinicOS\release-packages'
+        New-Item -ItemType Directory -Force -Path $cache | Out-Null
         foreach ($name in $versions.Keys) {
             $package = $versions[$name]
             if (-not $package.Url -or -not $package.Sha256) { throw "Url/Sha256 untuk $name belum diisi di versions.psd1." }
-            $zip = Join-Path $packages "$name$([IO.Path]::GetExtension($package.Url))"
-            Write-Host "Mengunduh $name ..."
-            Invoke-WebRequest -Uri $package.Url -OutFile $zip -UseBasicParsing
-            if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) { throw "Hash $name tidak cocok dengan versions.psd1." }
+            $file = "$name$([IO.Path]::GetExtension($package.Url))"
+            # Verified downloads are kept between builds, so a flaky mirror (nssm.cc) only matters once per version.
+            $cached = Join-Path $cache "$($package.Sha256.ToLower())-$file"
+            foreach ($attempt in 1..3) {
+                if ((Test-Path $cached) -and (Get-FileHash $cached -Algorithm SHA256).Hash -eq $package.Sha256.ToUpper()) { break }
+                Write-Host "Mengunduh $name (percobaan $attempt) ..."
+                try { Invoke-WebRequest -Uri $package.Url -OutFile $cached -UseBasicParsing } catch { Write-Warning $_.Exception.Message; Start-Sleep -Seconds 20 }
+            }
+            if (-not (Test-Path $cached) -or (Get-FileHash $cached -Algorithm SHA256).Hash -ne $package.Sha256.ToUpper()) {
+                Remove-Item $cached -Force -ErrorAction SilentlyContinue
+                throw "Unduhan $name gagal atau hash-nya tidak cocok dengan versions.psd1."
+            }
+            Copy-Item $cached (Join-Path $packages $file)
         }
         Copy-Item (Join-Path $scripts 'install.ps1'), (Join-Path $scripts 'versions.psd1') $payload
         Copy-Item $Output (Join-Path $payload 'clinicos-edge.zip')

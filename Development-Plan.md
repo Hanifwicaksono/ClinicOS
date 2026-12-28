@@ -1,7 +1,7 @@
 # Development Plan: Perbaikan bug dari uji PC cabang di VM
 
 - Dibuat: 27 Des 2026
-- Status: **8 dari 8 bug sudah diperbaiki di kode. Sisa: commit, bangun ulang installer, lalu uji ulang di VM bersih.**
+- Status: **8 dari 8 bug diperbaiki dan di-commit (`6740ffb`, ter-deploy ke testing). Installer baru: prerelease `cabang-testing-6740ffb`. Sisa: uji ulang di VM bersih (P5–P7), dijalankan pengguna.**
 - Dasar kerja: branch `staging` (commit `c5b5813`, Fase A–D "Setup PC cabang yang mudah"). Plan sebelumnya ada di riwayat git commit itu.
 - Tempat uji: VM Hyper-V `PC-Cabang-Uji` (Windows 11 Pro, checkpoint `bersih`), cloud https://testing.clinicos.my.id, installer prerelease `cabang-testing-c5b5813`.
 
@@ -38,8 +38,8 @@ Catatan lain:
 | --- | --- | --- | --- |
 | P1 | Perbaiki B1, B3–B8 di kode, dengan test untuk B8 | Test terkait lulus | Selesai (51 test terkait lulus) |
 | P2 | Konfirmasi penyebab B2 di VM bersih, lalu sertakan dan pasang `vc_redist.x64.exe` di installer | `php -v` jalan di Windows baru tanpa langkah manual | Kode selesai; konfirmasi di VM ikut P5 |
-| P3 | Jalankan full suite, lalu commit semua perbaikan ke `staging`, termasuk teks Fase E yang belum di-commit | Full suite lulus, staging ter-deploy | Belum |
-| P4 | Bangun ulang installer dari commit P3, unggah prerelease baru, ganti `EDGE_INSTALLER_URL` di `.env` staging | Tombol Unduh memberi installer baru | Belum |
+| P3 | Jalankan full suite, lalu commit semua perbaikan ke `staging`, termasuk teks Fase E yang belum di-commit | Full suite lulus, staging ter-deploy | Selesai (661 lulus, 26 skip; `6740ffb`) |
+| P4 | Bangun ulang installer dari commit P3, unggah prerelease baru, ganti `EDGE_INSTALLER_URL` di `.env` staging | Tombol Unduh memberi installer baru | Selesai (`cabang-testing-6740ffb`, 184 MB) |
 | P5 | Uji ulang di VM dari checkpoint `bersih`: pasang, hubungkan, salinan awal, login staf, lampu hijau | Lulus **tanpa satu pun langkah manual** | Belum |
 | P6 | Pastikan restart layanan dari proses web berhasil (B7), atau ganti caranya bila ditolak | Sinkron otomatis jalan langsung setelah terhubung, tanpa restart VM | Belum |
 | P7 | Uji lanjutan di VM: internet mati lalu tersambung lagi, simpan draft RME berulang, restart PC, pembaruan installer, port 80 terpakai (IIS) | Data sampai ke cloud sekali saja dan tanpa ganda | Belum |
