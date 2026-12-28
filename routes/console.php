@@ -16,3 +16,7 @@ Schedule::command('voice:purge')->hourly()->withoutOverlapping();
 
 Schedule::command('edge:sync')->everyMinute()->withoutOverlapping()->when(fn (): bool => (bool) config('edge.enabled'));
 Schedule::command('edge:backup')->dailyAt('21:30')->withoutOverlapping()->when(fn (): bool => (bool) config('edge.enabled'));
+
+$reconcilesPayments = fn (): bool => ! config('edge.enabled') && filled(config('services.doku.client_id'));
+Schedule::command('payments:reconcile')->everyMinute()->withoutOverlapping(10)->when($reconcilesPayments);
+Schedule::command('payments:reconcile --late')->hourly()->withoutOverlapping(10)->when($reconcilesPayments);

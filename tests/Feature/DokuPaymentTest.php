@@ -190,6 +190,75 @@ class DokuPaymentTest extends TestCase
         $this->assertDatabaseHas('payment_events', ['source' => 'reconciliation', 'result' => 'processed_success']);
     }
 
+    public function test_scheduled_reconciliation_activates_a_paid_invoice_without_a_notification(): void
+    {
+        $payment = $this->pendingPayment();
+        $this->fakeStatus($payment, $this->payload($payment, 'SUCCESS'));
+
+        $this->artisan('payments:reconcile')->assertSuccessful();
+        $this->artisan('payments:reconcile')->assertSuccessful();
+
+        $this->assertSame(PaymentStatus::Paid, $payment->refresh()->status);
+        $this->assertDatabaseCount('subscription_periods', 1);
+        $this->assertDatabaseCount('payment_events', 1);
+        Http::assertSentCount(1);
+    }
+
+    public function test_scheduled_reconciliation_keeps_unpaid_invoices_pending_without_history_noise(): void
+    {
+        $waiting = $this->pendingPayment();
+        $unopened = $this->pendingPayment();
+        $paid = $this->pendingPayment();
+        $this->fakeStatus($waiting, $this->payload($waiting, 'PENDING'));
+        $this->fakeStatus($unopened, ['message' => 'not found'], 404);
+        $this->fakeStatus($paid, $this->payload($paid, 'SUCCESS'));
+
+        $this->artisan('payments:reconcile')->assertSuccessful();
+
+        $this->assertSame(PaymentStatus::Pending, $waiting->refresh()->status);
+        $this->assertSame(PaymentStatus::Pending, $unopened->refresh()->status);
+        $this->assertSame(PaymentStatus::Paid, $paid->refresh()->status);
+        $this->assertDatabaseCount('payment_events', 1);
+    }
+
+    public function test_scheduled_reconciliation_does_not_repeat_a_rejected_result(): void
+    {
+        $payment = $this->pendingPayment();
+        $this->fakeStatus($payment, $this->payload($payment, 'SUCCESS', amount: $payment->amount + 1));
+
+        $this->artisan('payments:reconcile')->assertSuccessful();
+        $this->artisan('payments:reconcile')->assertSuccessful();
+
+        $this->assertSame(PaymentStatus::Pending, $payment->refresh()->status);
+        $this->assertDatabaseCount('subscription_periods', 0);
+        $this->assertDatabaseCount('payment_events', 1);
+        $this->assertDatabaseHas('payment_events', ['result' => 'rejected_amount']);
+    }
+
+    public function test_late_reconciliation_only_checks_recently_expired_invoices(): void
+    {
+        $open = $this->pendingPayment();
+        $late = $this->pendingPayment();
+        $late->update(['expires_at' => now()->subHours(5)]);
+        $old = $this->pendingPayment();
+        $old->update(['expires_at' => now()->subDays(4)]);
+        foreach ([$open, $late, $old] as $payment) {
+            $this->fakeStatus($payment, $this->payload($payment, 'SUCCESS'));
+        }
+
+        $this->artisan('payments:reconcile --late')->assertSuccessful();
+
+        $this->assertSame(PaymentStatus::Paid, $late->refresh()->status);
+        $this->assertSame(PaymentStatus::Pending, $open->refresh()->status);
+        $this->assertSame(PaymentStatus::Pending, $old->refresh()->status);
+    }
+
+    /** @param array<string, mixed> $body */
+    private function fakeStatus(Payment $payment, array $body, int $status = 200): void
+    {
+        Http::fake(['https://api-sandbox.doku.com/orders/v1/status/'.$payment->invoice_number => Http::response($body, $status)]);
+    }
+
     public function test_payment_history_is_private_to_owner_and_available_to_platform(): void
     {
         $payment = $this->pendingPayment();
