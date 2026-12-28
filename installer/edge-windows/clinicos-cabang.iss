@@ -61,6 +61,9 @@ Source: "{#Payload}\*"; DestDir: "{tmp}\clinicos"; Flags: recursesubdirs ignorev
 
 [Code]
 { install.ps1 prints "==> [NN%] step" before each step; move the bar and show the step, and the latest output line below it. }
+var
+  FailReason: String;
+
 procedure OnInstallOutput(const S: String; const Error, FirstLine: Boolean);
 var
   Line: String;
@@ -70,6 +73,8 @@ begin
   Line := Trim(S);
   if Line = '' then
     Exit;
+  if Copy(Line, 1, 4) = '!!! ' then
+    FailReason := Copy(Line, 5, Length(Line));
   Close := Pos('%]', Line);
   if (Copy(Line, 1, 5) = '==> [') and (Close > 0) then
   begin
@@ -102,7 +107,10 @@ begin
   WizardForm.FilenameLabel.Caption := '';
   if not ExecAndLogOutput(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode, @OnInstallOutput) or (ResultCode <> 0) then
   begin
-    MsgBox('Pemasangan belum berhasil. Catatan lengkapnya ada di C:\ClinicOS\logs\install.log; kirim file itu ke tim ClinicOS. Menjalankan installer ini lagi aman.', mbError, MB_OK);
+    if FailReason <> '' then
+      MsgBox('Pemasangan belum berhasil:' + #13#10#13#10 + FailReason + #13#10#13#10 + 'Catatan lengkapnya ada di C:\ClinicOS\logs\install.log. Menjalankan installer ini lagi aman.', mbError, MB_OK)
+    else
+      MsgBox('Pemasangan belum berhasil. Catatan lengkapnya ada di C:\ClinicOS\logs\install.log; kirim file itu ke tim ClinicOS. Menjalankan installer ini lagi aman.', mbError, MB_OK);
     Abort;
   end;
   WizardForm.ProgressGauge.Position := 100;

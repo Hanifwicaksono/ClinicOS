@@ -32,6 +32,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# The one-file installer shows "!!!" lines to the owner when the installation stops.
+trap { Write-Host "!!! $($_.Exception.Message)"; break }
 $ProgressPreference = 'SilentlyContinue'
 
 $runtime = Join-Path $InstallDir 'runtime'
@@ -142,6 +144,14 @@ if ($isUpdate) {
     foreach ($service in $appServices) {
         if (Get-Service $service -ErrorAction SilentlyContinue) { Stop-Service $service -Force }
     }
+}
+
+# Caddy still gets IPv6 when another program holds port 80 on IPv4, so localhost works while tablets on the LAN IP hang.
+$portOwners = Get-NetTCPConnection -LocalPort 80 -State Listen -ErrorAction SilentlyContinue |
+    ForEach-Object { if ($_.OwningProcess -eq 4) { 'IIS atau layanan web Windows' } else { (Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName } } |
+    Where-Object { $_ -and $_ -ne 'caddy' } | Sort-Object -Unique
+if ($portOwners) {
+    throw "Port 80 sedang dipakai program lain ($($portOwners -join ', ')). Matikan program itu (misalnya IIS, XAMPP, atau Skype), lalu jalankan installer ini lagi."
 }
 
 Write-Step 'Memasang Microsoft Visual C++ Runtime (dibutuhkan PHP)' 8
