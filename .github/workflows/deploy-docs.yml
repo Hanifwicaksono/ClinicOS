@@ -2,9 +2,8 @@ name: Deploy ClinicOS docs (docs.clinicos.my.id)
 
 on:
   push:
-    # shortcut: docs ship from staging while the offline work is unreleased; switch to main once staging is merged.
     branches:
-      - staging
+      - main
     paths:
       - docs-site/**
       - .github/workflows/deploy-docs.yml
