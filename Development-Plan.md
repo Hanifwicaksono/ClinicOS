@@ -1,7 +1,7 @@
 # Development Plan: Situs dokumentasi docs.clinicos.my.id
 
 - Dibuat: 29 Des 2026
-- Status: **D0 dan D1 selesai. Docs di-deploy dari branch `staging` (pindah ke `main` setelah staging dirilis). Berikutnya D2: draf legal.**
+- Status: **D0, D1, D2 selesai (D2 belum di-commit). Docs di-deploy dari branch `staging` (pindah ke `main` setelah staging dirilis). Berikutnya D3: panduan P0.**
 - Tujuan: satu tempat resmi untuk syarat & ketentuan, kebijakan privasi, panduan penggunaan, FAQ, dan troubleshooting ClinicOS, yang bisa dibuka tanpa login.
 - Referensi gaya: https://docs.vikey.ai/agents/pasang-otomatis/ (Astro Starlight: sidebar per bagian, langkah bernomor, tab, kotak catatan, tabel "Masalah umum", tautan Sebelumnya/Selanjutnya, pencarian, mode gelap).
 - Plan sebelumnya (perbaikan bug uji PC cabang di VM, B1–B13) ada di riwayat git, commit `76ed278`.
@@ -141,7 +141,7 @@ Mengikuti referensi, ditambah foto layar karena pembacanya bukan orang teknis:
 | --- | --- | --- | --- |
 | D0 | Kerangka Starlight di `docs-site/`, tema ClinicOS, sidebar sesuai bagian 2 (halaman kosong bertanda "segera") | `npm run build` lulus, tampilan dicek | Selesai: 51 halaman, pencarian, tema hijau ClinicOS |
 | D1 | Hosting: blok nginx, folder VPS, workflow deploy, `paths-ignore` di workflow aplikasi | docs.clinicos.my.id terbuka, produksi aplikasi tidak terganggu | Selesai: nginx `clinicos-docs`, folder `/var/www/clinicos-docs`, workflow `deploy-docs.yml` |
-| D2 | Draf legal P0 (Syarat dan Ketentuan, Kebijakan Privasi), bertanda DRAF | Siap dikirim ke ahli hukum | Belum |
+| D2 | Draf legal P0 (Syarat dan Ketentuan, Kebijakan Privasi), bertanda DRAF | Siap dikirim ke ahli hukum | Draf selesai (belum di-commit); 20 bagian `[ISI: …]` menunggu data dari bagian 7 |
 | D3 | Panduan P0 owner, PC cabang, resepsionis, dokter, pasien | Tiap halaman P0 berisi langkah dan foto layar | Belum |
 | D4 | FAQ dan troubleshooting P0, termasuk semua pesan gagal installer | Tiap pesan gagal punya cara mengatasinya | Belum |
 | D5 | Tautan dari aplikasi (bagian 5) | Tautan di form daftar menuju halaman legal | Belum |
