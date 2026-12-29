@@ -6,12 +6,12 @@ sidebar:
 ---
 
 :::caution[DRAF, belum berlaku]
-Dokumen ini masih draf dan **belum diperiksa ahli hukum**. Isinya belum mengikat dan bisa berubah. Bagian bertanda `[ISI: …]` masih menunggu data.
+Dokumen ini masih draf dan **belum diperiksa ahli hukum**. Isinya belum mengikat dan bisa berubah. Bagian bertanda `[PERIKSA: …]` masih perlu dipastikan.
 :::
 
-Berlaku sejak: `[ISI: tanggal berlaku]`
+Berlaku sejak: 1 Januari 2027
 
-Syarat dan Ketentuan ini ("Ketentuan") mengatur pemakaian ClinicOS, layanan perangkat lunak manajemen klinik yang dioperasikan oleh `[ISI: nama badan usaha]` ("kami"). Dengan mendaftarkan klinik atau memakai ClinicOS, Anda menyetujui Ketentuan ini dan [Kebijakan Privasi](/legal/kebijakan-privasi/).
+Syarat dan Ketentuan ini ("Ketentuan") mengatur pemakaian ClinicOS, layanan perangkat lunak manajemen klinik yang dioperasikan oleh Mahasiswa Politeknik Negeri Batam ("kami"). Dengan mendaftarkan klinik atau memakai ClinicOS, Anda menyetujui Ketentuan ini dan [Kebijakan Privasi](/legal/kebijakan-privasi/).
 
 ## 1. Istilah
 
@@ -35,8 +35,8 @@ Syarat dan Ketentuan ini ("Ketentuan") mengatur pemakaian ClinicOS, layanan pera
 2. Pembayaran diproses lewat DOKU. Langganan aktif setelah pembayaran dikonfirmasi.
 3. Bila langganan berakhir dan tidak diperpanjang, akun Klinik menjadi **hanya baca**: data tetap bisa dilihat, tetapi tidak bisa ditambah, diubah, atau diekspor sampai langganan diperpanjang.
 4. Bila jumlah Staf melebihi kuota paket, penambahan data dibatasi sampai Klinik menyesuaikan jumlah Staf atau mengganti paket.
-5. Pengembalian dana diatur dalam [Langganan dan pengembalian dana](/legal/langganan-dan-refund/). `[ISI: kebijakan pengembalian dana]`
-6. Kami dapat mengubah harga dengan pemberitahuan paling lambat `[ISI: jangka waktu]` sebelumnya. Perubahan berlaku pada periode langganan berikutnya.
+5. Pengembalian dana diatur dalam [Langganan dan pengembalian dana](/legal/langganan-dan-refund/).
+6. Kami dapat mengubah harga dengan pemberitahuan paling lambat 7 hari sebelumnya. Perubahan berlaku pada periode langganan berikutnya.
 
 ## 4. Kewajiban Klinik
 
@@ -45,13 +45,7 @@ Syarat dan Ketentuan ini ("Ketentuan") mengatur pemakaian ClinicOS, layanan pera
 3. Klinik wajib mematuhi peraturan yang berlaku bagi fasilitas kesehatan, termasuk ketentuan rekam medis elektronik (Permenkes No. 24 Tahun 2022) dan pelindungan data pribadi (UU No. 27 Tahun 2022).
 4. Bila memakai PC cabang, Klinik bertanggung jawab atas keamanan fisik PC, listrik, dan jaringan lokalnya.
 
-## 5. Fitur berbasis AI (Voice Scribe)
-
-1. Voice Scribe menghasilkan **draf** catatan dari rekaman pemeriksaan. Draf bisa keliru atau tidak lengkap.
-2. Dokter wajib memeriksa dan memperbaiki setiap draf sebelum menyimpannya ke rekam medis. Tanggung jawab atas isi rekam medis tetap pada dokter dan Klinik.
-3. Klinik wajib meminta persetujuan Pasien sebelum merekam. Rekaman dan transkrip dihapus otomatis sesuai [Kebijakan Privasi](/legal/kebijakan-privasi/).
-
-## 6. Larangan
+## 5. Larangan
 
 Pengguna dilarang:
 
@@ -61,38 +55,38 @@ Pengguna dilarang:
 - menyalin, membongkar, atau menjual kembali Layanan;
 - memasukkan data yang bukan haknya untuk dicatat.
 
-## 7. Data Klinik
+## 6. Data Klinik
 
 1. Data Klinik tetap milik Klinik. Kami memprosesnya hanya untuk menyediakan Layanan, sesuai [Perjanjian Pemrosesan Data](/legal/pemrosesan-data/).
 2. Klinik dapat mengekspor datanya selama langganan aktif. `[PERIKSA: apakah ekspor perlu tetap dibuka saat status hanya baca, agar klinik bisa mengambil datanya setelah berhenti.]`
-3. Setelah langganan berhenti, Data Klinik disimpan selama `[ISI: masa simpan setelah berhenti]`, lalu dihapus, kecuali bila hukum mewajibkan penyimpanan lebih lama.
+3. Setelah langganan berhenti, Data Klinik disimpan selama 120 hari, lalu dihapus, kecuali bila hukum mewajibkan penyimpanan lebih lama.
 
-## 8. Ketersediaan layanan
+## 7. Ketersediaan layanan
 
-1. Kami berupaya agar Layanan tersedia terus-menerus, tetapi tidak menjamin Layanan bebas gangguan. `[ISI: target ketersediaan, bila ada]`
+1. Kami berupaya agar Layanan tersedia terus-menerus, tetapi tidak menjamin Layanan bebas gangguan. Target kami adalah Layanan tersedia **99% setiap bulan** di luar pemeliharaan terjadwal. Target ini bukan jaminan dan tidak disertai ganti rugi, kecuali seperti diatur di [Langganan dan pengembalian dana](/legal/langganan-dan-refund/).
 2. Pemeliharaan terjadwal sedapat mungkin diumumkan lebih dulu.
 3. PC cabang membantu pelayanan tetap berjalan saat internet mati. Beberapa fitur, seperti pembayaran langganan, booking online pasien, dan tutup kas, tetap membutuhkan internet.
 
-## 9. Batas tanggung jawab
+## 8. Batas tanggung jawab
 
 1. Layanan disediakan "sebagaimana adanya". Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian tidak langsung, kehilangan keuntungan, atau keputusan medis yang diambil berdasarkan data di Layanan.
-2. Total tanggung jawab kami paling banyak sebesar biaya langganan yang dibayar Klinik dalam `[ISI: jangka waktu, misalnya 12 bulan]` terakhir.
+2. Total tanggung jawab kami paling banyak sebesar biaya langganan yang dibayar Klinik dalam 6 bulan terakhir.
 3. Batasan ini tidak berlaku bila kerugian timbul karena kesengajaan atau kelalaian berat kami.
 
-## 10. Penghentian
+## 9. Penghentian
 
 1. Klinik dapat berhenti berlangganan kapan saja dengan tidak memperpanjang langganan.
 2. Kami dapat menangguhkan atau menghentikan akun yang melanggar Ketentuan ini, setelah pemberitahuan bila memungkinkan.
 3. Bagian tentang Data Klinik, batas tanggung jawab, dan hukum yang berlaku tetap berlaku setelah penghentian.
 
-## 11. Perubahan Ketentuan
+## 10. Perubahan Ketentuan
 
-Kami dapat mengubah Ketentuan ini. Versi baru dimuat di halaman ini beserta tanggal berlakunya. Perubahan penting kami beritahukan kepada owner lewat email paling lambat `[ISI: jangka waktu]` sebelum berlaku.
+Kami dapat mengubah Ketentuan ini. Versi baru dimuat di halaman ini beserta tanggal berlakunya. Perubahan penting kami beritahukan kepada owner lewat email paling lambat 7 hari sebelum berlaku.
 
-## 12. Hukum yang berlaku
+## 11. Hukum yang berlaku
 
-Ketentuan ini tunduk pada hukum Republik Indonesia. Sengketa diselesaikan lebih dulu secara musyawarah; bila tidak tercapai, melalui `[ISI: pengadilan atau lembaga penyelesaian sengketa]`.
+Ketentuan ini tunduk pada hukum Republik Indonesia. Sengketa diselesaikan lebih dulu secara musyawarah.
 
-## 13. Kontak
+## 12. Kontak
 
-`[ISI: nama badan usaha]` · `[ISI: alamat]` · `[ISI: email dukungan]`
+Mahasiswa Politeknik Negeri Batam · Jl. Ahmad Yani, Tlk. Tering, Kec. Batam Kota, Kota Batam, Kepulauan Riau 29461 · officialclinicos@gmail.com

@@ -1,7 +1,7 @@
 # Development Plan: Situs dokumentasi docs.clinicos.my.id
 
 - Dibuat: 29 Des 2026
-- Status: **D0, D1, D2 selesai (D2 belum di-commit). Docs di-deploy dari branch `staging` (pindah ke `main` setelah staging dirilis). Berikutnya D3: panduan P0.**
+- Status: **D0–D6 selesai; D2–D6 belum di-commit. Docs di-deploy dari branch `staging` (pindah ke `main` setelah staging dirilis). Berikutnya D3: panduan P0.**
 - Tujuan: satu tempat resmi untuk syarat & ketentuan, kebijakan privasi, panduan penggunaan, FAQ, dan troubleshooting ClinicOS, yang bisa dibuka tanpa login.
 - Referensi gaya: https://docs.vikey.ai/agents/pasang-otomatis/ (Astro Starlight: sidebar per bagian, langkah bernomor, tab, kotak catatan, tabel "Masalah umum", tautan Sebelumnya/Selanjutnya, pencarian, mode gelap).
 - Plan sebelumnya (perbaikan bug uji PC cabang di VM, B1–B13) ada di riwayat git, commit `76ed278`.
@@ -68,7 +68,6 @@ Prioritas: **P0** wajib ada saat situs dibuka, **P1** menyusul segera, **P2** bi
 | Memeriksa pasien | Panggil antrean, mulai periksa, jeda | P0 |
 | Rekam medis (RME) | SOAP, tanda vital, foto, diagnosis, tindakan, simpan draft, finalisasi | P0 |
 | Resep | Membuat dan menerbitkan resep | P0 |
-| Voice Scribe | Merekam, meninjau draf AI, tanggung jawab dokter | P1 |
 | Tindak lanjut | Follow-up dan serah terima pasien | P2 |
 
 ### Pasien
@@ -101,7 +100,7 @@ Prioritas: **P0** wajib ada saat situs dibuka, **P1** menyusul segera, **P2** bi
 | Halaman | Isi | Prioritas |
 | --- | --- | --- |
 | Syarat dan Ketentuan | Layanan, akun, langganan dan pembayaran, kewajiban klinik, larangan, batas tanggung jawab, penghentian, hukum yang berlaku | P0 |
-| Kebijakan Privasi | Data yang dikumpulkan (owner, staf, pasien), tujuan, dasar pemrosesan menurut UU PDP No. 27/2022, penyimpanan, pihak ketiga (DOKU, Google, penyedia AI Voice Scribe), cookie dan Google Analytics, hak subjek data, kontak | P0 |
+| Kebijakan Privasi | Data yang dikumpulkan (owner, staf, pasien), tujuan, dasar pemrosesan menurut UU PDP No. 27/2022, penyimpanan, pihak ketiga (DOKU, Google, Cloudflare), cookie dan Google Analytics, hak subjek data, kontak | P0 |
 | Perjanjian Pemrosesan Data | Klinik sebagai pengendali data, ClinicOS sebagai prosesor; keamanan, sub-prosesor, pemberitahuan kebocoran, pengembalian dan penghapusan data | P1 |
 | Langganan dan pengembalian dana | Masa langganan, perpanjangan, kapan dana dikembalikan | P1 |
 | Rekam medis dan masa simpan | Kewajiban klinik menurut aturan rekam medis elektronik (Permenkes 24/2022), ekspor data saat berhenti | P1 |
@@ -141,11 +140,11 @@ Mengikuti referensi, ditambah foto layar karena pembacanya bukan orang teknis:
 | --- | --- | --- | --- |
 | D0 | Kerangka Starlight di `docs-site/`, tema ClinicOS, sidebar sesuai bagian 2 (halaman kosong bertanda "segera") | `npm run build` lulus, tampilan dicek | Selesai: 51 halaman, pencarian, tema hijau ClinicOS |
 | D1 | Hosting: blok nginx, folder VPS, workflow deploy, `paths-ignore` di workflow aplikasi | docs.clinicos.my.id terbuka, produksi aplikasi tidak terganggu | Selesai: nginx `clinicos-docs`, folder `/var/www/clinicos-docs`, workflow `deploy-docs.yml` |
-| D2 | Draf legal P0 (Syarat dan Ketentuan, Kebijakan Privasi), bertanda DRAF | Siap dikirim ke ahli hukum | Draf selesai (belum di-commit); 20 bagian `[ISI: …]` menunggu data dari bagian 7 |
-| D3 | Panduan P0 owner, PC cabang, resepsionis, dokter, pasien | Tiap halaman P0 berisi langkah dan foto layar | Belum |
-| D4 | FAQ dan troubleshooting P0, termasuk semua pesan gagal installer | Tiap pesan gagal punya cara mengatasinya | Belum |
-| D5 | Tautan dari aplikasi (bagian 5) | Tautan di form daftar menuju halaman legal | Belum |
-| D6 | Halaman P1 dan P2 | Sesuai bagian 2 | Belum |
+| D2 | Draf legal P0 (Syarat dan Ketentuan, Kebijakan Privasi), bertanda DRAF | Siap dikirim ke ahli hukum | Draf selesai, data diisi; ditambah halaman Langganan dan pengembalian dana. Sisa `[PERIKSA]`: daftar pihak ketiga, transfer luar negeri, ekspor saat hanya baca |
+| D3 | Panduan P0 owner, PC cabang, resepsionis, dokter, pasien | Tiap halaman P0 berisi langkah dan foto layar | Selesai tanpa foto layar: PC cabang (4), owner (6), resepsionis (4), dokter (3), pasien (3), Mulai cepat, Menghubungi dukungan. Foto layar menyusul |
+| D4 | FAQ dan troubleshooting P0, termasuk semua pesan gagal installer | Tiap pesan gagal punya cara mengatasinya | Selesai: 3 FAQ dan 7 halaman troubleshooting P0/P1. Temuan: database cloud belum punya cadangan otomatis |
+| D5 | Tautan dari aplikasi (bagian 5) | Tautan di form daftar menuju halaman legal | Selesai (belum di-commit): form daftar klinik dan pasien, footer halaman depan dan halaman publik klinik, menu Bantuan, halaman Mode offline, pesan gagal installer (installer belum dibangun ulang) |
+| D6 | Halaman P1 dan P2 | Sesuai bagian 2 | Selesai tanpa foto layar (14 halaman). Temuan: mencabut PC cabang tidak tercatat di audit log. Halaman legal Rekam medis menandai `[PERIKSA]` soal ekspor saat hanya baca |
 
 Urutan: **D0 → D1 → D2 → D3 → D4 → D5**, lalu D6. D2 bisa dikerjakan bersamaan dengan D3.
 
@@ -154,7 +153,7 @@ Urutan: **D0 → D1 → D2 → D3 → D4 → D5**, lalu D6. D2 bisa dikerjakan b
 1. **Kanal dukungan:** WhatsApp, email, atau keduanya? Alamat/nomornya?
 2. **Identitas penyedia** untuk halaman legal: nama badan usaha (PT/CV/perorangan), alamat, email kontak privasi.
 3. **Kebijakan pengembalian dana** langganan: ada atau tidak, dan syaratnya.
-4. **Penyedia AI Voice Scribe** yang dipakai di produksi, untuk daftar pihak ketiga di Kebijakan Privasi.
+4. ~~Penyedia AI Voice Scribe~~: tidak perlu. Fitur Voice Scribe belum tersedia, jadi semua isinya dihapus dari docs (29 Des 2026).
 5. Siapa ahli hukum yang mengecek draf, dan apakah halaman legal boleh tayang bertanda DRAF sebelum dicek.
 
 ## 8. Risiko

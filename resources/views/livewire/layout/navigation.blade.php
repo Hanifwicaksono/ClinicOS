@@ -184,6 +184,10 @@ new class extends Component
                 <span class="flex h-9 w-9 items-center justify-center rounded-full bg-clinic-100 font-bold text-clinic-700">{{ str(auth()->user()->name)->substr(0, 1)->upper() }}</span>
                 <span class="min-w-0 flex-1"><span class="block truncate text-slate-900">{{ auth()->user()->name }}</span><span class="block truncate text-xs font-normal text-slate-500">{{ auth()->user()->email }}</span></span>
             </a>
+            <a href="https://docs.clinicos.my.id/" target="_blank" rel="noopener" class="flex w-full items-center gap-3 rounded-xl min-h-11 px-3 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-clinic-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                Bantuan
+            </a>
             <button wire:click="logout" class="flex w-full items-center gap-3 rounded-xl min-h-11 px-3 py-2.5 text-sm font-semibold text-slate-500 hover:bg-red-50 hover:text-red-600">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
                 Keluar

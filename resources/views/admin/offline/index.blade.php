@@ -13,6 +13,7 @@
             <li>Jalankan installer. Bila Windows menampilkan peringatan biru, pilih <strong>More info → Run anyway</strong>.</li>
             <li>Ikuti petunjuk di layar untuk menghubungkan PC ke cabang. Status di bawah berubah sendiri saat PC terhubung.</li>
         </ol>
+        <p class="mt-3 text-sm text-slate-600">Panduan lengkap dengan langkah dan cara mengatasi masalah: <a class="font-semibold text-clinic-700 underline" href="https://docs.clinicos.my.id/pc-cabang/memasang/" target="_blank" rel="noopener">Memasang PC cabang</a>.</p>
         @if ($installerUrl)
             <x-clinic-button href="{{ $installerUrl }}" variant="primary" class="mt-4">Unduh installer</x-clinic-button>
         @else

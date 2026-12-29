@@ -23,7 +23,7 @@
             </div>
         </header>
         <main id="main-content" tabindex="-1" class="focus:outline-none">{{ $slot }}</main>
-        <footer class="bg-white/80"><div class="mx-auto max-w-7xl px-5 py-8 text-sm text-slate-500 sm:px-8">© {{ date('Y') }} ClinicOS</div></footer>
+        <footer class="bg-white/80"><div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-slate-500 sm:px-8"><span>© {{ date('Y') }} ClinicOS</span><nav aria-label="Navigasi footer" class="flex flex-wrap gap-4"><a class="hover:text-clinic-700" href="https://docs.clinicos.my.id/pasien/booking-online/">Bantuan</a><a class="hover:text-clinic-700" href="https://docs.clinicos.my.id/legal/syarat-dan-ketentuan/">Syarat</a><a class="hover:text-clinic-700" href="https://docs.clinicos.my.id/legal/kebijakan-privasi/">Privasi</a></nav></div></footer>
         @livewireScripts
     </body>
 </html>

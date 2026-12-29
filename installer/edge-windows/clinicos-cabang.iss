@@ -113,7 +113,7 @@ begin
   begin
     if FailReason = '' then
       FailReason := 'Penyebabnya belum diketahui.';
-    FailReason := FailReason + #13#10#13#10 + 'Catatan lengkapnya ada di C:\ClinicOS\logs\install.log. Kirim file itu ke tim ClinicOS bila perlu bantuan. Menjalankan installer ini lagi aman.';
+    FailReason := FailReason + #13#10#13#10 + 'Catatan lengkapnya ada di C:\ClinicOS\logs\install.log. Cara mengatasinya: docs.clinicos.my.id/troubleshooting/installer-gagal. Menjalankan installer ini lagi aman.';
     InstallFailed := True;
     WizardForm.StatusLabel.Caption := 'Pemasangan berhenti.';
     WizardForm.FilenameLabel.Caption := '';

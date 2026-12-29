@@ -5,8 +5,18 @@ sidebar:
   order: 11
 ---
 
-Membaca riwayat aktivitas di klinik.
+Audit log mencatat aktivitas penting di klinik: siapa melakukan apa, dan kapan. Gunanya untuk menelusuri perubahan data, memeriksa akses rekam medis, dan menyelesaikan selisih.
 
-:::note[Segera hadir]
-Halaman ini sedang disiapkan.
-:::
+## Membuka audit log
+
+1. Buka menu **Audit aktivitas**. Menu ini hanya untuk admin klinik.
+2. Saring dengan **Dari** dan **Sampai** (tanggal), **Aksi**, atau **Aktor** (siapa yang melakukannya), lalu klik **Terapkan filter**.
+
+Setiap baris berisi **Waktu**, aktor, aksi, **Resource** (data yang disentuh), dan **Referensi aman**.
+
+Isi rekam medis tidak ditampilkan di audit log; yang tercatat hanya bahwa ada perubahan.
+
+## Kapan dipakai
+
+- Memeriksa siapa yang mengubah data pasien atau tagihan.
+- Memeriksa siapa yang menghubungkan PC cabang.

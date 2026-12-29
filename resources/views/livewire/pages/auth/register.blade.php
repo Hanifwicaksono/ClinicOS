@@ -108,7 +108,7 @@ new #[Layout('layouts.guest')] #[Title('Buat akun pasien')] class extends Compon
         <div>
             <label for="accept_terms" class="flex items-start gap-3 text-sm leading-6 text-slate-600">
                 <input wire:model="accept_terms" id="accept_terms" type="checkbox" @error('accept_terms') aria-invalid="true" aria-describedby="accept_terms-error" @enderror class="mt-1 rounded border-clinic-control text-clinic-500 focus:ring-clinic-500" required>
-                <span>Saya menyetujui syarat dan ketentuan serta kebijakan privasi ClinicOS.</span>
+                <span>Saya menyetujui <a href="https://docs.clinicos.my.id/legal/syarat-dan-ketentuan/" target="_blank" rel="noopener" class="font-semibold text-clinic-700 underline">syarat dan ketentuan</a> serta <a href="https://docs.clinicos.my.id/legal/kebijakan-privasi/" target="_blank" rel="noopener" class="font-semibold text-clinic-700 underline">kebijakan privasi</a> ClinicOS.</span>
             </label>
             <x-input-error id="accept_terms-error" :messages="$errors->get('accept_terms')" class="mt-2" />
         </div>
