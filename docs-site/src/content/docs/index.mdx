@@ -1,0 +1,31 @@
+---
+title: Pengenalan
+description: Panduan, FAQ, troubleshooting, dan dokumen legal ClinicOS.
+template: splash
+hero:
+  tagline: Panduan memakai ClinicOS untuk owner, staf klinik, dan pasien.
+  image:
+    file: ../../assets/hero.png
+  actions:
+    - text: Mulai cepat untuk owner
+      link: /mulai/mulai-cepat/
+      icon: right-arrow
+    - text: Troubleshooting
+      link: /troubleshooting/tidak-bisa-masuk/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+ClinicOS adalah aplikasi klinik untuk pendaftaran pasien, antrean, rekam medis, resep, dan kasir. Pilih panduan sesuai peran Anda.
+
+## Mulai dari mana
+
+<CardGrid>
+	<LinkCard title="Owner & admin klinik" description="Daftar, setup klinik, langganan, dokter, dan staf." href="/owner/daftar/" />
+	<LinkCard title="PC cabang (mode offline)" description="Supaya pelayanan tetap jalan saat internet mati." href="/pc-cabang/apa-itu-mode-offline/" />
+	<LinkCard title="Resepsionis" description="Pendaftaran pasien, antrean, dan kasir." href="/resepsionis/mendaftarkan-pasien/" />
+	<LinkCard title="Dokter" description="Pemeriksaan, rekam medis, dan resep." href="/dokter/memeriksa-pasien/" />
+	<LinkCard title="Pasien" description="Booking online dan melihat antrean." href="/pasien/booking-online/" />
+	<LinkCard title="FAQ" description="Pertanyaan yang sering diajukan." href="/faq/umum/" />
+</CardGrid>

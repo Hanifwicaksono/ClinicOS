@@ -1,60 +1,164 @@
-# Development Plan: Perbaikan bug dari uji PC cabang di VM
+# Development Plan: Situs dokumentasi docs.clinicos.my.id
 
-- Dibuat: 27 Des 2026
-- Status: **8 dari 8 bug diperbaiki dan di-commit (`6740ffb`, ter-deploy ke testing). Installer baru: prerelease `cabang-testing-6740ffb`. Sisa: uji ulang di VM bersih (P5–P7), dijalankan pengguna.**
-- Dasar kerja: branch `staging` (commit `c5b5813`, Fase A–D "Setup PC cabang yang mudah"). Plan sebelumnya ada di riwayat git commit itu.
-- Tempat uji: VM Hyper-V `PC-Cabang-Uji` (Windows 11 Pro, checkpoint `bersih`), cloud https://testing.clinicos.my.id, installer prerelease `cabang-testing-c5b5813`.
+- Dibuat: 29 Des 2026
+- Status: **D0 dan D1 selesai. Docs di-deploy dari branch `staging` (pindah ke `main` setelah staging dirilis). Berikutnya D2: draf legal.**
+- Tujuan: satu tempat resmi untuk syarat & ketentuan, kebijakan privasi, panduan penggunaan, FAQ, dan troubleshooting ClinicOS, yang bisa dibuka tanpa login.
+- Referensi gaya: https://docs.vikey.ai/agents/pasang-otomatis/ (Astro Starlight: sidebar per bagian, langkah bernomor, tab, kotak catatan, tabel "Masalah umum", tautan Sebelumnya/Selanjutnya, pencarian, mode gelap).
+- Plan sebelumnya (perbaikan bug uji PC cabang di VM, B1–B13) ada di riwayat git, commit `76ed278`.
 
-## 1. Ringkasan uji
+## 1. Keputusan
 
-Uji 27 Des 2026 dengan installer `cabang-testing-c5b5813` di VM bersih. Hasil akhir setelah perbaikan manual di VM:
+| No | Keputusan | Alasan |
+| --- | --- | --- |
+| K1 | Dibangun dengan **Astro Starlight**, di folder baru `docs-site/` di repo ini | Sama dengan referensi. Panduan berupa file Markdown, jadi bisa diperbarui di commit yang sama dengan fiturnya |
+| K2 | Di-hosting di **VPS yang sama** sebagai file statis, deploy otomatis lewat GitHub Actions | Tanpa layanan baru. Situs statis hampir tidak memakai RAM |
+| K3 | Halaman legal: **draf disusun di sini, wajib dicek ahli hukum** sebelum dipakai | Draf bukan nasihat hukum. Selama belum dicek, tiap halaman legal bertanda **DRAF** |
+| K4 | Pembaca: **owner & admin klinik, staf (resepsionis, dokter), dan pasien** | Tiap kelompok punya bagian sendiri di sidebar |
+| K5 | Bahasa Indonesia saja | Semua pengguna sasaran berbahasa Indonesia. Bahasa Inggris menyusul bila perlu |
 
-- PC terhubung lewat "Hubungkan PC ini", salinan awal 100% (337 baris).
-- Login staf di PC cabang berhasil, lampu status hijau, dan sinkron otomatis tiap menit berjalan.
-- Cloud menampilkan kartu cabang dan banner "Buka PC cabang".
+## 2. Usulan isi (peta situs)
 
-Pemasangan **belum** lulus tanpa langkah manual: dibutuhkan 7 perbaikan tangan di VM.
+Prioritas: **P0** wajib ada saat situs dibuka, **P1** menyusul segera, **P2** bila sempat.
 
-## 2. Daftar bug
+### Mulai
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Pengenalan | Apa itu ClinicOS, untuk siapa, kartu "Mulai dari mana" per peran | P0 |
+| Mulai cepat untuk owner | Dari daftar sampai klinik siap dipakai dalam satu halaman ringkas | P0 |
+| Peran dan hak akses | Owner/admin, resepsionis, dokter, pasien: siapa bisa apa | P1 |
+| Kebutuhan perangkat | Browser yang didukung, internet, printer, tablet, PC cabang | P1 |
 
-| No | Bug | Gejala di VM | Penyebab | Perbaikan | Status |
-| --- | --- | --- | --- | --- | --- |
-| B1 | Folder data belum ada | `mariadb-install-db gagal`: *Can't create data directory* | MariaDB hanya membuat folder terakhir, `C:\ClinicOS\data` belum ada | `install.ps1` membuat folder induk dulu | Diperbaiki, belum diuji ulang |
-| B2 | Visual C++ Redistributable tidak ikut | `php artisan key:generate gagal` pada pemasangan kedua | **Dugaan:** PHP untuk Windows butuh VC++ yang tidak ada di Windows baru. Belum dikonfirmasi | Sertakan `vc_redist.x64.exe` (14.44.35211, hash dikunci di `versions.psd1`) di installer, pasang senyap sebelum PHP dipakai, lalu cek `php -v` | Diperbaiki, belum diuji ulang |
-| B3 | Halaman ditolak 400 | `localhost/edge/connect` → *400 Bad Request* | Laravel hanya menerima host sama dengan `APP_URL` (IP LAN), sedangkan browser membuka `localhost` | `bootstrap/app.php`: di PC cabang, `localhost`, `clinicos`, dan alamat IP dipercaya | Diperbaiki, belum diuji ulang |
-| B4 | `APP_KEY` kosong | 500: *No application encryption key* | `.env.edge.example` tidak punya baris `APP_KEY=`; `key:generate` hanya mengganti baris yang ada dan diam-diam tidak menulis | Baris `APP_KEY=` ditambahkan di contoh, dan `install.ps1` membuatnya sebelum `key:generate` | Diperbaiki, belum diuji ulang |
-| B5 | Sertifikat HTTPS tidak dipercaya | "Tidak bisa menghubungi cloud"; curl: *unable to get local issuer certificate* | PHP untuk Windows tidak membawa daftar sertifikat. Perbaikan pertama (`CURLSSLOPT_NATIVE_CA`) **gagal** di uji 28 Des: Windows baru belum punya root CA cloud di daftarnya | Installer membawa daftar sertifikat Mozilla dari curl.se (`cacert-2026-12-03.pem`, hash dikunci) dan memasangnya di `php.ini` (`curl.cainfo`, `openssl.cafile`). Cara `NATIVE_CA` dihapus | Diperbaiki ulang, test lulus |
-| B6 | Staf tidak punya role | Login ditolak; `role: []` | Role dicocokkan berdasarkan nama, tetapi installer tidak pernah membuat daftar role di PC cabang, jadi penetapan role dilewati diam-diam | `install.ps1` menjalankan `RoleAndPermissionSeeder` setelah migrasi | Diperbaiki, belum diuji ulang |
-| B7 | Sinkron otomatis ditolak 401 | Salinan tertahan 0%, lampu merah "tanda tangan tidak valid"; sinkron manual berhasil | Scheduler, queue, dan Reverb membaca `.env` saat menyala (sebelum PC terhubung) dan mewariskannya ke perintah yang mereka jalankan | `EdgeEnvironment::connect` me-restart ketiga layanan setelah menulis `.env` | Diperbaiki, belum diuji ulang |
-| B8 | Data RME berlipat di cloud | Riwayat sinkron: `prescription_items` **Ditolak** | Simpan draft menghapus lalu membuat ulang diagnosis, tindakan, tanda vital, dan resep. Hapus item resep ditolak cloud; hapus lainnya lewat query dan tidak tercatat untuk sinkron | `VisitWorkflowService` menghapus lewat model; cloud menerima hapus data tersebut selama RME masih draft | Diperbaiki, test baru lulus |
-| B9 | Halaman "Hubungkan PC ini" 404 | Installer `6740ffb` lulus, tapi `localhost/edge/connect` → 404 | Semua rute terikat ke host `APP_URL` (IP LAN), sedangkan browser membuka `localhost`. Perbaikan B3 hanya mempercayai host-nya, rutenya tetap tidak cocok | `routes/web.php`: di PC cabang rute tidak diikat ke host | Diperbaiki, test baru lulus |
-| B10 | Staf tidak bisa login setelah PC terhubung | Setelah "Hubungkan", browser membuka login **pasien**; login resepsionis ditolak "Email atau password tidak valid". Progres salinan tetap 0% sampai halaman dimuat ulang | Halaman sesudah terhubung, beranda `/`, dan pengalihan tamu menuju login pasien atau halaman pemasaran; kotak progres tidak memperbarui diri | Di PC cabang semuanya menuju login staf (`/admin`); kotak progres memuat ulang halaman tiap 10 detik sampai 100% | Diperbaiki, test lulus |
-| B11 | Finalisasi RME gagal di PC pengganti | "Gagal disimpan"; log: *Duplicate entry 'BILL-1-C1-00000001'* | Penghitung nomor (RM, BILL, FIN, RX) di PC baru mulai dari 1, padahal nomor dari PC lama cabang itu sudah tersalin dari cloud | `DocumentNumberGenerator` melanjutkan dari nomor tertinggi yang sudah tercetak untuk cabang itu | Diperbaiki, test lulus |
-| B12 | PC baru langsung berlampu kuning | "Belum ada cadangan database dalam 36 jam terakhir" sejak menit pertama | Cadangan pertama baru berjalan pukul 21:30, tetapi peringatan tidak memperhitungkan umur PC | Peringatan baru muncul bila PC sudah bekerja lebih dari 36 jam tanpa cadangan | Diperbaiki, test lulus |
-| B13 | Port 80 dipakai program lain, installer tetap "berhasil" | Uji 28 Des dengan program lain di port 80 (IPv4): installer selesai, `localhost` membuka ClinicOS, tapi `http://172.27.75.45` berputar terus | Caddy tetap mendapat port 80 di IPv6 (`::`), dan `localhost` memakai IPv6 lebih dulu, jadi masalahnya hanya terasa di tablet | Installer mengecek port 80 di awal dan berhenti dengan nama programnya; alasan gagal (`!!!`) tampil di layar installer | Diperbaiki; diuji di VM (`8b6666f`): pesan tampil benar. Halaman akhir masih bilang "sudah terpasang" saat gagal; diperbaiki menyusul |
+### Owner & admin klinik
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Daftar dan verifikasi email | Daftar di `/register/clinic`, verifikasi, masuk dengan Google | P0 |
+| Setup klinik | Profil klinik, Cabang Utama, langkah-langkah di halaman setup | P0 |
+| Paket dan langganan | Free, trial, berbayar; pembayaran DOKU; kuota dan masa berlaku; apa yang terjadi saat langganan habis (hanya baca) | P0 |
+| Layanan dan tarif | Menambah layanan, harga, durasi | P0 |
+| Dokter dan jadwal praktik | Menambah dokter, jadwal, kuota, dokter berhalangan | P0 |
+| Staf | Mengundang resepsionis, menonaktifkan staf, reset password | P0 |
+| Cabang | Menambah cabang, staf per cabang | P1 |
+| Halaman publik klinik | Alamat halaman booking, membagikannya ke pasien | P1 |
+| Add-on Odontogram | Apa itu, cara membeli | P2 |
+| Laporan dan ekspor | Laporan pendapatan dan kunjungan, ekspor | P1 |
+| Audit log | Membaca riwayat aktivitas | P2 |
 
-Catatan lain:
-- Uji installer `1a803ce` dari checkpoint `bersih` (28 Des): `localhost` terbuka (B9), login staf, sinkron, dan lampu hijau tanpa cadangan (B12) lulus. Sekali muncul peringatan "Akses realtime telah berubah" (403) di dashboard dokter, padahal izin dokter di PC cabang lengkap; hilang sendiri dan tidak muncul lagi. Penyebab belum diketahui; amati di uji berikutnya.
-- `Restart-Service ClinicOS-*` di VM ditolak "Cannot open service". Penyebabnya belum diketahui (kemungkinan PowerShell tidak benar-benar Administrator). Ini berpengaruh pada B7: kalau proses web tidak boleh me-restart layanan, perbaikan B7 tidak jalan.
-- Data uji di cloud testing untuk kunjungan yang dicoba di VM kemungkinan memuat item resep ganda akibat B8.
+### PC cabang (mode offline)
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Apa itu mode offline | Cara kerja PC cabang dengan bahasa awam; apa yang tetap jalan saat internet mati dan apa yang tidak | P0 |
+| Memasang PC cabang | Unduh installer, peringatan biru Windows ("More info → Run anyway"), progress bar, "Hubungkan PC ini" | P0 |
+| Tablet dan komputer lain | Tombol "Buka PC cabang", ikon di layar utama, `http://clinicos` | P0 |
+| Lampu status dan sinkronisasi | Arti hijau/kuning/merah, halaman Sinkronisasi Edge, konflik | P0 |
+| Memperbarui dan mengganti PC | Menjalankan installer versi baru, ganti PC, cabut PC | P1 |
+| Cadangan dan keamanan data | Cadangan harian, BitLocker | P1 |
 
-## 3. Plan perbaikan
+### Resepsionis
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Mendaftarkan pasien | Pasien baru, cari pasien, nomor RM, pasien ganda | P0 |
+| Booking dan antrean | Walk-in, check-in, panggil, nomor antrean A/B, layar TV antrean | P0 |
+| Ganti jadwal dan dokter berhalangan | Reschedule, ganti dokter | P1 |
+| Kasir dan tagihan | Membuat tagihan, pembayaran, refund, cetak dokumen | P0 |
+| Tutup kas | Cara dan kapan; di cloud, bukan di PC cabang | P1 |
+
+### Dokter
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Memeriksa pasien | Panggil antrean, mulai periksa, jeda | P0 |
+| Rekam medis (RME) | SOAP, tanda vital, foto, diagnosis, tindakan, simpan draft, finalisasi | P0 |
+| Resep | Membuat dan menerbitkan resep | P0 |
+| Voice Scribe | Merekam, meninjau draf AI, tanggung jawab dokter | P1 |
+| Tindak lanjut | Follow-up dan serah terima pasien | P2 |
+
+### Pasien
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Booking online | Memilih dokter dan jam, kode booking, membatalkan | P0 |
+| Melihat antrean | Status antrean dan perkiraan waktu | P1 |
+| Akun pasien | Daftar, masuk, riwayat | P1 |
+| Data saya | Hak pasien atas data, cara meminta salinan atau koreksi (lewat klinik) | P1 |
+
+### FAQ
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| FAQ umum | Harga, uji coba, berapa staf, data disimpan di mana, bisa dipakai di HP | P0 |
+| FAQ data dan keamanan | Siapa bisa melihat RME, enkripsi, cadangan, apa yang terjadi bila berhenti berlangganan | P0 |
+| FAQ PC cabang | Perlu beli PC baru? Internet mati berapa lama? Listrik mati? | P0 |
+
+### Troubleshooting
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Tidak bisa masuk | Lupa password, email belum diverifikasi, akun dinonaktifkan | P0 |
+| Pembayaran langganan | Pembayaran sudah tapi paket belum aktif | P0 |
+| Installer PC cabang gagal | Tiap pesan gagal installer dan cara mengatasinya (port 80 terpakai, dll.), lokasi `install.log` | P0 |
+| PC cabang tidak sinkron | Lampu kuning/merah, "PC belum sinkron", waktu PC salah | P0 |
+| Tablet tidak bisa membuka PC cabang | WiFi berbeda, IP berubah, firewall | P0 |
+| Realtime dan antrean tidak bergerak | Peringatan "Koneksi realtime terganggu" dan "Akses realtime telah berubah" | P1 |
+| Menghubungi dukungan | Kanal kontak, data yang perlu dikirim (foto layar, `install.log`) | P0 |
+
+### Legal (semua bertanda DRAF sampai dicek ahli hukum)
+| Halaman | Isi | Prioritas |
+| --- | --- | --- |
+| Syarat dan Ketentuan | Layanan, akun, langganan dan pembayaran, kewajiban klinik, larangan, batas tanggung jawab, penghentian, hukum yang berlaku | P0 |
+| Kebijakan Privasi | Data yang dikumpulkan (owner, staf, pasien), tujuan, dasar pemrosesan menurut UU PDP No. 27/2022, penyimpanan, pihak ketiga (DOKU, Google, penyedia AI Voice Scribe), cookie dan Google Analytics, hak subjek data, kontak | P0 |
+| Perjanjian Pemrosesan Data | Klinik sebagai pengendali data, ClinicOS sebagai prosesor; keamanan, sub-prosesor, pemberitahuan kebocoran, pengembalian dan penghapusan data | P1 |
+| Langganan dan pengembalian dana | Masa langganan, perpanjangan, kapan dana dikembalikan | P1 |
+| Rekam medis dan masa simpan | Kewajiban klinik menurut aturan rekam medis elektronik (Permenkes 24/2022), ekspor data saat berhenti | P1 |
+
+## 3. Bentuk halaman
+
+Mengikuti referensi, ditambah foto layar karena pembacanya bukan orang teknis:
+
+- Judul, satu paragraf "halaman ini untuk siapa dan hasilnya apa".
+- **Langkah** bernomor, satu tindakan per langkah, dengan foto layar dari data demo di testing.clinicos.my.id (tanpa data pasien asli).
+- Kotak catatan untuk hal yang sering salah (misalnya peringatan biru Windows).
+- Tabel **Masalah umum**: gejala → penyebab → cara mengatasi.
+- Tautan Sebelumnya/Selanjutnya, daftar isi "Di halaman ini", pencarian (bawaan Starlight).
+- Tiap halaman menulis tanggal pembaruan terakhir.
+
+## 4. Teknis
+
+- **Folder:** `docs-site/` dengan `package.json` sendiri (Astro + Starlight). Tidak menyentuh dependensi aplikasi Laravel.
+- **Tampilan:** warna merek `#287F78`, logo ClinicOS, font yang sama dengan aplikasi.
+- **Alamat:** `docs.clinicos.my.id`. DNS sudah lewat Cloudflare dan sertifikat wildcard sudah mencakupnya.
+- **nginx:** blok `server_name docs.clinicos.my.id` khusus, berisi file statis dari `/var/www/clinicos-docs`. Blok ini wajib ada: sekarang wildcard `*.clinicos.my.id` menganggap `docs` sebagai klinik.
+- **Deploy:** workflow GitHub Actions baru, jalan saat `docs-site/**` berubah di `main`: build lalu kirim hasilnya ke VPS. Workflow deploy aplikasi diberi `paths-ignore: docs-site/**`, supaya mengubah panduan tidak men-deploy ulang aplikasi.
+- **Pratinjau:** `npm run dev` di `docs-site/`. Pratinjau di testing tidak dibuat dulu.
+
+## 5. Tautan dari aplikasi
+
+| Tempat | Tautan |
+| --- | --- |
+| Form daftar klinik (`register-clinic`) | "Syarat dan ketentuan" dan "kebijakan privasi" jadi tautan ke halaman legal. Sekarang owner diminta setuju tanpa bisa membacanya |
+| Footer halaman depan dan halaman publik klinik | Syarat, Privasi, Bantuan |
+| Menu aplikasi staf | "Bantuan" ke docs |
+| Halaman Mode offline dan pesan gagal installer | Ke halaman memasang PC cabang dan troubleshooting installer |
+
+## 6. Fase
 
 | No | Langkah | Selesai bila | Status |
 | --- | --- | --- | --- |
-| P1 | Perbaiki B1, B3–B8 di kode, dengan test untuk B8 | Test terkait lulus | Selesai (51 test terkait lulus) |
-| P2 | Konfirmasi penyebab B2 di VM bersih, lalu sertakan dan pasang `vc_redist.x64.exe` di installer | `php -v` jalan di Windows baru tanpa langkah manual | Kode selesai; konfirmasi di VM ikut P5 |
-| P3 | Jalankan full suite, lalu commit semua perbaikan ke `staging`, termasuk teks Fase E yang belum di-commit | Full suite lulus, staging ter-deploy | Selesai (661 lulus, 26 skip; `6740ffb`) |
-| P4 | Bangun ulang installer dari commit P3, unggah prerelease baru, ganti `EDGE_INSTALLER_URL` di `.env` staging | Tombol Unduh memberi installer baru | Selesai (`cabang-testing-6740ffb`, 184 MB) |
-| P5 | Uji ulang di VM dari checkpoint `bersih`: pasang, hubungkan, salinan awal, login staf, lampu hijau | Lulus **tanpa satu pun langkah manual** | Belum |
-| P6 | Pastikan restart layanan dari proses web berhasil (B7), atau ganti caranya bila ditolak | Sinkron otomatis jalan langsung setelah terhubung, tanpa restart VM | Belum |
-| P7 | Uji lanjutan di VM: internet mati lalu tersambung lagi, simpan draft RME berulang, restart PC, pembaruan installer, port 80 terpakai (IIS) | Data sampai ke cloud sekali saja dan tanpa ganda | Sebagian (installer `6740ffb`): internet mati lalu tersambung, draft RME berulang (B8), dan restart PC lulus. Sisa: pembaruan installer, port 80 terpakai |
-| P9 | Tampilan installer: logo ClinicOS, teks Bahasa Indonesia, progress bar per langkah; jendela PowerShell disembunyikan | Owner melihat langkah dan persentase tanpa jendela biru | Kode selesai; dilihat langsung ikut P5 |
-| P8 | Bersihkan data uji rusak di cloud testing (opsional) | Kunjungan uji tidak memuat item ganda | Belum |
+| D0 | Kerangka Starlight di `docs-site/`, tema ClinicOS, sidebar sesuai bagian 2 (halaman kosong bertanda "segera") | `npm run build` lulus, tampilan dicek | Selesai: 51 halaman, pencarian, tema hijau ClinicOS |
+| D1 | Hosting: blok nginx, folder VPS, workflow deploy, `paths-ignore` di workflow aplikasi | docs.clinicos.my.id terbuka, produksi aplikasi tidak terganggu | Selesai: nginx `clinicos-docs`, folder `/var/www/clinicos-docs`, workflow `deploy-docs.yml` |
+| D2 | Draf legal P0 (Syarat dan Ketentuan, Kebijakan Privasi), bertanda DRAF | Siap dikirim ke ahli hukum | Belum |
+| D3 | Panduan P0 owner, PC cabang, resepsionis, dokter, pasien | Tiap halaman P0 berisi langkah dan foto layar | Belum |
+| D4 | FAQ dan troubleshooting P0, termasuk semua pesan gagal installer | Tiap pesan gagal punya cara mengatasinya | Belum |
+| D5 | Tautan dari aplikasi (bagian 5) | Tautan di form daftar menuju halaman legal | Belum |
+| D6 | Halaman P1 dan P2 | Sesuai bagian 2 | Belum |
 
-Urutan: **P2 → P3 → P4 → P5 → P6 → P7**. P8 kapan saja.
+Urutan: **D0 → D1 → D2 → D3 → D4 → D5**, lalu D6. D2 bisa dikerjakan bersamaan dengan D3.
 
-## 4. Pelajaran
+## 7. Yang perlu dijawab pengguna
 
-- Test otomatis tidak menangkap B1–B7. Test berjalan di satu mesin dengan role yang sudah dibuat, tanpa HTTPS sungguhan, tanpa layanan Windows, dan dengan pengecekan host dimatikan. Uji di Windows bersih wajib sebelum setiap rilis installer.
-- Beberapa kegagalan "diam" (B4, B6) lebih berbahaya daripada error yang jelas. Installer sebaiknya memeriksa hasilnya sendiri di akhir: `APP_KEY` terisi, role ada, dan sinkron pertama berhasil.
+1. **Kanal dukungan:** WhatsApp, email, atau keduanya? Alamat/nomornya?
+2. **Identitas penyedia** untuk halaman legal: nama badan usaha (PT/CV/perorangan), alamat, email kontak privasi.
+3. **Kebijakan pengembalian dana** langganan: ada atau tidak, dan syaratnya.
+4. **Penyedia AI Voice Scribe** yang dipakai di produksi, untuk daftar pihak ketiga di Kebijakan Privasi.
+5. Siapa ahli hukum yang mengecek draf, dan apakah halaman legal boleh tayang bertanda DRAF sebelum dicek.
+
+## 8. Risiko
+
+- Halaman legal yang tayang sebelum dicek ahli hukum bisa mengikat secara keliru. Tanda DRAF saja tidak menghapus risiko itu.
+- Panduan cepat usang bila fitur berubah. Aturan kerja: perubahan fitur yang terlihat pengguna ikut memperbarui halaman panduannya di commit yang sama.
+- Foto layar harus dari data demo. Data pasien asli tidak boleh masuk ke foto layar.

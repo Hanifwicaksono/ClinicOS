@@ -1,0 +1,12 @@
+/* ClinicOS brand green (#287F78), lighter in dark mode for contrast. */
+:root {
+	--sl-color-accent-low: #12332f;
+	--sl-color-accent: #3a9d94;
+	--sl-color-accent-high: #c9ece8;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d6efec;
+	--sl-color-accent: #287f78;
+	--sl-color-accent-high: #1b5e59;
+}

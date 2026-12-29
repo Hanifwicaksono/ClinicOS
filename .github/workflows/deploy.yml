@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    # Docs have their own workflow; a docs-only push does not redeploy the app.
+    paths-ignore:
+      - docs-site/**
+      - .github/workflows/deploy-docs.yml
 
 concurrency:
   group: production-deploy

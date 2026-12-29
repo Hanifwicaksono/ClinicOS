@@ -115,6 +115,8 @@ begin
       FailReason := 'Penyebabnya belum diketahui.';
     FailReason := FailReason + #13#10#13#10 + 'Catatan lengkapnya ada di C:\ClinicOS\logs\install.log. Kirim file itu ke tim ClinicOS bila perlu bantuan. Menjalankan installer ini lagi aman.';
     InstallFailed := True;
+    WizardForm.StatusLabel.Caption := 'Pemasangan berhenti.';
+    WizardForm.FilenameLabel.Caption := '';
     MsgBox('Pemasangan belum berhasil:' + #13#10#13#10 + FailReason, mbError, MB_OK);
     Exit;
   end;
@@ -129,5 +131,6 @@ begin
   begin
     WizardForm.FinishedHeadingLabel.Caption := 'Pemasangan belum berhasil';
     WizardForm.FinishedLabel.Caption := FailReason;
+    WizardForm.FinishedLabel.AdjustHeight;
   end;
 end;
